@@ -680,9 +680,13 @@
   const stripe = Stripe(STRIPE_PK);
   let elements, paymentElement;
   let clientSecret = null;
+  // Each call supersedes the last: only the newest server reply may update the page, so a slow
+  // earlier reply (e.g. from before a voucher was applied) can't undo it or mount a stale payment.
+  let initSeq = 0;
 
   async function initStripe() {
     if (cart.length === 0) return;
+    const seq = ++initSeq;
 
     const firstName = document.getElementById('first-name').value.trim();
     const lastName = document.getElementById('last-name').value.trim();
@@ -714,6 +718,7 @@
         })
       });
       const data = await res.json();
+      if (seq !== initSeq) return;
       if (data.error) throw new Error(data.error);
       clientSecret = data.clientSecret;
       giftCardSent = JSON.stringify(giftCardPayload());
@@ -793,6 +798,7 @@
       });
 
     } catch (err) {
+      if (seq !== initSeq) return;
       showError(err.message);
       document.getElementById('pay-btn-text').textContent = 'Pay Securely Now →';
     }
