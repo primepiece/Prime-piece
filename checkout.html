@@ -924,9 +924,9 @@
     const code = document.getElementById('voucher-code').value.toUpperCase().replace(/[^A-Z0-9]/g, '');
     const msg = document.getElementById('voucher-msg');
     msg.style.display = 'block';
-    if (!/^PP[A-Z0-9]{8}$/.test(code)) {
+    if (!/^[A-Z0-9]{4,20}$/.test(code)) {
       msg.style.color = '#7a3020';
-      msg.textContent = 'Voucher codes look like PP-XXXX-XXXX.';
+      msg.textContent = 'Please check the voucher code — it looks like PP-XXXX-XXXX.';
       return;
     }
     voucherCode = code;

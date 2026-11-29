@@ -378,6 +378,7 @@ export default async function handler(req, res) {
     'metadata[voucher_promo]': voucher ? voucher.id : '',
     'metadata[voucher_applied]': voucherApplied.toString(),
     'metadata[voucher_balance]': voucher ? voucher.balance.toString() : '0',
+    'metadata[voucher_no_expiry]': voucher && !voucher.expiresAt ? '1' : '',
     'metadata[release_items]': releaseIds.join(','),
     'metadata[gift_card]': giftCard ? giftCard.mode : '',
     'metadata[gift_card_fee]': giftCardFee.toString(),
@@ -439,7 +440,7 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
   let change = null;
   if (remaining > 0) {
     try {
-      change = await issueVoucher(remaining, `${ref}-change`, { source: 'change', order: ref });
+      change = await issueVoucher(remaining, `${ref}-change`, { source: 'change', order: ref, noExpiry: !voucher.expiresAt });
       await sendEmail({ to: customer.email, subject: `Your $${remaining} Prime Piece voucher balance`,
         html: voucherEmailHtml(firstName, [change], `here's the $${remaining} left on your voucher.`) });
     } catch (err) {
