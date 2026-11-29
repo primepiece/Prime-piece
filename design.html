@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Design Studio — Prime Piece</title>
+<meta name="description" content="Design your own one-of-one stone piece. Choose the piece, the slab and the exact part of the stone it's cut from, in 3D, with an indicative price. Handcrafted in Auckland.">
+<!-- Not linked from the site yet: keep it out of search until launch. -->
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:title" content="Design Studio — Prime Piece">
+<meta property="og:description" content="Choose your stone, place your cut on the real slab and see your piece in 3D.">
+<meta property="og:image" content="https://www.primepiece.co.nz/lounge-11.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter+Tight:wght@300;400;500;600&display=swap">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.min.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+} }
+</script>
+<style>
+  :root {
+    --cream: #F5F1EA; --cream-soft: #EBE5DA; --cream-deep: #E0D9CA;
+    --sage: #7BA5A8; --sage-deep: #5D8588;
+    --ink: #2C2A26; --ink-soft: #554F45; --stone: #8A8275;
+    --line: rgba(44, 42, 38, 0.12); --gold: #C9A96E;
+    --panel: #FBF9F5;
+    --display: 'Cormorant Garamond', serif;
+    --body: 'Inter Tight', -apple-system, sans-serif;
+    --head: 60px; --panel-w: 430px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--body); font-weight: 400; font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--sage-deep); outline-offset: 2px; }
+
+  /* Header */
+  .top { position: fixed; inset: 0 0 auto 0; height: var(--head); display: flex; align-items: center; gap: 14px; padding: 0 20px; background: rgba(245,241,234,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); z-index: 20; }
+  .brand { font-family: var(--display); font-size: 19px; letter-spacing: 0.32em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .brand em { font-style: italic; letter-spacing: 0.02em; color: var(--sage-deep); margin-left: 6px; font-size: 18px; }
+  .top .spacer { flex: 1; }
+  .ghost-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; background: #fff8; transition: background .2s, border-color .2s; }
+  .ghost-btn:hover { background: #fff; border-color: rgba(44,42,38,.25); }
+  .ghost-btn svg { width: 15px; height: 15px; }
+  .back { font-size: 13px; color: var(--ink-soft); text-decoration: none; }
+  .back:hover { color: var(--ink); }
+
+  /* Layout */
+  .studio { display: grid; grid-template-columns: 1fr var(--panel-w); height: 100vh; height: 100dvh; padding-top: var(--head); }
+  .stage { position: relative; min-height: 0; background: radial-gradient(ellipse at 50% 40%, #fbf8f3 0%, var(--cream) 55%, var(--cream-soft) 100%); }
+  #viewer { position: absolute; inset: 0; }
+  #viewer canvas { display: block; width: 100%; height: 100%; touch-action: none; opacity: 0; transition: opacity .6s; }
+  #viewer.ready canvas { opacity: 1; }
+  .loading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--stone); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; pointer-events: none; transition: opacity .4s; }
+  #viewer.ready .loading { opacity: 0; }
+  #dim-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .dim-label { position: absolute; left: 0; top: 0; padding: 3px 8px; background: var(--ink); color: #fff; font-size: 11px; font-weight: 500; border-radius: 999px; white-space: nowrap; }
+  .title { position: absolute; left: 28px; top: 26px; pointer-events: none; max-width: calc(100% - 56px); }
+  .eyebrow { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
+  .title h1 { font-family: var(--display); font-weight: 400; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.05; margin: 8px 0 4px; }
+  .title p { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--ink-soft); }
+  .tools { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; background: rgba(255,255,255,.82); backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 999px; box-shadow: 0 10px 30px rgba(44,42,38,.08); }
+  .tools button { display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px; border-radius: 999px; font-size: 13px; white-space: nowrap; }
+  .tools button:hover { background: var(--cream-soft); }
+  .tools button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .tools svg { width: 16px; height: 16px; }
+  .hint { position: absolute; right: 24px; bottom: 34px; font-size: 12px; color: var(--stone); }
+
+  /* Panel */
+  .panel { display: flex; flex-direction: column; min-height: 0; background: var(--panel); border-left: 1px solid var(--line); }
+  .scroll { flex: 1; overflow-y: auto; padding: 8px 26px 28px; }
+  .step { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .step:last-child { border-bottom: 0; }
+  .step-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+  .step-head .n { font-size: 11px; color: var(--stone); font-variant-numeric: tabular-nums; }
+  .step-head h2 { font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1; }
+  .step-head .aside { margin-left: auto; font-size: 11px; color: var(--stone); letter-spacing: .06em; }
+  .copy { font-size: 13px; color: var(--ink-soft); }
+  .pill { margin-left: auto; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--sage-deep); border: 1px solid var(--sage-soft, #A8C3C5); padding: 3px 9px; border-radius: 999px; }
+
+  .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .opt { border: 1px solid var(--line); border-radius: 10px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+  .opt:hover { border-color: rgba(44,42,38,.3); }
+  .opt[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  .piece-opt { display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 14px 4px 11px; font-size: 12px; }
+  .piece-opt svg { width: 30px; height: 30px; fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+  #piece-blurb { margin-top: 12px; }
+
+  .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+  .swatch { position: relative; width: 52px; height: 52px; border-radius: 50%; padding: 2px; border: 1.5px solid transparent; transition: border-color .2s, transform .2s; }
+  .swatch:hover { transform: translateY(-1px); }
+  .swatch img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+  .swatch[aria-pressed="true"] { border-color: var(--ink); }
+  .swatch .tier { position: absolute; right: -4px; bottom: -3px; background: #fff; border: 1px solid var(--line); border-radius: 999px; font-size: 9px; padding: 0 5px; line-height: 15px; color: var(--ink-soft); }
+  .stone-info { margin-top: 14px; }
+  .stone-info h3 { font-family: var(--display); font-weight: 500; font-size: 21px; }
+  .stone-info .type { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); margin: 2px 0 6px; }
+  .sample { margin-top: 12px; font-size: 12px; color: var(--ink-soft); background: var(--cream-soft); border-radius: 8px; padding: 9px 12px; }
+
+  .slab-wrap { margin-top: 14px; border-radius: 10px; overflow: hidden; background: #2c2a26; box-shadow: 0 8px 24px rgba(44,42,38,.12); }
+  #slab-canvas { display: block; width: 100%; cursor: grab; touch-action: none; }
+  #slab-canvas.dragging { cursor: grabbing; }
+  #slab-note { font-size: 11.5px; color: var(--stone); margin-top: 8px; }
+  .row-btns { display: flex; gap: 8px; margin-top: 12px; }
+  .row-btns button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 13px; font-size: 12.5px; border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .row-btns button:hover { border-color: rgba(44,42,38,.3); }
+  .row-btns svg { width: 14px; height: 14px; }
+
+  .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
+  .size-opt { padding: 10px 14px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .custom-note { margin-top: 10px; font-size: 12px; color: var(--stone); }
+
+  .buy { padding: 18px 26px calc(18px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); }
+  .buy-top { display: block; }
+  .buy .label { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); }
+  #price { font-family: var(--display); font-size: 30px; line-height: 1.1; white-space: nowrap; }
+  .buy .meta { display: flex; flex-wrap: wrap; gap: 0 14px; margin-top: 4px; font-size: 12px; color: var(--ink-soft); }
+  .buy .meta div::before { content: '— '; color: var(--stone); }
+  .cta { margin-top: 14px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 10px; background: var(--ink); color: #fff; font-size: 14.5px; font-weight: 500; letter-spacing: .02em; transition: background .2s; }
+  .cta:hover { background: #000; }
+  .fine { margin-top: 9px; text-align: center; font-size: 11.5px; color: var(--stone); }
+
+  /* Request dialog */
+  dialog { margin: auto; width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 0; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(28,26,22,.45); backdrop-filter: blur(3px); }
+  .dlg { padding: 28px; }
+  .dlg h2 { font-family: var(--display); font-weight: 400; font-size: 30px; }
+  .dlg .x { position: absolute; right: 14px; top: 12px; font-size: 24px; line-height: 1; padding: 6px; color: var(--stone); }
+  #req-summary { margin: 14px 0 18px; padding: 12px 14px; background: var(--cream-soft); border-radius: 10px; font-size: 13px; display: grid; gap: 3px; }
+  #req-summary span { display: inline-block; width: 92px; color: var(--stone); }
+  .field { display: block; margin-bottom: 12px; }
+  .field span { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--stone); margin-bottom: 5px; }
+  .field input, .field textarea { width: 100%; font: inherit; font-size: 15px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  .field textarea { min-height: 84px; resize: vertical; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  #req-status { margin-top: 10px; font-size: 13px; color: #8a3b2f; min-height: 1em; }
+  #req-done { text-align: center; padding: 18px 0 6px; }
+  #req-done p { color: var(--ink-soft); margin: 8px 0 18px; }
+
+  #toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0; background: var(--ink); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 13px; transition: .3s; pointer-events: none; z-index: 50; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Phone / tablet: viewer on top, options below, price bar pinned */
+  @media (max-width: 900px) {
+    :root { --head: 54px; }
+    .top { padding: 0 16px; }
+    .brand { font-size: 16px; letter-spacing: .26em; }
+    .brand em { display: none; }
+    .back { display: none; }
+    .ghost-btn span { display: none; }
+    .ghost-btn { padding: 9px 11px; }
+    .studio { display: block; height: auto; }
+    .stage { position: sticky; top: var(--head); height: 42vh; height: 42svh; z-index: 5; border-bottom: 1px solid var(--line); }
+    .title { left: 16px; top: 12px; }
+    .title h1 { font-size: 24px; margin: 0; }
+    .title p { font-size: 14px; }
+    .eyebrow { display: none; }
+    .tools { left: auto; right: 12px; bottom: 12px; transform: none; flex-direction: column; padding: 4px; gap: 4px; }
+    .tools button { padding: 9px; }
+    .tools .t { display: none; }
+    .hint { display: none; }
+    .panel { border-left: 0; }
+    .scroll { overflow: visible; padding: 0 16px 8px; }
+    .buy { position: sticky; bottom: 0; z-index: 6; display: flex; align-items: center; gap: 12px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(44,42,38,.06); }
+    .buy-top { flex: 1; min-width: 0; }
+    .buy .label { font-size: 9.5px; }
+    #price { font-size: 21px; }
+    .buy .meta { display: none; }
+    .buy .cta { margin-top: 0; width: auto; padding: 13px 16px; font-size: 13.5px; white-space: nowrap; }
+    dialog .cta { padding: 14px; }
+    .fine { display: none; }
+    .two { grid-template-columns: 1fr; gap: 0; }
+    .dlg { padding: 22px 18px; }
+  }
+  @media (max-width: 380px) { .piece-opt span { font-size: 11px; } .grid4 { gap: 6px; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">PRIME PIECE<em>Studio</em></a>
+  <span class="spacer"></span>
+  <a class="back" href="custom.html">Prefer to talk it through?</a>
+  <button type="button" class="ghost-btn" id="share" aria-label="Share design">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+    <span>Share design</span>
+  </button>
+</header>
+
+<main class="studio">
+  <section class="stage" aria-label="3D preview">
+    <div id="viewer">
+      <div class="loading">Loading stone…</div>
+      <div id="dim-labels" hidden></div>
+    </div>
+    <div class="title">
+      <div class="eyebrow">One of one · Handcrafted in Auckland</div>
+      <h1 id="piece-name">Coffee Table Plinth</h1>
+      <p id="piece-stone"></p>
+    </div>
+    <div class="tools">
+      <button type="button" id="toggle-dims" aria-pressed="false" aria-label="Dimensions">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18M3 9v6M21 9v6M7 12v-2M11 12v-3M15 12v-2M19 12v-3"/></svg><span class="t">Dimensions</span>
+      </button>
+      <button type="button" id="reset-view" aria-label="Reset view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg><span class="t">Reset view</span>
+      </button>
+    </div>
+    <div class="hint">Drag to turn · scroll to zoom</div>
+  </section>
+
+  <aside class="panel" aria-label="Design your piece">
+    <div class="scroll">
+      <section class="step">
+        <div class="step-head"><span class="n">01</span><h2>Piece</h2></div>
+        <div class="grid4" id="pieces"></div>
+        <p class="copy" id="piece-blurb"></p>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="n">02</span><h2>Stone</h2><span class="aside">$ Classic · $$ Premium · $$$ Rare</span></div>
+        <div class="swatches" id="stones"></div>
+        <div class="stone-info">
+          <h3 id="stone-name"></h3>
+          <div class="type" id="stone-type"></div>
+          <p class="copy" id="stone-desc"></p>
+        </div>
+        <p class="sample" id="sample-note" hidden>Preview: these are sample stones. Real slabs from the workshop go here, each photographed so you can see exactly what you're getting.</p>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="n">03</span><h2 id="place-title">Place your top</h2><span class="pill">One of one</span></div>
+        <p class="copy" id="place-copy"></p>
+        <div class="slab-wrap"><canvas id="slab-canvas" tabindex="0" aria-label="Slab. Drag, or use the arrow keys, to choose where your piece is cut from."></canvas></div>
+        <div id="slab-note"></div>
+        <div class="row-btns">
+          <button type="button" id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></svg>Rotate 90°</button>
+          <button type="button" id="surprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Surprise me</button>
+        </div>
+      </section>
+
+      <section class="step">
+        <div class="step-head"><span class="n">04</span><h2>Size</h2><span class="aside" id="size-note"></span></div>
+        <div class="sizes" id="sizes"></div>
+        <p class="custom-note">Need a different size? Add it in your notes and James will quote it.</p>
+      </section>
+    </div>
+
+    <div class="buy">
+      <div class="buy-top">
+        <div>
+          <div class="label">Indicative price</div>
+          <div id="price"></div>
+        </div>
+        <div class="meta"><div id="delivery"></div><div id="lead"></div></div>
+      </div>
+      <button type="button" class="cta" id="request-open">Request this piece <span aria-hidden="true">→</span></button>
+      <p class="fine">Final quote confirmed by James · 50% deposit starts production</p>
+    </div>
+  </aside>
+</main>
+
+<dialog id="request" aria-labelledby="req-title">
+  <div class="dlg">
+    <button type="button" class="x" data-close aria-label="Close">×</button>
+    <div id="req-body">
+      <h2 id="req-title">Request this piece</h2>
+      <div id="req-summary"></div>
+      <form id="req-form">
+        <div class="two">
+          <label class="field"><span>Name</span><input name="name" required autocomplete="name"></label>
+          <label class="field"><span>Phone</span><input name="phone" type="tel" autocomplete="tel"></label>
+        </div>
+        <label class="field"><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label class="field"><span>Anything else?</span><textarea name="notes" placeholder="Where it's going, a different size, timing…"></textarea></label>
+        <button type="submit" class="cta">Send to James</button>
+        <p id="req-status" role="status"></p>
+        <p class="fine">No payment now. James confirms the final quote personally, then a 50% deposit starts production.</p>
+      </form>
+    </div>
+    <div id="req-done" hidden>
+      <h2>Sent. Thank you.</h2>
+      <p>James has your design, including the exact cut you chose, and will be in touch personally within 24 hours.</p>
+      <button type="button" class="cta" data-close>Back to the studio</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status"></div>
+
+<script type="module" src="studio/studio.js"></script>
+</body>
+</html>

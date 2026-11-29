@@ -5,7 +5,9 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { name, email, piece, stone, notes, imageBase64, imageMime } = req.body;
+  const { name, email, phone, piece, stone, notes, imageBase64, imageMime } = req.body;
+  // Everything below is typed by the customer and goes into HTML email, so escape it.
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
   if (!name || !email) return res.status(400).json({ error: 'Missing required fields' });
 
@@ -22,7 +24,7 @@ export default async function handler(req, res) {
   const attachments = [];
   if (imageBase64) {
     attachments.push({
-      filename: /png/i.test(imageMime || '') ? 'room.png' : 'room.jpg',
+      filename: /design studio/i.test(piece || '') ? 'design.jpg' : /png/i.test(imageMime || '') ? 'room.png' : 'room.jpg',
       content: imageBase64,
     });
   }
@@ -34,14 +36,15 @@ export default async function handler(req, res) {
   const html = `
     <h2 style="font-family:sans-serif;color:#2c2a26;">New Enquiry</h2>
     <table style="font-family:sans-serif;font-size:14px;line-height:2;color:#444;">
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Name</td><td>${name}</td></tr>
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Piece</td><td>${piece}</td></tr>
-      ${stone ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Stone</td><td>${stone}</td></tr>` : ''}
-      ${notes ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Notes</td><td>${notes}</td></tr>` : ''}
+      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Name</td><td>${esc(name)}</td></tr>
+      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Email</td><td><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
+      ${phone ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Phone</td><td><a href="tel:${esc(phone)}">${esc(phone)}</a></td></tr>` : ''}
+      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Piece</td><td>${esc(piece)}</td></tr>
+      ${stone ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Stone</td><td>${esc(stone)}</td></tr>` : ''}
+      ${notes ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;vertical-align:top;">Notes</td><td style="line-height:1.6;">${esc(notes).replace(/\n/g, '<br>')}</td></tr>` : ''}
       <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Photo</td><td>${photoStatus}</td></tr>
     </table>
-    <p style="font-family:sans-serif;font-size:12px;color:#999;margin-top:24px;">Reply directly to this email to respond to ${name}.</p>
+    <p style="font-family:sans-serif;font-size:12px;color:#999;margin-top:24px;">Reply directly to this email to respond to ${esc(name)}.</p>
   `;
 
   try {
@@ -72,7 +75,7 @@ export default async function handler(req, res) {
       <div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#2c2a26;">
         <div style="background:#2c2a26;padding:28px 32px;margin-bottom:24px;">
           <div style="color:#C9A96E;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:4px;">Prime Piece</div>
-          <div style="color:#fff;font-size:22px;font-weight:300;letter-spacing:0.04em;">Thanks, ${name}.</div>
+          <div style="color:#fff;font-size:22px;font-weight:300;letter-spacing:0.04em;">Thanks, ${esc(name)}.</div>
         </div>
         <div style="padding:0 32px 32px;">
           <p style="font-size:14px;line-height:1.75;color:#444;margin-bottom:18px;">Your message has come through — James will be in touch personally within 24 hours.</p>
