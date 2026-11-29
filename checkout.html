@@ -970,6 +970,13 @@
       elements = null;
       // Confirm with the server straight away when the details are already filled in.
       if (document.getElementById('email').value.includes('@')) initStripe();
+    } else if (/^[A-Z0-9]{4,20}$/.test(code.replace(/[^A-Z0-9]/g, ''))) {
+      // Not a promo code — it may be a gift voucher typed in the wrong box. Move it across and
+      // let the voucher check (server-side, against Stripe) decide.
+      document.getElementById('promo-code').value = '';
+      msg.style.display = 'none';
+      document.getElementById('voucher-code').value = code;
+      applyVoucher();
     } else {
       msg.style.color = '#7a3020';
       msg.textContent = 'Invalid promo code.';
