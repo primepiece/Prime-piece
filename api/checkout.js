@@ -178,6 +178,28 @@ export default async function handler(req, res) {
     }
   }
 
+  // GET /api/checkout?admin_mark_sold=1&key=...&items=... — manually mark Christmas Release
+  // boards sold (e.g. sold in person, not through checkout). Protected by ADMIN_ACTION_KEY.
+  // (Lives here rather than its own file: Hobby function limit.)
+  if (req.method === 'GET' && req.query && req.query.admin_mark_sold) {
+    res.setHeader('Cache-Control', 'no-store');
+    const { key, items } = req.query;
+    if (!process.env.ADMIN_ACTION_KEY || key !== process.env.ADMIN_ACTION_KEY) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+    const itemIds = String(items || '').split(',').map(s => s.trim()).filter(Boolean);
+    const invalid = itemIds.filter(id => !isRelease(id));
+    if (!itemIds.length || invalid.length) {
+      return res.status(400).json({ error: 'Pass items=release-red,release-green (valid Christmas Release ids only)', invalid });
+    }
+    try {
+      const boards = await markSold(itemIds, 'manual-admin');
+      return res.status(200).json({ ok: true, markedSold: boards });
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
   // GET /api/checkout?release — whether the Christmas Release is live and which boards have
   // sold, for the gifts page. (Lives here rather than its own file: Hobby function limit.)
   if (req.method === 'GET') {
