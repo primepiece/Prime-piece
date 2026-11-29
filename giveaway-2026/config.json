@@ -1,0 +1,18 @@
+{
+  "post_url": "https://www.instagram.com/p/DgHORz7Tv2F/",
+  "shortcode": "DgHORz7Tv2F",
+  "prize": "$200 NZD Prime Piece gift voucher",
+  "timezone": "Pacific/Auckland",
+  "entries_close_local": "2026-11-29T18:00:00",
+  "host_accounts": ["prime.piece", "simone_anderson"],
+  "entries_per_eligible_comment": 1,
+  "story_bonus_entries": 5,
+  "min_friend_tags_per_comment": 1,
+  "require_distinct_friend_per_comment": false,
+  "replies_policy": "count",
+  "_replies_policy_options": "count = a reply that tags a friend is an entry; review = hold replies for host decision; exclude = top-level comments only",
+  "rules_source": "Host brief (29 Nov 2026). NOT yet checked against the published caption - caption could not be retrieved.",
+  "caption_verified": false,
+  "age_requirement": "UNKNOWN - not yet read from published caption",
+  "residency_requirement": "UNKNOWN - not yet read from published caption"
+}
