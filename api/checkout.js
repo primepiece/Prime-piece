@@ -148,6 +148,11 @@ const isWelcomeEligible = id => !!CATALOG[id] && !NOT_SOLD_ONLINE.has(id) && !WE
 // always free and isn't affected by this.
 export const DELIVERY_FLAT_FEE = 49;
 export const FREE_DELIVERY_THRESHOLD = 500;
+// Rural NZ addresses (RD delivery) cost more to send than the flat fee covers — detected from
+// the address text itself (e.g. "RD 9", "RD1"), no extra field needed. Adjust the dollar amount
+// here if real courier costs change; keep in sync with the same regex in checkout.html.
+export const RURAL_SURCHARGE = 25;
+export const isRuralAddress = addr => /\bRD\s*\d+\b/i.test(addr || '');
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -219,7 +224,7 @@ export default async function handler(req, res) {
   if (!items?.length || !customer?.email || !customer?.name) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
-  if (customer.delivery === 'delivery' && !(customer.address || '').trim()) {
+  if ((customer.delivery === 'delivery' || customer.delivery === 'international') && !(customer.address || '').trim()) {
     return res.status(400).json({ error: 'A delivery address is required for delivery orders' });
   }
 
@@ -297,8 +302,14 @@ export default async function handler(req, res) {
   const giftCardFee = giftCard ? giftCard.fee : 0;
 
   // Delivery fee computed server-side, same as pricing — never trust the client.
+  // International isn't charged automatically: real freight cost varies too much by country and
+  // weight to guess safely, so it's $0 here and James quotes + invoices the actual cost by hand
+  // before sending (same as the Rural surcharge, better to get this right than guess wrong).
   const deliveryMode = physicalTotal > 0 ? (customer.delivery || 'pickup') : 'email';
-  const deliveryFee = (deliveryMode === 'delivery' && physicalTotal < FREE_DELIVERY_THRESHOLD) ? DELIVERY_FLAT_FEE : 0;
+  const rural = deliveryMode === 'delivery' && isRuralAddress(customer.address);
+  const deliveryFee = deliveryMode === 'delivery'
+    ? (physicalTotal < FREE_DELIVERY_THRESHOLD ? DELIVERY_FLAT_FEE : 0) + (rural ? RURAL_SURCHARGE : 0)
+    : 0;
 
   // Promo applied server-side — client value is display-only. The discount is rounded to whole
   // dollars, matching what the checkout page shows.
@@ -370,6 +381,7 @@ export default async function handler(req, res) {
     'metadata[customer_phone]': customer.phone || '',
     'metadata[delivery]': deliveryMode,
     'metadata[delivery_fee]': deliveryFee.toString(),
+    'metadata[rural_surcharge]': rural ? 'true' : 'false',
     'metadata[notes]': customer.notes || '',
     'metadata[items]': itemsLabel,
     'metadata[promo]': discount > 0 ? code : '',
