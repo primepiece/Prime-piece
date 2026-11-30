@@ -178,7 +178,8 @@
   /* No WebGL: keep the studio usable without the 3D view */
   .no-gl-note { display: none; position: absolute; inset: 0; place-items: center; padding: 40px; text-align: center; font-family: var(--display); font-size: 20px; color: var(--ink-soft); }
   .no-gl .no-gl-note { display: grid; }
-  .no-gl .loading, .no-gl .tools, .no-gl .hint, .no-gl #vein-open, .no-gl #reveal-open { display: none !important; }
+  .no-gl .buy .fine { display: block !important; font-size: 14px; }
+  .no-gl .loading, .no-gl .tools, .no-gl .hint, .no-gl #vein-open, .no-gl #reveal-open, .no-gl #room-open { display: none !important; }
 
 
   /* Vein Match */
@@ -253,6 +254,78 @@
     .rv-head { font-size: 44px; margin: 12px 0 10px; }
     .rv-sub { font-size: 18px; }
     .rv-specs { margin: 22px 0 18px; }
+  }
+
+
+  /* See it in your space */
+  .room { position: fixed; inset: 0; z-index: 60; background: #f4efe6; display: flex; flex-direction: column; opacity: 0; transition: opacity .5s ease; }
+  .room.in { opacity: 1; }
+  .rm-top { display: flex; align-items: center; gap: 18px; padding: 16px 24px; border-bottom: 1px solid var(--line); background: rgba(248,244,238,.94); }
+  .rm-heading { font-family: var(--display); font-style: italic; font-size: 19px; color: var(--ink-soft); }
+  .rm-empty { flex: 1; display: grid; place-items: center; padding: 30px 22px; overflow-y: auto; }
+  .rm-empty-inner { max-width: 470px; }
+  .rm-empty h2 { font-family: var(--display); font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.05; margin: 14px 0 12px; }
+  .rm-lede { font-family: var(--display); font-style: italic; font-size: 20px; color: var(--ink-soft); }
+  .rm-tips { list-style: none; margin: 22px 0 26px; border-top: 1px solid var(--line); }
+  .rm-tips li { padding: 10px 0 10px 22px; border-bottom: 1px solid var(--line); font-size: 13.5px; position: relative; }
+  .rm-tips li::before { content: ''; position: absolute; left: 2px; top: 17px; width: 8px; height: 8px; border-radius: 50%; border: 1px solid var(--gold); }
+  .rm-upload { cursor: pointer; }
+  .rm-status { min-height: 1.2em; margin-top: 10px; font-size: 13px; color: var(--ink-soft); text-align: center; }
+  .rm-editor { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr 360px; }
+  .rm-stage { position: relative; min-height: 0; background: #1f1d1a; overflow: hidden; }
+  #rm-photo, .rm-gl, .rm-measure { position: absolute; }
+  #rm-photo { object-fit: fill; user-select: none; -webkit-user-drag: none; }
+  .rm-gl { touch-action: none; cursor: grab; }
+  .rm-gl:active { cursor: grabbing; }
+  .rm-gl canvas { display: block; width: 100%; height: 100%; opacity: 1 !important; }
+  .rm-measure svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+  .rm-measure line { stroke: var(--gold); stroke-width: 2; stroke-dasharray: 6 5; }
+  .rm-h { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: var(--gold); border: 3px solid #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); touch-action: none; cursor: grab; }
+  .rm-panel { overflow-y: auto; background: var(--panel); border-left: 1px solid var(--line); padding: 6px 22px 22px; }
+  .rm-sec { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .rm-sec:last-child { border-bottom: 0; }
+  .rm-name { font-family: var(--display); font-size: 21px; }
+  .rm-dims { font-size: 12px; color: var(--stone); margin-bottom: 12px; }
+  .rm-pieces { margin-bottom: 12px; }
+  .rm-pieces .seg { padding: 7px 11px; font-size: 12px; }
+  .swatch.sm { width: 40px; height: 40px; }
+  .rm-sl { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 10px; font-size: 12.5px; color: var(--ink-soft); padding: 5px 0; }
+  .rm-sl input { width: 100%; accent-color: #9a7a3e; }
+  .rm-hint { font-size: 12px; color: var(--stone); margin-top: 6px; }
+  .rm-scale { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
+  .rm-scale .text-link { margin-left: 4px; color: #7d6234; }
+  .rm-measure-panel { margin-top: 10px; padding: 12px; border-radius: 10px; background: #fff; border: 1px solid rgba(201,169,110,.5); font-size: 12.5px; color: var(--ink-soft); }
+  .rm-ref { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+  .rm-ref input { width: 110px; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; }
+  .rm-mbtns { display: flex; align-items: center; gap: 14px; }
+  .rm-cmp-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); margin-bottom: 10px; }
+  .rm-cmp-head .text-link { text-transform: none; letter-spacing: 0; font-size: 12.5px; color: #7d6234; }
+  .rm-cmp-head .text-link:disabled { opacity: .4; text-decoration: none; cursor: default; }
+  .rm-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .rm-thumbs:empty { display: none; }
+  .rm-thumb { position: relative; border-radius: 6px; overflow: hidden; aspect-ratio: 4 / 3; }
+  .rm-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .rm-thumb span { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 4px; font-size: 9px; color: #fff; background: linear-gradient(transparent, rgba(0,0,0,.6)); text-align: left; }
+  .rm-wide { width: 100%; margin-top: 10px; }
+  .rm-actions .cta { margin-top: 10px; }
+  .rm-more { margin-top: 12px; text-align: center; font-size: 12px; color: var(--stone); }
+  .rm-more label { cursor: pointer; }
+  .rm-honest { margin-top: 14px; font-size: 11.5px; line-height: 1.5; color: var(--stone); }
+  .rm-compare { position: absolute; inset: 0; z-index: 3; background: #f4efe6; display: flex; flex-direction: column; }
+  .rm-compare-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  .rm-grid { flex: 1; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; padding: 18px 24px 30px; align-content: start; }
+  .rm-grid[data-n="2"] { grid-template-columns: repeat(2, 1fr); }
+  .rm-cell img { width: 100%; max-height: calc(100svh - 190px); object-fit: contain; display: block; border-radius: 8px; background: #e9e2d6; }
+  .rm-cell figcaption { display: flex; align-items: baseline; gap: 10px; padding: 8px 2px; font-size: 12.5px; color: var(--ink-soft); flex-wrap: wrap; }
+  .rm-cell strong { font-family: var(--display); font-weight: 500; font-size: 19px; color: var(--ink); }
+  .rm-cell .text-link { margin-left: auto; color: #7d6234; }
+  @media (max-width: 900px) {
+    .rm-top { padding: 12px 16px; }
+    .rm-top .rv-brand { display: none; }
+    .rm-editor { display: flex; flex-direction: column; overflow-y: auto; }
+    .rm-stage { flex: none; height: 58svh; }
+    .rm-panel { border-left: 0; overflow: visible; padding: 4px 16px calc(20px + env(safe-area-inset-bottom)); }
+    .rm-grid { grid-template-columns: 1fr; padding: 14px 16px 24px; }
   }
 
   /* Request dialog */
@@ -344,6 +417,9 @@
     <div class="tools">
       <button type="button" id="ar-open" class="ar-btn" aria-label="View in your room">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg><span class="t">View in your room</span>
+      </button>
+      <button type="button" id="room-open" aria-label="See it in your space">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="16" cy="9" r="1.6"/></svg><span class="t">Your space</span>
       </button>
       <button type="button" id="toggle-dims" aria-pressed="false" aria-label="Dimensions">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h18M3 9v6M21 9v6M7 12v-2M11 12v-3M15 12v-2M19 12v-3"/></svg><span class="t">Dimensions</span>
@@ -482,6 +558,80 @@
       </div>
       <button type="button" class="text-link rv-continue" id="rv-continue">← Continue designing</button>
     </div>
+  </div>
+</section>
+
+<section class="room" id="room" hidden aria-label="See it in your space">
+  <header class="rm-top">
+    <span class="rv-brand">PRIME PIECE</span><span class="rm-heading">See it in your space</span>
+    <button type="button" class="rv-x" id="rm-close" aria-label="Back to the studio">×</button>
+  </header>
+
+  <div class="rm-empty" id="rm-empty">
+    <div class="rm-empty-inner">
+      <div class="rv-eyebrow">Your space</div>
+      <h2>See your piece in your own room</h2>
+      <p class="rm-lede">Add a photo of the space it's going in, then place your piece, in your stone, exactly where you imagine it.</p>
+      <ul class="rm-tips">
+        <li>Stand back so the floor where it will sit is in the picture</li>
+        <li>Hold your phone level, at about waist height</li>
+        <li>Daylight, with the lights the way you live with them</li>
+      </ul>
+      <label class="cta rm-upload">Choose a photo<input type="file" accept="image/*" id="rm-file" hidden></label>
+      <p class="rm-status" id="rm-status" role="status"></p>
+      <p class="fine">Your photo stays on your device. It's never uploaded.</p>
+    </div>
+  </div>
+
+  <div class="rm-editor" id="rm-editor" hidden>
+    <div class="rm-stage" id="rm-stage">
+      <img id="rm-photo" alt="Your room">
+      <div class="rm-gl" id="rm-gl"></div>
+      <div class="rm-measure" id="rm-measure" hidden>
+        <svg><line id="rm-mline"/></svg>
+        <span class="rm-h" id="rm-ha" aria-label="Measure start"></span><span class="rm-h" id="rm-hb" aria-label="Measure end"></span>
+      </div>
+    </div>
+    <aside class="rm-panel">
+      <div class="rm-sec">
+        <div class="rm-name" id="rm-piece"></div>
+        <div class="rm-dims" id="rm-dims"></div>
+        <div class="segs rm-pieces" id="rm-pieces"></div>
+        <div class="swatches rm-stones" id="rm-stones"></div>
+      </div>
+      <div class="rm-sec">
+        <label class="rm-sl"><span>Size</span><input type="range" id="rm-size" min="570" max="1060" step="1"></label>
+        <label class="rm-sl"><span>Turn</span><input type="range" id="rm-turn" min="-180" max="180" step="1"></label>
+        <label class="rm-sl"><span>Camera height</span><input type="range" id="rm-elev" min="2" max="60" step="1"></label>
+        <label class="rm-sl"><span>Light from</span><input type="range" id="rm-light" min="-80" max="80" step="1"></label>
+        <p class="rm-hint">Drag the piece to place it. Pinch or scroll to resize.</p>
+      </div>
+      <div class="rm-sec">
+        <div class="rm-scale"><span id="rm-scale-note"></span>
+          <button type="button" class="text-link" id="rm-measure-open">Measure something</button></div>
+        <div class="rm-measure-panel" id="rm-measure-panel" hidden>
+          <p>Drag the two gold points to each end of something you know the length of, ideally on the floor where the piece will stand (a rug, a sofa, a doorway).</p>
+          <label class="rm-ref"><span>Its real length</span><input type="number" id="rm-ref" inputmode="numeric" min="50" placeholder="e.g. 2200"><span>mm</span></label>
+          <div class="rm-mbtns"><button type="button" class="rv-btn" id="rm-measure-apply">Set scale</button><button type="button" class="text-link" id="rm-measure-cancel">Cancel</button></div>
+        </div>
+      </div>
+      <div class="rm-sec">
+        <div class="rm-cmp-head"><span>Compare</span><button type="button" class="text-link" id="rm-compare-open" disabled>See side by side</button></div>
+        <div class="rm-thumbs" id="rm-thumbs"></div>
+        <button type="button" class="rv-btn rm-wide" id="rm-add">+ Add this look to compare</button>
+      </div>
+      <div class="rm-sec rm-actions">
+        <div class="rv-row"><button type="button" class="rv-btn" id="rm-save">Save image</button><button type="button" class="rv-btn" id="rm-share">Share</button></div>
+        <button type="button" class="cta" id="rm-done">Done</button>
+        <div class="rm-more"><label class="text-link">Change photo<input type="file" accept="image/*" id="rm-file2" hidden></label> · <button type="button" class="text-link" id="rm-reset">Reset placement</button> · <button type="button" class="text-link" id="rm-forget">Remove photo</button></div>
+        <p class="rm-honest">A visual guide, not a measurement. A single photo can't fix scale or lens distortion, so size here is approximate even when measured. For true size, use View in your room (AR) or a tape measure, and James will confirm everything with your quote.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="rm-compare" id="rm-compare" hidden>
+    <div class="rm-compare-top"><span class="rm-heading">Side by side</span><button type="button" class="rv-x" id="rm-compare-close" aria-label="Close compare">×</button></div>
+    <div class="rm-grid" id="rm-grid"></div>
   </div>
 </section>
 

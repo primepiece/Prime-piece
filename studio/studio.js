@@ -8,6 +8,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER, PICK_TYPES } from './config.js';
 import { initVein } from './vein.js';
 import { initReveal } from './reveal.js';
+import { initRoom } from './room.js';
 import { KERF, MATCH_STYLES, cutLayout, boxSurfaceToLayout, toSlab, layoutExtents, partBounds, fits, cutList } from './layout.js';
 
 const $ = sel => document.querySelector(sel);
@@ -812,9 +813,9 @@ function saveDesign() {
   try { localStorage.setItem('pp_studio_design', designParams().toString()); } catch (_) {}
   emit('design');
 }
-function readDesign() {
-  let q = new URLSearchParams(location.search);
-  if (!q.has('p')) { try { const saved = localStorage.getItem('pp_studio_design'); if (saved) q = new URLSearchParams(saved); } catch (_) {} }
+function readDesign(from) {
+  let q = from ? new URLSearchParams(from) : new URLSearchParams(location.search);
+  if (!from && !q.has('p')) { try { const saved = localStorage.getItem('pp_studio_design'); if (saved) q = new URLSearchParams(saved); } catch (_) {} }
   if (PIECES[q.get('p')]) state.piece = q.get('p');
   state.size = q.has('s') && PIECES[state.piece].sizes[+q.get('s')] ? +q.get('s') : (PIECES[state.piece].defaultSize || 0);
   if (STONES.some(s => s.id === q.get('st'))) state.stone = q.get('st');
@@ -824,6 +825,19 @@ function readDesign() {
   state.rot = ROTS.includes(+q.get('r')) ? +q.get('r') : 0;
   state.style = styleOptions().includes(q.get('m')) ? q.get('m') : styleOptions()[0];
   return q.get('j');
+}
+
+// Restore a whole design (e.g. a compared snapshot) from its parameters.
+async function applyDesign(params) {
+  const j = readDesign(params);
+  renderSizes();
+  settlePlacement();
+  buildModel();
+  setActivePick(-1);
+  await setStone(state.stone);
+  renderPicks();
+  if (j !== null && picks()[+j]) setActivePick(+j);
+  drawSlab(); saveDesign();
 }
 
 // Short, stable reference for a design, e.g. "CV-7K2Q" — the same design always gets the same one.
@@ -1035,11 +1049,12 @@ export const app = {
   stone, piece, size, layout, price, picks, pickLabel, get activePick() { return activePick; },
   get model() { return model; }, get feasible() { return feasible; }, get mode() { return mode; },
   slabTexture, slabImage, placeUV, applyPlacement, buildModel, frameCamera, setLightsFor, drawSlab, flyTo,
-  setStone, setPiece, setSize, choosePick, setActivePick, saveDesign, designUrl, designNumber, specLines,
+  setStone, setPiece, setSize, choosePick, applyDesign, designParams, setActivePick, saveDesign, designUrl, designNumber, specLines,
   shareDesign, openRequest, toast, escHtml, reducedMotion, shortName, mountCanvas, setMode, on, emit,
   frameHooks, setCamera(c) { activeCamera = c || camera; resize(); }, resize, isPhone, fmt,
 };
 
 app.vein = initVein(app);
 app.reveal = initReveal(app);
+app.room = initRoom(app);
 if (new URLSearchParams(location.search).has('debug')) window.ppStudio = app;
