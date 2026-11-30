@@ -99,7 +99,8 @@ export function initRoom(app) {
     const w = glEl.clientWidth, h = glEl.clientHeight;
     if (!w || !h) return;
     setCamera(cam, w, h);
-    app.model.group.rotation.y = P.turn * Math.PI / 180;
+    const turn = P.turn * Math.PI / 180;
+    if (app.model.group.rotation.y !== turn) { app.model.group.rotation.y = turn; app.updateContact(); app.refreshShadows(); }
     const box = new THREE.Box3().setFromObject(app.model.group), r = box.getBoundingSphere(new THREE.Sphere()).radius;
     app.setLightsFor(r);
     const az = P.light * Math.PI / 180;
@@ -155,7 +156,7 @@ export function initRoom(app) {
     if (!session) return;
     const s = session; session = null;
     if (s.unmount) { app.setCamera(null); s.unmount(); }
-    if (app.model) app.model.group.rotation.y = 0;
+    if (app.model) { app.model.group.rotation.y = 0; app.updateContact(); }
     app.renderer.toneMappingExposure = s.exposure; app.hemi.intensity = s.hemi; app.key.intensity = s.key; app.key.color.copy(s.keyColor); app.floor.material.opacity = s.floor;
     cam.clearViewOffset();
     root.classList.remove('in'); root.hidden = true;

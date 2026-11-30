@@ -3,8 +3,8 @@
 // Feature modules (vein match, reveal, room) receive the shared `app` object built at the end.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { detectTier, TIER_SETTINGS, studioEnvironment, stoneMaterialParams, deriveSurfaceMaps, ContactShadow } from './render.js';
+import { mitredBox, sideTableStone, sideTableFrame, basinProfile, basinRho, BASIN } from './geometry.js';
 import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER, PICK_TYPES } from './config.js';
 import { initVein } from './vein.js';
 import { initReveal } from './reveal.js';
@@ -98,17 +98,26 @@ if (!HAS_GL) {
     getPixelRatio: () => 1, capabilities: { getMaxAnisotropy: () => 1 }, shadowMap: {} };
   document.documentElement.classList.add('no-gl');
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+// Quality: lighter on phones, more detail on desktop; the reveal and saved images go further.
+const TIER = detectTier(), TS = TIER_SETTINGS[TIER];
+document.documentElement.dataset.tier = TIER;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, TS.pixelRatio));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 // PBR Neutral tone mapping keeps the stone's hue and saturation true to the slab photo.
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 0.92;
+renderer.toneMappingExposure = 1.32;
 renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+// Variance shadows can be blurred, giving the soft-edged shadow of a large studio light.
+renderer.shadowMap.type = THREE.VSMShadowMap;
+// Shadows only change when the piece or the light does, not when the camera moves, so they're
+// re-rendered on demand rather than every frame (a large saving on phones).
+renderer.shadowMap.autoUpdate = false;
+const refreshShadows = () => { renderer.shadowMap.needsUpdate = true; };
 viewer.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
-if (HAS_GL) scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), 0.04).texture;
+// What polished stone reflects: a photo studio of large soft lights (render.js).
+if (HAS_GL) scene.environment = studioEnvironment(renderer);
 
 const camera = new THREE.PerspectiveCamera(32, 1, 10, 20000);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -121,16 +130,19 @@ controls.autoRotate = true;
 controls.autoRotateSpeed = 0.6;
 controls.addEventListener('start', () => { controls.autoRotate = false; leaveTopView(); });
 
-const key = new THREE.DirectionalLight(0xfff6ea, 1.3);
+// Key light matches the big front-left softbox in the environment; it supplies the soft cast
+// shadow. Most of the light on the stone comes from the environment itself (image-based).
+const key = new THREE.DirectionalLight(0xfff4e6, 0.9);
 key.castShadow = true;
-key.shadow.mapSize.set(2048, 2048);
-key.shadow.radius = 6;
-key.shadow.bias = -0.0002;
-const fill = new THREE.DirectionalLight(0xf3f0ff, 0.45);
-const hemi = new THREE.HemisphereLight(0xffffff, 0xd9cfc0, 0.35);
+key.shadow.mapSize.set(TS.shadowMap, TS.shadowMap);
+key.shadow.radius = 22;
+key.shadow.blurSamples = 24;
+key.shadow.bias = -0.0006;
+const fill = new THREE.DirectionalLight(0xf1f0ff, 0.18);
+const hemi = new THREE.HemisphereLight(0xfffaf2, 0xcfc4b4, 0.12);
 scene.add(key, key.target, fill, hemi);
 
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({ opacity: 0.16 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({ opacity: 0.06 }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(floor);
@@ -150,38 +162,50 @@ function slabTexture(st) {
   return texCache.get(st.id);
 }
 
-// Finishes: polished pieces get a hard, glassy clearcoat; honed ones a soft satin.
-const FINISH = {
-  polished: { roughness: 0.22, clearcoat: 0.85, clearcoatRoughness: 0.06, envMapIntensity: 0.8 },
-  honed:    { roughness: 0.62, clearcoat: 0, clearcoatRoughness: 0.5,  envMapIntensity: 0.6 },
-};
-const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, ...FINISH.polished });
+// ── Stone material ──
+// Colour and veining come only from the slab photograph (map). How light meets the surface is set
+// per kind of stone (render.js STONE_LOOKS) and refined by roughness/bump maps derived from the
+// same photograph, so the polish varies where the stone does. Join lines are vertex colours.
+const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true });
+const surfaceCache = new Map();
 let inTopView = false;
 function applyFinish() {
-  Object.assign(stoneMat, FINISH[stone().finish] || FINISH.polished);
-  // Looking straight down, the overhead light's reflection would wash out the stone.
-  if (inTopView) Object.assign(stoneMat, { clearcoat: Math.min(stoneMat.clearcoat, 0.15), envMapIntensity: 0.3, roughness: Math.max(stoneMat.roughness, 0.4) });
+  const st = stone(), p = stoneMaterialParams(st), maps = surfaceCache.get(st.id);
+  stoneMat.roughnessMap = maps ? maps.roughnessMap : null;
+  stoneMat.bumpMap = maps ? maps.bumpMap : null;
+  // Derived roughness maps are stored around mid-grey (= ×1), so the base value is doubled.
+  stoneMat.roughness = maps ? p.roughness * 2 : p.roughness;
+  stoneMat.ior = p.ior; stoneMat.specularIntensity = p.specularIntensity; stoneMat.bumpScale = p.bumpScale;
+  stoneMat.clearcoat = 0; stoneMat.envMapIntensity = p.envMapIntensity;
+  // Looking straight down, the overhead softbox would mirror across the whole top; soften it so
+  // the veining reads, as a photographer would with a polarising filter.
+  if (inTopView) { stoneMat.envMapIntensity = 0.35; stoneMat.roughness = Math.max(stoneMat.roughness, maps ? 0.8 : 0.4); }
   stoneMat.needsUpdate = true;
 }
 function leaveTopView() { if (inTopView) { inTopView = false; applyFinish(); } }
-
-// Soft contact shadow where the piece meets the floor.
-const contactTex = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = 128;
-  const g = c.getContext('2d'), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grd.addColorStop(0, 'rgba(0,0,0,0.55)'); grd.addColorStop(0.55, 'rgba(0,0,0,0.25)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
-  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
-  return new THREE.CanvasTexture(c);
-})();
-function contactShadow(w, d, opacity = 0.5) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity, depthWrite: false }));
-  m.rotation.x = -Math.PI / 2; m.position.y = 0.5; m.renderOrder = -1;
-  m.userData.noExport = true; // AR viewers draw their own ground shadow
-  m.userData.contact = true;
-  return m;
+// Build the photo-derived surface maps once per stone, off the critical path.
+async function ensureSurface(st) {
+  if (!HAS_GL || surfaceCache.has(st.id)) return;
+  surfaceCache.set(st.id, null);
+  const img = slabImage(st);
+  try { await img.decode(); } catch (_) { surfaceCache.delete(st.id); return; }
+  await new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 600 }));
+  surfaceCache.set(st.id, deriveSurfaceMaps(img, TS.surfaceMap, stoneMaterialParams(st).look));
+  if (state.stone === st.id) applyFinish();
 }
-const steelMat = new THREE.MeshStandardMaterial({ color: 0x1b1a18, roughness: 0.5, metalness: 0.55 });
-const holeMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6, metalness: 0.4 });
+
+// Powder-coated steel (side table frames): a satin paint finish, not bare metal.
+const steelMat = new THREE.MeshPhysicalMaterial({ color: 0x151413, roughness: 0.48, metalness: 0.15, clearcoat: 0.25, clearcoatRoughness: 0.45 });
+const holeMat = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.7, metalness: 0.3 });
+
+// Shadow shaped by the piece's real footprint (render.js).
+const contact = HAS_GL ? new ContactShadow(renderer, scene, TS.contact) : null;
+function updateContact() {
+  if (!contact || !model) return;
+  const b = new THREE.Box3().setFromObject(model.group), sz = b.getSize(new THREE.Vector3());
+  const span = Math.max(sz.x, sz.z) * 1.45 + 160;
+  contact.update(model.group, { width: span, depth: span, height: Math.min(sz.y, 420), darkness: 1.15, blur: model.dims.kind === 'box' ? 3.4 : 2.6, opacity: 0.9 });
+}
 
 let model = null;           // { group, stone: [meshes], dims }
 let stoneMeshes = [];       // meshes whose UVs follow the slab placement
@@ -197,104 +221,49 @@ function withSlabLocal(geo, fn) {
   }
   geo.setAttribute('slabLocal', new THREE.BufferAttribute(local, 2));
   if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(n * 2), 2));
+  if (!geo.attributes.color) geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 3).fill(1), 3));
   return geo;
 }
 
-function faceOf(n) {
-  const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
-  if (ay >= ax && ay >= az) return n[1] > 0 ? 'top' : 'bottom';
-  if (az >= ax) return n[2] > 0 ? 'front' : 'back';
-  return n[0] > 0 ? 'right' : 'left';
-}
-
+// Plinths: mitred panels with a small arris and a visible join line (geometry.js). Each face
+// samples the slab through its own part of the cutting layout, so the veins meet across a mitre
+// only where the two parts really were neighbours on the slab.
+const ARRIS = 1.5;
 function buildBox(s) {
   const { L, W, H } = s, style = state.style;
-  // Each face samples the slab through its own part of the cutting layout (layout.js), so the
-  // veins meet across a mitre only where the two parts really were neighbours on the slab.
-  // A 5 mm eased edge, as on the real pieces, so the arrises catch the light.
-  const geo = withSlabLocal(new RoundedBoxGeometry(L, H, W, 4, 5),
-    (x, y, z, n) => boxSurfaceToLayout(style, L, W, H, x, y + H / 2, z, faceOf(n)));
+  const geo = mitredBox(L, W, H, ARRIS, (face, x, up, z) => boxSurfaceToLayout(style, L, W, H, x, up, z, face));
   const mesh = new THREE.Mesh(geo, stoneMat);
-  mesh.position.y = H / 2;
   const g = new THREE.Group();
-  g.add(mesh, contactShadow(L * 1.12, W * 1.12, 0.55));
+  g.add(mesh);
   return { group: g, stone: [mesh], dims: { kind: 'box', L, W, H } };
 }
 
 function buildSide(s) {
-  const R = s.D / 2, H = s.H, T = s.T, g = new THREE.Group();
-  const top = new THREE.Mesh(withSlabLocal(new THREE.CylinderGeometry(R, R, T, 128, 1), (x, y, z) => [x, z]), stoneMat);
-  top.position.y = H - T / 2 + 2;
+  const R = s.D / 2, H = s.H, T = s.T;
+  const frame = sideTableFrame(R, H, T, TS.segments, steelMat);
+  const top = new THREE.Mesh(withSlabLocal(sideTableStone(R, T, TS.segments), (x, y, z) => [x, z]), stoneMat);
+  top.position.y = frame.stoneBottom;
   top.userData.part = 'top';
-  // Steel tray: a lip round the stone and a plate underneath.
-  const lip = new THREE.Mesh(new THREE.CylinderGeometry(R + 6, R + 6, T + 6, 128, 1, true), steelMat);
-  lip.position.y = H - T / 2;
-  const lipIn = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.5, R + 0.5, T + 6, 128, 1, true), steelMat.clone());
-  lipIn.material.side = THREE.DoubleSide; lipIn.position.y = lip.position.y;
-  const ringTop = new THREE.Mesh(new THREE.RingGeometry(R, R + 6, 128), steelMat);
-  ringTop.rotation.x = -Math.PI / 2; ringTop.position.y = H + 3;
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(R + 6, R + 6, 4, 128), steelMat);
-  plate.position.y = H - T - 3;
-  g.add(top, lip, lipIn, ringTop, plate, contactShadow(R * 2.2, R * 2.2, 0.28));
-  // Three square-tube legs and a triangular brace a third of the way up.
-  const legR = R - 28, legW = 20, braceY = H * 0.3, legPts = [];
-  for (let k = 0; k < 3; k++) {
-    const a = (90 + 120 * k) * DEG, x = Math.cos(a) * legR, z = Math.sin(a) * legR;
-    legPts.push(new THREE.Vector3(x, braceY, z));
-    const leg = new THREE.Mesh(new THREE.BoxGeometry(legW, H - T - 5, legW), steelMat);
-    leg.position.set(x, (H - T - 5) / 2, z);
-    leg.rotation.y = -a;
-    g.add(leg);
-  }
-  for (let k = 0; k < 3; k++) {
-    const a = legPts[k], b = legPts[(k + 1) % 3], len = a.distanceTo(b) - legW;
-    const bar = new THREE.Mesh(new THREE.BoxGeometry(len, 14, 14), steelMat);
-    bar.position.copy(a).add(b).multiplyScalar(0.5);
-    bar.lookAt(b.x, braceY, b.z); bar.rotateY(Math.PI / 2);
-    g.add(bar);
-  }
-  return { group: g, stone: [top], dims: { kind: 'round', D: s.D, H } };
+  frame.group.add(top);
+  return { group: frame.group, stone: [top], dims: { kind: 'round', D: s.D, H } };
 }
 
-const BASIN_WALL = 14;
-function basinProfile(sz) {
-  const R = sz.D / 2, H = sz.H, Rb = R * 0.44, t = BASIN_WALL, N = 18;
-  const outer = [], inner = [];
-  for (let i = 0; i <= N; i++) { const p = (i / N) * Math.PI / 2; outer.push([Rb + (R - Rb) * Math.sin(p), H * (1 - Math.cos(p))]); }
-  const Ri = R - t, Rbi = Rb - t * 0.6;
-  for (let i = N; i >= 0; i--) { const p = (i / N) * Math.PI / 2; inner.push([Rbi + (Ri - Rbi) * Math.sin(p), t + (H - t) * (1 - Math.cos(p))]); }
-  return [[0, 0], ...outer, ...inner, [0, t]]; // axis → base → outer wall → rim → inner wall → floor → axis
-}
-
-// A basin is carved from a solid block whose top face is the area chosen on the slab. The rim shows
-// that face exactly. A photo can't show what's inside the block, so the carved surfaces are
-// indicative: inside and out they draw on the same face, measured along the surface and kept
-// within the block, so they never use stone from outside it or streak unnaturally.
-function basinOuterRho(R, depthAlongWall, wallLength) { return R - depthAlongWall * (0.55 * R / wallLength); }
+// Basins are turned from a solid block whose top face is the area chosen on the slab. The rim
+// shows that face exactly; the carved surfaces are indicative (a photo can't show inside a block)
+// and draw on the same face, within the block (geometry.js basinRho).
 function buildBasin(s) {
-  const prof = basinProfile(s), N = (prof.length - 4) / 2;  // outer wall = indices 1..N+1, rim at N+1
-  const R = s.D / 2, arc = [0];
-  for (let j = N; j >= 1; j--) arc[N + 1 - j] = arc[N - j] + Math.hypot(prof[j][0] - prof[j + 1][0], prof[j][1] - prof[j + 1][1]);
-  const wall = arc[N] + prof[1][0];                    // rim → base edge → base centre
-  // Inside: distance along the surface from the drain, scaled to the inner disc of the face.
-  const last = prof.length - 1, inner = []; inner[last] = 0;
-  for (let j = last - 1; j >= N + 2; j--) inner[j] = inner[j + 1] + Math.hypot(prof[j][0] - prof[j + 1][0], prof[j][1] - prof[j + 1][1]);
-  const Ri = prof[N + 2][0], kIn = Ri / inner[N + 2];
-  const geo = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 128);
-  const np = prof.length;
+  const prof = basinProfile(s.D, s.H), rho = basinRho(prof), np = prof.points.length;
+  const geo = new THREE.LatheGeometry(prof.points.map(p => new THREE.Vector2(p.r, p.y)), TS.segments);
   withSlabLocal(geo, (x, y, z, n, i) => {
-    const j = i % np, r = Math.hypot(x, z);
-    if (r < 1e-6) return [0, 0];
-    if (j >= N + 2) { const rho = inner[j] * kIn; return [x / r * rho, z / r * rho]; } // inside of the bowl
-    const down = j === 0 ? wall : arc[N + 1 - j];          // outer wall and base
-    const rho = basinOuterRho(R, down, wall);
-    return [x / r * rho, z / r * rho];
+    const r = Math.hypot(x, z), p = rho[i % np];
+    return r < 1e-6 ? [0, 0] : [x / r * p, z / r * p];
   });
   const bowl = new THREE.Mesh(geo, stoneMat);
-  const hole = new THREE.Mesh(new THREE.CircleGeometry(21, 48), holeMat);
-  hole.rotation.x = -Math.PI / 2; hole.position.y = BASIN_WALL + 0.6;
+  // The waste fitting, seen down the opening.
+  const waste = new THREE.Mesh(new THREE.CylinderGeometry(BASIN.drain - 0.5, BASIN.drain - 0.5, 2, 48), holeMat);
+  waste.position.y = 1;
   const g = new THREE.Group();
-  g.add(bowl, hole, contactShadow(s.D * 0.75, s.D * 0.75, 0.5));
+  g.add(bowl, waste);
   return { group: g, stone: [bowl], dims: { kind: 'round', D: s.D, H: s.H } };
 }
 
@@ -302,12 +271,14 @@ function buildModel() {
   if (model) { scene.remove(model.group); model.group.traverse(o => o.geometry && o.geometry.dispose()); }
   const p = piece(), s = size();
   model = p.shape === 'box' ? buildBox(s) : p.shape === 'side' ? buildSide(s) : buildBasin(s);
-  model.group.traverse(o => { if (o.isMesh && !o.userData.contact) o.castShadow = true; });
+  model.group.traverse(o => { if (o.isMesh) o.castShadow = true; });
   stoneMeshes = model.stone;
   scene.add(model.group);
+  refreshShadows();
   applyPlacement();
   if (mode === 'studio') frameCamera();
   buildDims();
+  updateContact();
   emit('model');
 }
 
@@ -338,10 +309,11 @@ function frameCamera() {
   controls.update();
 }
 function setLightsFor(r) {
-  key.position.set(r * 2.2, r * 4, r * 1.6);
-  fill.position.set(-r * 3, r * 1.5, r * 2);
+  key.position.set(-r * 1.5, r * 4.6, r * 1.7); // high and large, like an overhead softbox: short, soft shadows
+  fill.position.set(r * 3, r * 1.4, r * 1.6);
   key.shadow.normalBias = r * 0.006; // keeps the eased edges free of shadow speckle
   const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2.5; sc.right = sc.top = r * 2.5; sc.near = r * 0.3; sc.far = r * 12; sc.updateProjectionMatrix();
+  refreshShadows();
 }
 
 // ───────────────────────── Dimension lines ─────────────────────────
@@ -417,6 +389,7 @@ function setMode(m) {
   mode = m;
   document.body.dataset.mode = m;
   controls.enabled = m === 'studio' || m === 'reveal' || m === 'vein-done';
+  if (contact) contact.group.visible = m !== 'vein';
   syncDims();
 }
 
@@ -727,9 +700,16 @@ function renderText() {
     : p.shape === 'box'
       ? `Drag to choose the part of the slab your piece is cut from. The top is outlined in white; the dashed pieces are the sides, laid out exactly as James cuts them, ${KERF} mm saw cut included.`
       : 'Drag to choose which part of the slab becomes your tabletop.';
-  $('#price').textContent = `NZD ${fmt(lo)} – ${fmt(hi).slice(1)}`;
-  $('#lead').textContent = p.lead;
-  $('#delivery').textContent = p.delivery;
+  // A slab too small for the piece can't be priced as if it could be made from it.
+  $('#price-label').textContent = feasible ? 'Indicative price' : 'Price';
+  $('#price').textContent = feasible ? `NZD ${fmt(lo)} – ${fmt(hi).slice(1)}` : 'Custom quote';
+  $('#lead').textContent = feasible ? p.lead : 'Needs a larger slab';
+  $('#delivery').textContent = feasible ? p.delivery : 'James will quote it personally';
+  $('#reveal-open').hidden = !feasible || !HAS_GL;
+  // Without 3D there's no reveal, so the request itself becomes the main button.
+  $('#quote-open').hidden = feasible && HAS_GL;
+  $('#quote-open').firstChild.textContent = feasible ? 'Request this piece ' : 'Request a custom quote ';
+  if (!HAS_GL) renderStaticPreview();
   $('#sample-note').hidden = !SAMPLE_SLABS;
   updateSlabNote();
   renderMatching();
@@ -748,6 +728,7 @@ async function setStone(id) {
   renderText();
   renderPicks();
   drawSlab();
+  ensureSurface(st);
   const tex = await slabTexture(st);
   if (state.stone !== id) return;
   stoneMat.map = tex; applyFinish();
@@ -797,6 +778,33 @@ function stepFly() {
   camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e);
   if (fly.k >= 1) fly = null;
 }
+
+// ───────────────────────── Static preview (no WebGL) ─────────────────────────
+// The customer's exact cut of the stone, presented like a sample, beside a photo of a finished
+// Prime Piece of the same type (clearly an example, not their piece).
+const REFERENCE_PHOTOS = {
+  coffee: 'plinth-7.webp', plinth: 'plinth-ascale-viola.jpg', side: 'serpentine-storm-table.webp', basin: 'white-carrara-vessel.webp',
+};
+function renderStaticPreview() {
+  const c = $('#sp-cut'), g = c.getContext('2d'), st = stone(), img = slabImage(st), top = layout().parts[0];
+  const [x0, y0, x1, y1] = top.rect, w = x1 - x0, h = y1 - y0;
+  const k = Math.min(c.width / w, c.height / h) * 0.94;
+  g.clearRect(0, 0, c.width, c.height);
+  g.save();
+  g.translate(c.width / 2, c.height / 2); g.scale(k, k);
+  g.beginPath();
+  if (top.circle) g.arc(0, 0, w / 2, 0, Math.PI * 2); else g.rect(-w / 2, -h / 2, w, h);
+  g.clip();
+  g.rotate(-state.rot * DEG); g.translate(-state.cx, -state.cy);
+  if (img.complete && img.naturalWidth) g.drawImage(img, 0, 0, st.w, st.h); else { g.fillStyle = '#ddd5c8'; g.fillRect(0, 0, st.w, st.h); }
+  g.restore();
+  $('#sp-cut-cap').textContent = `${st.name}, ${size().label} mm`;
+  const ref = $('#sp-ref'), src = REFERENCE_PHOTOS[state.piece];
+  if (ref.getAttribute('src') !== src) ref.src = src;
+  ref.alt = `A finished Prime Piece ${piece().name.toLowerCase()}`;
+  $('#sp-ref-cap').textContent = `A finished Prime Piece ${shortName(state.piece).toLowerCase()} · example`;
+}
+if (!HAS_GL) { on('placement', renderStaticPreview); on('slabimage', renderStaticPreview); }
 
 // ───────────────────────── Design link + memory ─────────────────────────
 function designParams() {
@@ -953,13 +961,14 @@ function openRequest() {
     <div><span>Stone</span>${escHtml(stone().name)} · ${escHtml(stone().type)}</div>
     ${sp.style ? `<div><span>Matching</span>${escHtml(sp.style)}</div>` : ''}
     ${activePick >= 0 ? `<div><span>Cut</span>James's pick: ${escHtml(pickLabel(picks()[activePick]))}</div>` : ''}
-    <div><span>Indicative</span>NZD ${fmt(lo)} – ${fmt(hi).slice(1)}</div>
+    <div><span>${feasible ? 'Indicative' : 'Price'}</span>${feasible ? `NZD ${fmt(lo)} – ${fmt(hi).slice(1)}` : 'Custom quote (this slab is too small for this size)'}</div>
     <div><span>Timing</span>${escHtml(piece().lead)}</div>
     <div><span>Design</span>No. ${designNumber()}</div>`;
   $('#req-status').textContent = '';
   dialog.showModal();
 }
 $('#request-open').addEventListener('click', openRequest);
+$('#quote-open').addEventListener('click', openRequest);
 dialog.addEventListener('click', e => { if (e.target === dialog || e.target.closest('[data-close]')) dialog.close(); });
 
 // One image for James: the 3D render beside the slab with the full cutting layout marked.
@@ -998,7 +1007,7 @@ $('#req-form').addEventListener('submit', async e => {
     `Cut: ${sp.where}.`,
     sp.style ? `Vein matching: ${sp.style}.` : '',
     `Cut list: ${sp.cuts.join('; ')}.`,
-    `Indicative price shown: NZD ${fmt(lo)}–${fmt(hi)}.`,
+    feasible ? `Indicative price shown: NZD ${fmt(lo)}–${fmt(hi)}.` : 'No price shown: custom quote requested (slab too small for this size).',
     data.phone ? `Phone: ${data.phone}.` : '',
     activePick >= 0 ? `James's pick: ${pickLabel(picks()[activePick])}.` : '',
     !feasible ? 'Note: the slab as photographed is too small for fully matched sides at this size.' : '',
@@ -1048,6 +1057,7 @@ export const app = {
   THREE, scene, camera, controls, renderer, HAS_GL, state, key, fill, hemi, floor, stoneMat, steelMat,
   stone, piece, size, layout, price, picks, pickLabel, get activePick() { return activePick; },
   get model() { return model; }, get feasible() { return feasible; }, get mode() { return mode; },
+  TIER, TS, updateContact, refreshShadows, stoneMaterialParams: () => stoneMaterialParams(stone()),
   slabTexture, slabImage, placeUV, applyPlacement, buildModel, frameCamera, setLightsFor, drawSlab, flyTo,
   setStone, setPiece, setSize, choosePick, applyDesign, designParams, setActivePick, saveDesign, designUrl, designNumber, specLines,
   shareDesign, openRequest, toast, escHtml, reducedMotion, shortName, mountCanvas, setMode, on, emit,

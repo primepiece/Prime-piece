@@ -50,6 +50,8 @@ export function initReveal(app) {
     root.hidden = false;
     document.documentElement.classList.add('rv-open');
     requestAnimationFrame(() => root.classList.add('in'));
+    session.pr = app.renderer.getPixelRatio();
+    app.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     session.unmount = app.mountCanvas(stage);
     app.setMode('reveal');
     // Softer, gallery light.
@@ -88,6 +90,7 @@ export function initReveal(app) {
     root.classList.remove('in');
     document.documentElement.classList.remove('rv-open');
     s.unmount();
+    app.renderer.setPixelRatio(s.pr); app.resize();
     Object.assign(app.controls, { minDistance: s.cam.min, maxDistance: s.cam.max, autoRotate: s.cam.rotate, autoRotateSpeed: s.cam.speed });
     app.camera.position.copy(s.cam.pos); app.controls.target.copy(s.cam.tgt);
     app.key.intensity = s.light.key; app.hemi.intensity = s.light.hemi; app.floor.material.opacity = s.light.floor;
@@ -112,13 +115,19 @@ export function initReveal(app) {
     // The piece, rendered fresh at poster size from the hero angle.
     const r = app.renderer, cam = app.camera, ctl = app.controls;
     const keep = { pr: r.getPixelRatio(), size: r.getSize(new THREE.Vector2()), aspect: cam.aspect, pos: cam.position.clone(), tgt: ctl.target.clone() };
-    const RW = 1080, RH = 820;
-    r.setPixelRatio(1); r.setSize(RW, RH, false);
+    // Rendered at twice the final size and scaled down (supersampling) with a finer shadow map:
+    // slower, but it's a single frame and the result is the cleanest the browser can make.
+    const RW = 1080, RH = 820, SS = 2;
+    r.setPixelRatio(1); r.setSize(RW * SS, RH * SS, false);
+    const keyShadow = app.key.shadow, mapWas = keyShadow.mapSize.x;
+    keyShadow.mapSize.set(4096, 4096); keyShadow.map?.dispose(); keyShadow.map = null; app.refreshShadows();
     cam.aspect = RW / RH; cam.updateProjectionMatrix();
     const hero = heroPose(cam.aspect);
     cam.position.copy(hero.pos).sub(hero.tgt).multiplyScalar(0.84).add(hero.tgt); cam.lookAt(hero.tgt);
     r.render(app.scene, cam);
+    g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
     g.drawImage(r.domElement, 0, 150, RW, RH);
+    keyShadow.mapSize.set(mapWas, mapWas); keyShadow.map?.dispose(); keyShadow.map = null; app.refreshShadows();
     r.setPixelRatio(keep.pr); r.setSize(keep.size.x, keep.size.y, false);
     cam.aspect = keep.aspect; cam.position.copy(keep.pos); ctl.target.copy(keep.tgt); cam.updateProjectionMatrix();
     app.resize();

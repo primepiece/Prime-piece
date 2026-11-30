@@ -5,6 +5,8 @@
 //     light, crop to the stone, save it in studio/slabs/, and enter its real size in millimetres.
 //     `reserved` lists areas already cut or promised (x, y from the slab photo's top-left corner,
 //     in mm) so nobody can place a piece over them. `finish` is 'polished' (default) or 'honed'.
+//     `character` sets how the stone meets light: 'white-marble', 'dark-marble', 'breccia',
+//     'quartzite' or 'onyx' (render.js STONE_LOOKS). It never changes the stone's colour or veining.
 //     `picks` are James's picks: his favourite cuts on the slab. Each has x/y (centre of the top,
 //     in mm), a `type` from PICK_TYPES (or your own `label`), and a `quote` in James's words.
 //     Optional: `rot` (0/90/180/270), `style` ('cross' or 'band' for plinths) and `pieces` (which
@@ -41,32 +43,32 @@ export const TIERS = {
 export const STONES = [
   // Sizes below are estimates from the photos: replace w/h with each slab's measured size.
   // Picks are starter placeholders: James to rewrite in his own words.
-  { id: 'carrara',         name: 'Carrara',         type: 'White marble',        tier: 'classic', w: 3000, h: 1890,
+  { id: 'carrara',         name: 'Carrara',         type: 'White marble',        character: 'white-marble', tier: 'classic', w: 3000, h: 1890,
     desc: 'Cool white ground with fine grey veining raking across on the diagonal.', reserved: [],
     picks: [
       { x: 1350, y: 1040, type: 'quiet', quote: 'Fine grey veins raking evenly across. Calm, classic Carrara at its very best.' },
       { x: 750,  y: 570,  type: 'waterfall', pieces: ['coffee', 'plinth'], quote: 'The denser veining up here really comes alive running over the mitred edges.' },
     ] },
-  { id: 'calacatta-gold',  name: 'Calacatta Gold',  type: 'White & gold marble', tier: 'premium', w: 2400, h: 1350,
+  { id: 'calacatta-gold',  name: 'Calacatta Gold',  type: 'White & gold marble', character: 'white-marble', tier: 'premium', w: 2400, h: 1350,
     desc: 'Warm ivory broken into large clasts by soft gold and taupe veins.', reserved: [],
     picks: [
       { x: 1200, y: 610, type: 'favourite', quote: 'I love the way two gold veins cross right through the middle of the top.' },
       { x: 480,  y: 950, type: 'quiet', quote: 'Big white clasts and softer veining. Bright, calm and beautifully understated.' },
     ] },
-  { id: 'nero-marquina',   name: 'Nero Marquina',   type: 'Black marble',        tier: 'premium', w: 1500, h: 1500,
+  { id: 'nero-marquina',   name: 'Nero Marquina',   type: 'Black marble',        character: 'dark-marble', tier: 'premium', w: 1500, h: 1500,
     desc: 'Deep black with a bright white web of fine veining.', reserved: [],
     picks: [
       { x: 1100, y: 330, type: 'statement', quote: 'The densest white web on the slab. This one stops people in their tracks.' },
       { x: 600,  y: 850, type: 'favourite', quote: "There's a rare swirl in the stone right here. A true one-off." },
     ] },
-  { id: 'calacatta-viola', name: 'Calacatta Viola', type: 'White & violet marble', tier: 'rare', w: 3200, h: 1600,
+  { id: 'calacatta-viola', name: 'Calacatta Viola', type: 'White & violet marble', character: 'breccia', tier: 'rare', w: 3200, h: 1600,
     desc: 'Bold white breccia set in rivers of plum, burgundy and charcoal.', reserved: [],
     picks: [
       { x: 1450, y: 800, type: 'statement', pieces: ['coffee'], quote: 'Heavy plum and burgundy rivers straight through. Perfect for a bold, sculptural coffee table.' },
       { x: 2300, y: 800, type: 'waterfall', pieces: ['coffee', 'plinth'], quote: 'These plum veins would look incredible wrapping over the mitred edges.' },
       { x: 2650, y: 1250, type: 'quiet', pieces: ['side', 'basin'], quote: 'One big clean white clast framed in plum. Bold, but balanced.' },
     ] },
-  { id: 'amazonite',       name: 'Amazonite',       type: 'Quartzite',           tier: 'rare',    w: 1800, h: 1013,
+  { id: 'amazonite',       name: 'Amazonite',       type: 'Quartzite',           character: 'quartzite', tier: 'rare',    w: 1800, h: 1013,
     desc: 'Turquoise crystal fields in a silver-grey matrix, laced with white.', reserved: [],
     picks: [
       { x: 1080, y: 700, type: 'favourite', quote: 'The deepest, brightest turquoise on the slab. I love this section.' },

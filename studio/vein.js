@@ -21,7 +21,8 @@ export function initVein(app) {
   // ── Build the rig: slab + parts on hinges, all in the layout frame (top centre at 0,0) ──
   function buildRig(tex) {
     const st = app.stone(), state = app.state, p = app.piece(), s = app.size(), L = app.layout();
-    const mat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.25, clearcoat: 0.7, clearcoatRoughness: 0.08, transparent: true });
+    const look = app.stoneMaterialParams();
+    const mat = new THREE.MeshPhysicalMaterial({ map: tex, roughness: look.roughness, ior: look.ior, specularIntensity: look.specularIntensity, transparent: true });
     const slabMat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, transparent: true, color: 0xffffff });
     const rig = new THREE.Group(), meshes = [];
 
@@ -253,6 +254,7 @@ export function initVein(app) {
       if (!run) return;
       if (!run.paused) run.t = Math.min(T.end, run.t + dt);
       apply(run.t);
+      app.refreshShadows(); // parts are moving
       if (run.t >= T.end) finish();
     };
     app.frameHooks.add(run.hook);
