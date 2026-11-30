@@ -6,6 +6,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER, PICK_TYPES } from './config.js';
+import { initVein } from './vein.js';
 import { KERF, MATCH_STYLES, cutLayout, boxSurfaceToLayout, toSlab, layoutExtents, partBounds, fits, cutList } from './layout.js';
 
 const $ = sel => document.querySelector(sel);
@@ -263,11 +264,30 @@ function basinProfile(sz) {
   return [[0, 0], ...outer, ...inner, [0, t]]; // axis → base → outer wall → rim → inner wall → floor → axis
 }
 
+// A basin is carved from a solid block whose top face is the area chosen on the slab. The rim shows
+// that face exactly. A photo can't show what's inside the block, so the carved surfaces are
+// indicative: inside and out they draw on the same face, measured along the surface and kept
+// within the block, so they never use stone from outside it or streak unnaturally.
+function basinOuterRho(R, depthAlongWall, wallLength) { return R - depthAlongWall * (0.55 * R / wallLength); }
 function buildBasin(s) {
-  const geo = new THREE.LatheGeometry(basinProfile(s).map(([r, y]) => new THREE.Vector2(r, y)), 128);
-  // A basin is carved from a solid block whose top face is the area chosen on the slab. A photo
-  // only shows that face, so the stone inside the block is taken to run straight down from it.
-  withSlabLocal(geo, (x, y, z) => [x, z]);
+  const prof = basinProfile(s), N = (prof.length - 4) / 2;  // outer wall = indices 1..N+1, rim at N+1
+  const R = s.D / 2, arc = [0];
+  for (let j = N; j >= 1; j--) arc[N + 1 - j] = arc[N - j] + Math.hypot(prof[j][0] - prof[j + 1][0], prof[j][1] - prof[j + 1][1]);
+  const wall = arc[N] + prof[1][0];                    // rim → base edge → base centre
+  // Inside: distance along the surface from the drain, scaled to the inner disc of the face.
+  const last = prof.length - 1, inner = []; inner[last] = 0;
+  for (let j = last - 1; j >= N + 2; j--) inner[j] = inner[j + 1] + Math.hypot(prof[j][0] - prof[j + 1][0], prof[j][1] - prof[j + 1][1]);
+  const Ri = prof[N + 2][0], kIn = Ri / inner[N + 2];
+  const geo = new THREE.LatheGeometry(prof.map(([r, y]) => new THREE.Vector2(r, y)), 128);
+  const np = prof.length;
+  withSlabLocal(geo, (x, y, z, n, i) => {
+    const j = i % np, r = Math.hypot(x, z);
+    if (r < 1e-6) return [0, 0];
+    if (j >= N + 2) { const rho = inner[j] * kIn; return [x / r * rho, z / r * rho]; } // inside of the bowl
+    const down = j === 0 ? wall : arc[N + 1 - j];          // outer wall and base
+    const rho = basinOuterRho(R, down, wall);
+    return [x / r * rho, z / r * rho];
+  });
   const bowl = new THREE.Mesh(geo, stoneMat);
   const hole = new THREE.Mesh(new THREE.CircleGeometry(21, 48), holeMat);
   hole.rotation.x = -Math.PI / 2; hole.position.y = BASIN_WALL + 0.6;
@@ -700,7 +720,7 @@ function renderText() {
   $('#size-note').textContent = p.shape === 'box' ? 'Length × depth × height, mm' : 'Diameter × height, mm';
   $('#place-title').textContent = p.shape === 'basin' ? 'Choose your block' : 'Place your cut';
   $('#place-copy').textContent = p.shape === 'basin'
-    ? 'Your basin is carved from a solid block. Drag the circle to choose the face of stone it is carved from; the veining shown inside the bowl is how that face would carry down through the block.'
+    ? 'Your basin is carved from a solid block. Drag the circle to choose the face of stone it is cut from. The rim shows that face exactly; the carved bowl is an indication, as the stone inside a block is only revealed as James carves it.'
     : p.shape === 'box'
       ? `Drag to choose the part of the slab your piece is cut from. The top is outlined in white; the dashed pieces are the sides, laid out exactly as James cuts them, ${KERF} mm saw cut included.`
       : 'Drag to choose which part of the slab becomes your tabletop.';
@@ -1017,3 +1037,6 @@ export const app = {
   shareDesign, openRequest, toast, escHtml, reducedMotion, shortName, mountCanvas, setMode, on, emit,
   frameHooks, setCamera(c) { activeCamera = c || camera; resize(); }, resize, isPhone, fmt,
 };
+
+app.vein = initVein(app);
+if (new URLSearchParams(location.search).has('debug')) window.ppStudio = app;
