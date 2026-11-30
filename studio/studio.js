@@ -7,6 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER, PICK_TYPES } from './config.js';
 import { initVein } from './vein.js';
+import { initReveal } from './reveal.js';
 import { KERF, MATCH_STYLES, cutLayout, boxSurfaceToLayout, toSlab, layoutExtents, partBounds, fits, cutList } from './layout.js';
 
 const $ = sel => document.querySelector(sel);
@@ -420,7 +421,8 @@ function setMode(m) {
 
 let last = performance.now();
 renderer.setAnimationLoop(now => {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // Real time (capped only for tab switches), so animations finish on schedule on slower devices.
+  const dt = Math.min(0.25, (now - last) / 1000); last = now;
   stepFly();
   frameHooks.forEach(fn => fn(dt, now));
   if (activeCamera === camera) controls.update();
@@ -1039,4 +1041,5 @@ export const app = {
 };
 
 app.vein = initVein(app);
+app.reveal = initReveal(app);
 if (new URLSearchParams(location.search).has('debug')) window.ppStudio = app;
