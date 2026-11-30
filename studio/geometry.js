@@ -114,7 +114,7 @@ export function sideTableFrame(R, H, T, segments, steel) {
 // Turned from a solid block: a flat polished rim with small round-overs, 18 mm walls, a deep
 // curved bowl, flat base and a 44 mm waste opening. Each profile point is tagged so the stone
 // can be mapped honestly (rim exact; carved surfaces indicative, kept within the block).
-export const BASIN = { wall: 18, floor: 20, drain: 22, round: 3, baseRatio: 0.45 };
+export const BASIN = { wall: 15, floor: 20, drain: 22, round: 3, baseRatio: 0.4 };
 
 export function basinProfile(D, H) {
   const R = D / 2, B = BASIN, t = B.wall, r = B.round, Rb = R * B.baseRatio, N = 22;
@@ -122,7 +122,8 @@ export function basinProfile(D, H) {
   add(B.drain, 0, 'base');
   add(Rb, 0, 'base');
   // Outer wall: from the base edge, curving out and up to just below the rim.
-  for (let i = 1; i <= N; i++) { const a = (i / N) * Math.PI / 2; add(Rb + (R - Rb) * Math.sin(a), (H - r) * (1 - Math.cos(a)), 'outer'); }
+  // A full, rounded belly like the turned vessels: the wall swells out early and rises steeply.
+  for (let i = 1; i <= N; i++) { const a = (i / N) * Math.PI / 2; add(Rb + (R - Rb) * Math.pow(Math.sin(a), 0.62), (H - r) * (1 - Math.cos(a)), 'outer'); }
   // Rim: outer round-over, flat top, inner round-over.
   for (let i = 1; i <= 4; i++) { const a = (i / 4) * Math.PI / 2; add(R - r + Math.cos(a) * r, H - r + Math.sin(a) * r, 'rim'); }
   for (let i = 0; i <= 4; i++) { const a = (i / 4) * Math.PI / 2; add(R - t + r - Math.sin(a) * r, H - r + Math.cos(a) * r, 'rim'); }
@@ -130,8 +131,9 @@ export function basinProfile(D, H) {
   const Ri = R - t, Rf = Rb - t * 0.4;
   for (let i = N; i >= 0; i--) { const a = (i / N) * Math.PI / 2; add(Rf + (Ri - Rf) * Math.sin(a), B.floor + (H - r - B.floor) * (1 - Math.cos(a)), 'inner'); }
   add(B.drain + 3, B.floor, 'inner');
-  // Waste opening, with a small chamfer.
-  add(B.drain, B.floor - 3, 'hole');
+  // Waste opening: a polished chamfer, then the bore.
+  add(B.drain + 1, B.floor - 2, 'hole');
+  add(B.drain, B.floor - 4, 'hole');
   add(B.drain, 0, 'hole');
   return { points: P, R, Ri };
 }

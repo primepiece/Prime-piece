@@ -142,7 +142,7 @@ const fill = new THREE.DirectionalLight(0xf1f0ff, 0.18);
 const hemi = new THREE.HemisphereLight(0xfffaf2, 0xcfc4b4, 0.12);
 scene.add(key, key.target, fill, hemi);
 
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({ opacity: 0.06 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({ opacity: 0.035 }));
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 scene.add(floor);
@@ -197,6 +197,7 @@ async function ensureSurface(st) {
 // Powder-coated steel (side table frames): a satin paint finish, not bare metal.
 const steelMat = new THREE.MeshPhysicalMaterial({ color: 0x151413, roughness: 0.48, metalness: 0.15, clearcoat: 0.25, clearcoatRoughness: 0.45 });
 const holeMat = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.7, metalness: 0.3 });
+const chromeMat = new THREE.MeshPhysicalMaterial({ color: 0xd9dadc, metalness: 1, roughness: 0.12 });
 
 // Shadow shaped by the piece's real footprint (render.js).
 const contact = HAS_GL ? new ContactShadow(renderer, scene, TS.contact) : null;
@@ -259,11 +260,13 @@ function buildBasin(s) {
     return r < 1e-6 ? [0, 0] : [x / r * p, z / r * p];
   });
   const bowl = new THREE.Mesh(geo, stoneMat);
-  // The waste fitting, seen down the opening.
-  const waste = new THREE.Mesh(new THREE.CylinderGeometry(BASIN.drain - 0.5, BASIN.drain - 0.5, 2, 48), holeMat);
-  waste.position.y = 1;
+  // A polished chrome waste, seen down the opening (as when installed).
+  const waste = new THREE.Mesh(new THREE.CylinderGeometry(BASIN.drain - 0.5, BASIN.drain - 0.5, 2, 48), chromeMat);
+  waste.position.y = BASIN.floor - 6;
+  const bore = new THREE.Mesh(new THREE.CylinderGeometry(BASIN.drain - 0.6, BASIN.drain - 0.6, BASIN.floor - 6, 48, 1, true), holeMat);
+  bore.material = holeMat.clone(); bore.material.side = THREE.BackSide; bore.position.y = (BASIN.floor - 6) / 2;
   const g = new THREE.Group();
-  g.add(bowl, waste);
+  g.add(bowl, waste, bore);
   return { group: g, stone: [bowl], dims: { kind: 'round', D: s.D, H: s.H } };
 }
 

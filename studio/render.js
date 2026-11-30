@@ -53,11 +53,12 @@ export function studioEnvironment(renderer) {
 // marble is a dielectric (IOR ≈ 1.49–1.66) with a near-mirror surface; quartzite polishes
 // harder; honed stone scatters its reflections. No lacquer-style clearcoat.
 export const STONE_LOOKS = {
-  'white-marble': { roughness: 0.11, ior: 1.55, specular: 0.9, veinPolish: 0.05, relief: 0.35, haze: 0.012 },
-  'breccia':      { roughness: 0.12, ior: 1.55, specular: 0.9, veinPolish: 0.08, relief: 0.5,  haze: 0.014 },
-  'dark-marble':  { roughness: 0.075, ior: 1.57, specular: 1.0, veinPolish: 0.06, relief: 0.3,  haze: 0.01 },
-  'quartzite':    { roughness: 0.085, ior: 1.54, specular: 1.0, veinPolish: 0.09, relief: 0.55, haze: 0.012 },
-  'onyx':         { roughness: 0.09, ior: 1.57, specular: 0.95, veinPolish: 0.04, relief: 0.25, haze: 0.01 },
+  // Tuned against Prime Piece product photos: polished pieces show crisp softbox reflections.
+  'white-marble': { roughness: 0.065, ior: 1.55, specular: 0.9, veinPolish: 0.05, relief: 0.3,  haze: 0.01 },
+  'breccia':      { roughness: 0.075, ior: 1.55, specular: 0.9, veinPolish: 0.08, relief: 0.45, haze: 0.012 },
+  'dark-marble':  { roughness: 0.05, ior: 1.57, specular: 1.0, veinPolish: 0.06, relief: 0.25, haze: 0.008 },
+  'quartzite':    { roughness: 0.06, ior: 1.54, specular: 1.0, veinPolish: 0.09, relief: 0.5,  haze: 0.01 },
+  'onyx':         { roughness: 0.07, ior: 1.57, specular: 0.95, veinPolish: 0.04, relief: 0.2,  haze: 0.008 },
 };
 export const HONED = { roughness: 0.55, specular: 0.55, reliefBoost: 2.2 };
 
