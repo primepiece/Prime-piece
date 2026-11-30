@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER } from './config.js';
 
 const $ = sel => document.querySelector(sel);
@@ -97,8 +98,10 @@ const viewer = $('#viewer');
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+// PBR Neutral tone mapping keeps the stone's hue and saturation true to the slab photo
+// (ACES, the usual default, darkens and desaturates it).
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.toneMappingExposure = 1.0;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 viewer.prepend(renderer.domElement);
@@ -112,17 +115,19 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.maxPolarAngle = 88 * DEG;
+controls.minPolarAngle = 0;
 controls.enablePan = false;
 controls.autoRotate = true;
 controls.autoRotateSpeed = 0.6;
-controls.addEventListener('start', () => { controls.autoRotate = false; });
+controls.addEventListener('start', () => { controls.autoRotate = false; leaveTopView(); });
 
 const key = new THREE.DirectionalLight(0xfff6ea, 1.6);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 key.shadow.radius = 6;
 key.shadow.bias = -0.0004;
-scene.add(key, key.target, new THREE.HemisphereLight(0xffffff, 0xd9cfc0, 0.5));
+const fill = new THREE.DirectionalLight(0xf3f0ff, 0.45);
+scene.add(key, key.target, fill, new THREE.HemisphereLight(0xffffff, 0xd9cfc0, 0.35));
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(20000, 20000), new THREE.ShadowMaterial({ opacity: 0.16 }));
 floor.rotation.x = -Math.PI / 2;
@@ -143,7 +148,35 @@ function slabTexture(st) {
   return texCache.get(st.id);
 }
 
-const stoneMat = new THREE.MeshPhysicalMaterial({ roughness: 0.28, clearcoat: 0.5, clearcoatRoughness: 0.18, color: 0xffffff });
+// Finishes: polished pieces get a hard, glassy clearcoat; honed ones a soft satin.
+const FINISH = {
+  polished: { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1 },
+  honed:    { roughness: 0.62, clearcoat: 0, clearcoatRoughness: 0.5,  envMapIntensity: 0.6 },
+};
+const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, ...FINISH.polished });
+let inTopView = false;
+function applyFinish() {
+  Object.assign(stoneMat, FINISH[stone().finish] || FINISH.polished);
+  // Looking straight down, the overhead light's reflection would wash out the stone, so the
+  // top view softens the gloss to show the veining clearly.
+  if (inTopView) Object.assign(stoneMat, { clearcoat: Math.min(stoneMat.clearcoat, 0.15), envMapIntensity: 0.3, roughness: Math.max(stoneMat.roughness, 0.4) });
+  stoneMat.needsUpdate = true;
+}
+function leaveTopView() { if (inTopView) { inTopView = false; applyFinish(); } }
+
+// Soft contact shadow where the piece meets the floor (directional shadows alone look floaty).
+const contactTex = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const g = c.getContext('2d'), grd = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grd.addColorStop(0, 'rgba(0,0,0,0.55)'); grd.addColorStop(0.55, 'rgba(0,0,0,0.25)'); grd.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(c);
+})();
+function contactShadow(w, d, opacity = 0.5) {
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.5; m.renderOrder = -1;
+  return m;
+}
 const steelMat = new THREE.MeshStandardMaterial({ color: 0x1b1a18, roughness: 0.5, metalness: 0.55 });
 const holeMat = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.6, metalness: 0.4 });
 
@@ -168,19 +201,19 @@ function buildBox(s) {
   const { L, W, H } = s;
   // Box faces unfold around the top like a cross: each side is the strip of slab next to the
   // matching top edge, so the veins run over every mitred edge exactly as they do in the workshop.
-  const geo = withSlabLocal(new THREE.BoxGeometry(L, H, W), (x, y, z, n) => {
+  // A 3 mm eased edge, as on the real pieces, so the arrises catch the light.
+  const geo = withSlabLocal(new RoundedBoxGeometry(L, H, W, 3, 3), (x, y, z, n) => {
     const down = H / 2 - y; // distance below the top edge
-    if (n[1] > 0.5) return [x, z];
-    if (n[2] > 0.5) return [x, W / 2 + down];
-    if (n[2] < -0.5) return [x, -W / 2 - down];
-    if (n[0] > 0.5) return [L / 2 + down, z];
-    if (n[0] < -0.5) return [-L / 2 - down, z];
-    return [x, z];
+    const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
+    if (n[1] > 0 && ay >= ax && ay >= az) return [x, z];
+    if (n[1] < 0 && ay >= ax && ay >= az) return [x, z];
+    if (az >= ax) return n[2] > 0 ? [x, W / 2 + down] : [x, -W / 2 - down];
+    return n[0] > 0 ? [L / 2 + down, z] : [-L / 2 - down, z];
   });
   const mesh = new THREE.Mesh(geo, stoneMat);
   mesh.position.y = H / 2;
   const g = new THREE.Group();
-  g.add(mesh);
+  g.add(mesh, contactShadow(L * 1.12, W * 1.12, 0.55));
   return { group: g, stone: [mesh], dims: { kind: 'box', L, W, H } };
 }
 
@@ -197,7 +230,7 @@ function buildSide(s) {
   ringTop.rotation.x = -Math.PI / 2; ringTop.position.y = H + 3;
   const plate = new THREE.Mesh(new THREE.CylinderGeometry(R + 6, R + 6, 4, 128), steelMat);
   plate.position.y = H - T - 3;
-  g.add(top, lip, lipIn, ringTop, plate);
+  g.add(top, lip, lipIn, ringTop, plate, contactShadow(R * 2.2, R * 2.2, 0.28));
   // Three square-tube legs and a triangular brace a third of the way up.
   const legR = R - 28, legW = 20, braceY = H * 0.3, legPts = [];
   for (let k = 0; k < 3; k++) {
@@ -231,7 +264,7 @@ function buildBasin(s) {
   const hole = new THREE.Mesh(new THREE.CircleGeometry(21, 48), holeMat);
   hole.rotation.x = -Math.PI / 2; hole.position.y = BASIN_WALL + 0.6;
   const g = new THREE.Group();
-  g.add(bowl, hole);
+  g.add(bowl, hole, contactShadow(s.D * 0.75, s.D * 0.75, 0.5));
   return { group: g, stone: [bowl], dims: { kind: 'round', D: s.D, H: s.H } };
 }
 
@@ -239,7 +272,7 @@ function buildModel() {
   if (model) { scene.remove(model.group); model.group.traverse(o => o.geometry && o.geometry.dispose()); }
   const p = piece(), s = size();
   model = p.shape === 'box' ? buildBox(s) : p.shape === 'side' ? buildSide(s) : buildBasin(s);
-  model.group.traverse(o => { if (o.isMesh) { o.castShadow = true; } });
+  model.group.traverse(o => { if (o.isMesh && o.material.map !== contactTex) { o.castShadow = true; } });
   stoneMeshes = model.stone;
   scene.add(model.group);
   applyPlacement();
@@ -262,6 +295,7 @@ function applyPlacement() {
 }
 
 function frameCamera() {
+  leaveTopView();
   const box = new THREE.Box3().setFromObject(model.group);
   const sphere = box.getBoundingSphere(new THREE.Sphere());
   const r = sphere.radius;
@@ -274,6 +308,7 @@ function frameCamera() {
   controls.minDistance = dist * 0.45; controls.maxDistance = dist * 2.2;
   camera.near = dist / 50; camera.far = dist * 20; camera.updateProjectionMatrix();
   key.position.set(r * 2.2, r * 4, r * 1.6);
+  fill.position.set(-r * 3, r * 1.5, r * 2);
   const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2; sc.right = sc.top = r * 2; sc.near = r * 0.5; sc.far = r * 10; sc.updateProjectionMatrix();
   controls.update();
 }
@@ -327,7 +362,7 @@ function resize() {
   camera.aspect = w / h; camera.updateProjectionMatrix();
 }
 new ResizeObserver(() => { resize(); if (model) frameCamera(); }).observe(viewer);
-renderer.setAnimationLoop(() => { controls.update(); renderer.render(scene, camera); placeDimLabels(); });
+renderer.setAnimationLoop(() => { stepFly(); controls.update(); renderer.render(scene, camera); placeDimLabels(); });
 
 // ───────────────────────── Slab placement canvas ─────────────────────────
 const slabCanvas = $('#slab-canvas');
@@ -521,7 +556,7 @@ async function setStone(id) {
   drawSlab();
   const tex = await slabTexture(st);
   if (state.stone !== id) return;
-  stoneMat.map = tex; stoneMat.needsUpdate = true;
+  stoneMat.map = tex; applyFinish();
   applyPlacement();
 }
 
@@ -545,6 +580,23 @@ $('#toggle-dims').addEventListener('click', e => {
   dimGroup.visible = showDims; dimLabels.hidden = !showDims;
 });
 $('#reset-view').addEventListener('click', () => { frameCamera(); controls.autoRotate = true; });
+// Straight down onto the top: the truest view of the veining the customer chose.
+$('#top-view').addEventListener('click', () => {
+  controls.autoRotate = false;
+  inTopView = true; applyFinish();
+  const box = new THREE.Box3().setFromObject(model.group), d = camera.position.distanceTo(controls.target);
+  const t = new THREE.Vector3(0, box.max.y, 0);
+  flyTo(t.clone().add(new THREE.Vector3(0, d, 0.001)), t);
+});
+let fly = null;
+function flyTo(pos, target) { fly = { p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target, k: 0 }; }
+function stepFly() {
+  if (!fly) return;
+  fly.k = Math.min(1, fly.k + 0.06);
+  const e = 1 - Math.pow(1 - fly.k, 3);
+  camera.position.lerpVectors(fly.p0, fly.p1, e); controls.target.lerpVectors(fly.t0, fly.t1, e);
+  if (fly.k >= 1) fly = null;
+}
 
 // ───────────────────────── Share link ─────────────────────────
 function designUrl() {

@@ -4,7 +4,11 @@
 //   - STONES: one entry per physical slab in the workshop. Photograph the slab square-on in even
 //     light, crop to the stone, save it in studio/slabs/, and enter its real size in millimetres.
 //     `reserved` lists areas already cut or promised (x, y from the slab photo's top-left corner,
-//     in mm) so nobody can place a piece over them.
+//     in mm) so nobody can place a piece over them. `finish` is 'polished' (default) or 'honed'.
+//     For a true-to-life result: shoot the whole slab landscape, straight-on, in daylight or under
+//     even diffused light with no glare, and export at least 5000px wide (that's ~0.5 mm per pixel
+//     on a 2.4 m slab). The studio stretches the photo to exactly w × h mm, so the veining on the
+//     3D piece is life-size.
 //   - PIECES: the sizes offered and the base price for each (Classic-tier stone). Premium and
 //     Rare stones multiply the base price by the TIERS multiplier.
 //
