@@ -5,6 +5,9 @@
 //     light, crop to the stone, save it in studio/slabs/, and enter its real size in millimetres.
 //     `reserved` lists areas already cut or promised (x, y from the slab photo's top-left corner,
 //     in mm) so nobody can place a piece over them. `finish` is 'polished' (default) or 'honed'.
+//     `picks` are James's picks: the best spots on the slab (centre of the top, in mm), shown to
+//     customers as markers with James's note. To find a spot's x/y, open design.html?edit=1 and
+//     click the slab: the coordinates are copied, ready to paste here.
 //     For a true-to-life result: shoot the whole slab landscape, straight-on, in daylight or under
 //     even diffused light with no glare, and export at least 5000px wide (that's ~0.5 mm per pixel
 //     on a 2.4 m slab). The studio stretches the photo to exactly w × h mm, so the veining on the
@@ -27,16 +30,37 @@ export const TIERS = {
 // w/h: the slab's real size in mm (the photo is stretched to exactly this).
 export const STONES = [
   // Sizes below are estimates from the photos: replace w/h with each slab's measured size.
+  // Picks are starter placeholders: James to rewrite in his own words.
   { id: 'carrara',         name: 'Carrara',         type: 'White marble',        tier: 'classic', w: 3000, h: 1890,
-    desc: 'Cool white ground with fine grey veining raking across on the diagonal.', reserved: [] },
+    desc: 'Cool white ground with fine grey veining raking across on the diagonal.', reserved: [],
+    picks: [
+      { x: 1350, y: 1040, title: 'Calm diagonal rake', note: 'Fine grey veins raking evenly across. The classic, quiet Carrara look.' },
+      { x: 750,  y: 570,  title: 'More movement', note: 'Denser veining up here gives the top a bit more energy.' },
+    ] },
   { id: 'calacatta-gold',  name: 'Calacatta Gold',  type: 'White & gold marble', tier: 'premium', w: 2400, h: 1350,
-    desc: 'Warm ivory broken into large clasts by soft gold and taupe veins.', reserved: [] },
+    desc: 'Warm ivory broken into large clasts by soft gold and taupe veins.', reserved: [],
+    picks: [
+      { x: 1200, y: 610, title: 'Gold through the centre', note: 'Two gold veins cross right through the middle of the top.' },
+      { x: 480,  y: 950, title: 'Bright and quiet', note: 'Big white clasts with softer veining. Lighter and cleaner.' },
+    ] },
   { id: 'nero-marquina',   name: 'Nero Marquina',   type: 'Black marble',        tier: 'premium', w: 1500, h: 1500,
-    desc: 'Deep black with a bright white web of fine veining.', reserved: [] },
+    desc: 'Deep black with a bright white web of fine veining.', reserved: [],
+    picks: [
+      { x: 1100, y: 330, title: 'The brightest web', note: 'The densest white veining on the slab. The most dramatic cut.' },
+      { x: 600,  y: 850, title: 'The swirl', note: 'A rare swirl in the stone, right in your top. A true one-off.' },
+    ] },
   { id: 'calacatta-viola', name: 'Calacatta Viola', type: 'White & violet marble', tier: 'rare', w: 3200, h: 1600,
-    desc: 'Bold white breccia set in rivers of plum, burgundy and charcoal.', reserved: [] },
+    desc: 'Bold white breccia set in rivers of plum, burgundy and charcoal.', reserved: [],
+    picks: [
+      { x: 1450, y: 800,  title: 'The plum river', note: 'The heaviest burgundy and plum runs straight through the middle.' },
+      { x: 2650, y: 1250, title: 'Framed white', note: 'A big clean white clast framed in plum. Bold but balanced.' },
+    ] },
   { id: 'amazonite',       name: 'Amazonite',       type: 'Quartzite',           tier: 'rare',    w: 1800, h: 1013,
-    desc: 'Turquoise crystal fields in a silver-grey matrix, laced with white.', reserved: [] },
+    desc: 'Turquoise crystal fields in a silver-grey matrix, laced with white.', reserved: [],
+    picks: [
+      { x: 1080, y: 700, title: 'Richest turquoise', note: 'The deepest, brightest turquoise crystals on the slab.' },
+      { x: 900,  y: 380, title: 'Turquoise and silver', note: 'Turquoise fields either side of a silver channel.' },
+    ] },
 ].map(s => ({ ...s, img: `studio/slabs/${s.id}.jpg`, thumb: `studio/slabs/${s.id}-thumb.jpg` }));
 
 const AUCKLAND = 'Auckland delivery · NZ freight';

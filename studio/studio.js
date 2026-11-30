@@ -173,6 +173,7 @@ const contactTex = (() => {
 function contactShadow(w, d, opacity = 0.5) {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, opacity, depthWrite: false }));
   m.rotation.x = -Math.PI / 2; m.position.y = 0.5; m.renderOrder = -1;
+  m.userData.noExport = true; // AR viewers draw their own ground shadow
   return m;
 }
 const steelMat = new THREE.MeshStandardMaterial({ color: 0x1b1a18, roughness: 0.5, metalness: 0.55 });
@@ -223,7 +224,7 @@ function buildSide(s) {
   const lip = new THREE.Mesh(new THREE.CylinderGeometry(R + 6, R + 6, T + 6, 128, 1, true), steelMat);
   lip.position.y = H - T / 2;
   const lipIn = new THREE.Mesh(new THREE.CylinderGeometry(R + 0.5, R + 0.5, T + 6, 128, 1, true), steelMat);
-  lipIn.material = steelMat.clone(); lipIn.material.side = THREE.BackSide; lipIn.position.y = lip.position.y;
+  lipIn.material = steelMat.clone(); lipIn.material.side = THREE.DoubleSide; lipIn.position.y = lip.position.y;
   const ringTop = new THREE.Mesh(new THREE.RingGeometry(R, R + 6, 128), steelMat);
   ringTop.rotation.x = -Math.PI / 2; ringTop.position.y = H + 3;
   const plate = new THREE.Mesh(new THREE.CylinderGeometry(R + 6, R + 6, 4, 128), steelMat);
@@ -430,8 +431,11 @@ function drawSlab(ctx = slabCtx, canvas = slabCanvas, cssW = slabCanvas.clientWi
   ctx.font = '600 10px "Inter Tight", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   const label = state.piece === 'basin' ? 'YOUR BOWL' : 'YOUR TOP';
   const tw = ctx.measureText(label).width + 16;
-  ctx.fillStyle = 'rgba(20,18,15,0.62)'; roundRect(ctx, sx - tw / 2, sy - 10, tw, 20, 10); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.fillText(label, sx, sy + 0.5);
+  // On a James's pick, the pick's star already marks the spot.
+  if (canvas !== slabCanvas || activePick < 0) {
+    ctx.fillStyle = 'rgba(20,18,15,0.62)'; roundRect(ctx, sx - tw / 2, sy - 10, tw, 20, 10); ctx.fill();
+    ctx.fillStyle = '#fff'; ctx.fillText(label, sx, sy + 0.5);
+  }
   for (const r of st.reserved || []) {
     ctx.font = '600 10px "Inter Tight", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.9)';
     ctx.fillText((r.label || 'Reserved').toUpperCase(), (r.x + r.w / 2) * scale, (r.y + r.h / 2) * scale);
@@ -442,6 +446,7 @@ function roundRect(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); 
 // Dragging: screen delta → slab delta (inverse of the 90° display rotation).
 let drag = null;
 slabCanvas.addEventListener('pointerdown', e => {
+  if (EDIT_MODE) { copySpot(e); return; }
   slabCanvas.setPointerCapture(e.pointerId);
   drag = { x: e.clientX, y: e.clientY, cx: state.cx, cy: state.cy };
   slabCanvas.classList.add('dragging');
@@ -452,6 +457,7 @@ slabCanvas.addEventListener('pointermove', e => {
   const k = 1 / slabView.scale;
   const [cx, cy] = clampCentre(drag.cx + (e.clientX - drag.x) * k, drag.cy + (e.clientY - drag.y) * k);
   if (overlapsReserved(cx, cy)) { flashSlab(); return; }
+  if (cx !== state.cx || cy !== state.cy) setActivePick(-1);
   state.cx = cx; state.cy = cy;
   requestUpdate();
 });
@@ -463,7 +469,7 @@ slabCanvas.addEventListener('keydown', e => {
   if (!mv) return;
   e.preventDefault();
   const [cx, cy] = clampCentre(state.cx + mv[0], state.cy + mv[1]);
-  if (!overlapsReserved(cx, cy)) { state.cx = cx; state.cy = cy; requestUpdate(); writeUrl(); }
+  if (!overlapsReserved(cx, cy)) { state.cx = cx; state.cy = cy; setActivePick(-1); requestUpdate(); writeUrl(); }
 });
 let flashT;
 function flashSlab() { $('#slab-note').textContent = 'That part of the slab is already reserved.'; clearTimeout(flashT); flashT = setTimeout(updateSlabNote, 1800); }
@@ -486,10 +492,58 @@ $('#rotate').addEventListener('click', () => {
   if (overlapsReserved(cx, cy)) settlePlacement();
   requestUpdate(); writeUrl();
 });
-$('#surprise').addEventListener('click', () => {
+
+// ───────────────────────── James's picks ─────────────────────────
+// The best spots on each slab, marked by James in config.js. Tapping one moves the cut there
+// and shows his note. Slabs without picks fall back to a random free spot ("Surprise me").
+const picksLayer = $('#picks-layer');
+let activePick = -1;
+const picks = () => stone().picks || [];
+const escHtml = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function renderPicks() {
+  const st = stone();
+  picksLayer.innerHTML = picks().map((p, i) => `
+    <button type="button" class="pick" data-pick="${i}" aria-pressed="${i === activePick}"
+      style="left:${(p.x / st.w * 100).toFixed(2)}%;top:${(p.y / st.h * 100).toFixed(2)}%"
+      aria-label="James's pick: ${escHtml(p.title)}"><span aria-hidden="true">★</span></button>`).join('');
+  $('#next-pick-label').textContent = picks().length ? "James's picks" : 'Surprise me';
+}
+function setActivePick(i) {
+  if (i === activePick) return;
+  activePick = i;
+  const p = picks()[i], card = $('#pick-card');
+  card.hidden = !p;
+  if (p) { $('#pick-title').textContent = p.title; $('#pick-note').textContent = p.note || ''; }
+  picksLayer.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pick === i));
+}
+function choosePick(i) {
+  const p = picks()[i];
+  if (!p) return;
+  const rot = [0, 90, 180, 270].includes(p.rot) ? p.rot : state.rot;
+  state.rot = fitsSlab(footprint(), rot) ? rot : state.rot;
+  [state.cx, state.cy] = clampCentre(p.x, p.y);
+  if (overlapsReserved(state.cx, state.cy)) settlePlacement();
+  controls.autoRotate = false;
+  setActivePick(-1); setActivePick(i);
+  requestUpdate(); writeUrl();
+}
+picksLayer.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) choosePick(+b.dataset.pick); });
+$('#next-pick').addEventListener('click', () => {
+  if (picks().length) return choosePick((activePick + 1) % picks().length);
   state.rot = [0, 90, 180, 270][Math.floor(Math.random() * 4)];
   settlePlacement(true); requestUpdate(); writeUrl();
 });
+
+// design.html?edit=1 — click the slab to copy a spot's coordinates for config.js.
+const EDIT_MODE = new URLSearchParams(location.search).has('edit');
+function copySpot(e) {
+  const r = slabCanvas.getBoundingClientRect(), k = 1 / slabView.scale;
+  const x = Math.round((e.clientX - r.left) * k), y = Math.round((e.clientY - r.top) * k);
+  const line = `{ x: ${x}, y: ${y}, title: '', note: '' },`;
+  navigator.clipboard?.writeText(line).catch(() => {});
+  toast(`${stone().name}: x ${x}, y ${y} mm (copied)`);
+}
 
 // ───────────────────────── Panel UI ─────────────────────────
 const ICONS = {
@@ -548,9 +602,11 @@ function renderText() {
 }
 
 async function setStone(id) {
+  if (id !== state.stone) setActivePick(-1);
   state.stone = id;
   const st = stone();
   renderText();
+  renderPicks();
   settlePlacement();
   drawSlab();
   const tex = await slabTexture(st);
@@ -600,9 +656,14 @@ function stepFly() {
 // ───────────────────────── Share link ─────────────────────────
 function designUrl() {
   const q = new URLSearchParams({ p: state.piece, s: state.size, st: state.stone, x: Math.round(state.cx), y: Math.round(state.cy), r: state.rot });
+  if (activePick >= 0) q.set('j', activePick);
   return `${location.origin}${location.pathname}?${q}`;
 }
-function writeUrl() { history.replaceState(null, '', designUrl()); }
+function writeUrl() {
+  const u = new URL(designUrl()), cur = new URLSearchParams(location.search);
+  if (cur.has('edit')) u.searchParams.set('edit', cur.get('edit'));
+  history.replaceState(null, '', u);
+}
 function readUrl() {
   const q = new URLSearchParams(location.search);
   if (PIECES[q.get('p')]) state.piece = q.get('p');
@@ -625,6 +686,79 @@ $('#share').addEventListener('click', async () => {
   catch (_) { prompt('Copy your design link:', url); }
 });
 
+// ───────────────────────── View in your room (AR) ─────────────────────────
+// The exact piece on screen (shape, size, stone and cut) is exported as a real-scale glTF model
+// and opened with Google's <model-viewer>: WebXR / Scene Viewer on Android, Quick Look on iPhone
+// (model-viewer converts it to USDZ itself). On a computer we show a QR code to the same design.
+const MODEL_VIEWER = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@3.5.0/dist/model-viewer.min.js';
+const QR_LIB = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+const arDlg = $('#ar-dlg');
+const isPhone = () => matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad/i.test(navigator.userAgent) || navigator.maxTouchPoints > 1;
+let arUrl = null;
+
+async function exportGLB() {
+  leaveTopView();
+  const { GLTFExporter } = await import('three/addons/exporters/GLTFExporter.js');
+  stoneMat.map = await slabTexture(stone()); applyFinish(); applyPlacement(); // texture may still be loading
+  stoneMat.map.userData.mimeType = 'image/jpeg'; // keep the file small
+  const clone = model.group.clone(true), drop = [];
+  clone.traverse(o => { if (o.userData.noExport) drop.push(o); });
+  drop.forEach(o => o.parent.remove(o));
+  clone.scale.setScalar(0.001); // scene is in mm; glTF is in metres, so AR shows it life-size
+  const root = new THREE.Scene(); root.add(clone);
+  const glb = await new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 2048 });
+  return URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+}
+
+function loadScript(src) {
+  return new Promise((res, rej) => { const el = document.createElement('script'); el.src = src; el.onload = res; el.onerror = rej; document.head.appendChild(el); });
+}
+
+async function openAR() {
+  const phone = isPhone();
+  $('#ar-mobile').hidden = !phone; $('#ar-desktop').hidden = phone; $('#ar-status').textContent = '';
+  $('#ar-sub').textContent = `Your ${piece().name.toLowerCase()} in ${stone().name}, ${size().label} mm, at its real size.`;
+  arDlg.showModal();
+  if (!phone) {
+    try {
+      if (!window.qrcode) await loadScript(QR_LIB);
+      const qr = window.qrcode(0, 'M');
+      const u = new URL(designUrl()); u.searchParams.set('ar', '1');
+      qr.addData(u.toString()); qr.make();
+      $('#ar-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (_) { $('#ar-status').textContent = 'Could not make the QR code. Open this page on your phone instead.'; }
+    return;
+  }
+  const go = $('#ar-go'), stage = $('#ar-stage');
+  go.disabled = true;
+  stage.innerHTML = '<div class="ar-loading">Preparing your piece…</div>';
+  try {
+    await import(MODEL_VIEWER);
+    if (arUrl) URL.revokeObjectURL(arUrl);
+    arUrl = await exportGLB();
+    const mv = document.createElement('model-viewer');
+    Object.entries({
+      src: arUrl, ar: '', 'ar-modes': 'webxr scene-viewer quick-look', 'ar-scale': 'fixed', 'ar-placement': 'floor',
+      'camera-controls': '', 'auto-rotate': '', 'camera-orbit': '25deg 58deg auto', 'shadow-intensity': '1', 'tone-mapping': 'neutral',
+      alt: `${piece().name} in ${stone().name}`,
+    }).forEach(([k, v]) => mv.setAttribute(k, v));
+    mv.innerHTML = '<span slot="ar-button" hidden></span>';
+    mv.addEventListener('load', () => {
+      stage.querySelector('.ar-loading')?.remove();
+      if (mv.canActivateAR) go.disabled = false;
+      else $('#ar-status').textContent = "This phone's browser can't do AR. On iPhone, open the page in Safari; on Android, in Chrome.";
+    }, { once: true });
+    mv.addEventListener('ar-status', e => { if (e.detail.status === 'failed') $('#ar-status').textContent = 'AR could not start. Try again, or move to a brighter spot.'; });
+    stage.appendChild(mv);
+    go.onclick = () => mv.activateAR();
+  } catch (err) {
+    stage.innerHTML = '';
+    $('#ar-status').textContent = 'Something went wrong preparing your piece. Please try again.';
+  }
+}
+$('#ar-open').addEventListener('click', openAR);
+arDlg.addEventListener('click', e => { if (e.target === arDlg || e.target.closest('[data-close]')) arDlg.close(); });
+
 // ───────────────────────── Request flow ─────────────────────────
 const dialog = $('#request');
 $('#request-open').addEventListener('click', () => {
@@ -633,6 +767,7 @@ $('#request-open').addEventListener('click', () => {
     <div><span>Piece</span>${piece().name}</div>
     <div><span>Size</span>${size().label} mm</div>
     <div><span>Stone</span>${stone().name} · ${stone().type}</div>
+    ${activePick >= 0 ? `<div><span>Cut</span>James's pick: ${escHtml(picks()[activePick].title)}</div>` : ''}
     <div><span>Indicative</span>NZD ${fmt(lo)} – ${fmt(hi).slice(1)}</div>
     <div><span>Timing</span>${piece().lead}</div>`;
   $('#req-status').textContent = '';
@@ -673,6 +808,7 @@ $('#req-form').addEventListener('submit', async e => {
     `Cut: centre ${Math.round(state.cx)} mm from left, ${Math.round(state.cy)} mm from top of the ${st.name} slab photo (${st.w} × ${st.h} mm), rotated ${state.rot}°.`,
     `Indicative price shown: NZD ${fmt(lo)}–${fmt(hi)}.`,
     data.phone ? `Phone: ${data.phone}.` : '',
+    activePick >= 0 ? `James's pick: ${picks()[activePick].title}.` : '',
     data.notes ? `Customer notes: ${data.notes}` : '',
     `Design link: ${designUrl()}`,
   ].filter(Boolean).join('\n');
@@ -706,5 +842,9 @@ settlePlacement();
 resize();
 buildModel();
 renderText();
+const startPick = new URLSearchParams(location.search).get('j');
 setStone(state.stone).then(() => viewer.classList.add('ready'), () => viewer.classList.add('ready'));
+renderPicks();
+if (startPick !== null && picks()[+startPick]) setActivePick(+startPick);
+if (new URLSearchParams(location.search).has('ar') && isPhone()) setTimeout(openAR, 600);
 new ResizeObserver(() => drawSlab()).observe(slabCanvas.parentElement);
