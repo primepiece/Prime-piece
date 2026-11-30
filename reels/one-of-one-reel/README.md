@@ -1,3 +1,36 @@
+# Prime Piece — "One of One" (V2, 150th post)
+
+Vertical 1080 × 1920, 30 fps, 11.9 s. **Status: V2, ready to post once the hook numbers are confirmed (below).**
+`index.html` is V2. No voice; add music in the Instagram app.
+
+- Render: `renders/prime-piece-one-of-one_v2.mp4` · feed crop `renders/prime-piece-one-of-one_v2_4x5.mp4`
+- Re-render: `npx hyperframes render -q high -o renders/<name>.mp4`
+
+| Film time | What | File |
+| --- | --- | --- |
+| 0.0 – 3.3 | Six boards, 0.55 s cuts (Volcanic Ash, Emerald Vein, White Haven, Pink Storm, Golden Dune, Teal Tide). "In just two months." / "52 boards crafted." / "Only 12 remain." | `compositions/v2-hook.html` |
+| 3.3 – 5.5 | Stone macros from the plinth footage (red marble sweep, polished plinth edge, veining under the book). "Every piece, different." | `compositions/v2-atelier.html` |
+| 5.06 – 5.5 | The frame closes into an 840 × 1050 plate | same |
+| 5.5 – 8.9 | Furniture (pink onyx side table) · Plinths · Basins (vessel basin) · Bespoke (engraved sign), each with slow movement; plate collapses to a hairline | same |
+| 8.9 – 11.9 | Hairline draws in; PRIME PIECE letter by letter; *One of One.* | `compositions/v2-reveal.html` |
+
+Type: Cormorant Garamond Light/Light Italic for every line, Inter Tight 500 caps (0.34em tracking) for labels; ivory #EFE6D6
+on #12100E. Grade: one restrained Product Polish treatment (slight warmth) on every image and clip via `data-color-grading`.
+
+**Before posting, confirm the hook numbers.** They are the owner's figures, not checked against site data. On 30 Nov
+boards.html listed 38 boards & platters, 14 available; 29 boards/platters were added in Oct–Nov. Change the lines in
+`compositions/v2-hook.html` (`#h-l1`–`#h-l3`) and re-render if they differ.
+
+Framing: the 1800 px board photos carry a PRIME PIECE watermark under each board; the hook shows them at 1.263× anchored
+to the top so the watermark stays out of frame. The basin plate is the supplied image (it reads as a render; swap in a
+photo of an installed basin when there is one).
+
+Kept warnings: hook lines sit at ~1.0 s each by brief (3 lines in ~3 s), just under HyperFrames' read-time floor.
+
+V1 ("Gone.") follows. Its root is `archive/v1-index.html`: copy it over `index.html` to re-render V1.
+
+---
+
 # Prime Piece — "Gone." (One of One reel)
 
 Vertical 1080 × 1920, 30 fps, 16.65 s. **Status: v1, ready to post.** No voice; add music in the Instagram app.
