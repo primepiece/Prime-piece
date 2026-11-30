@@ -219,6 +219,9 @@ export default async function handler(req, res) {
   if (!items?.length || !customer?.email || !customer?.name) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
+  if (customer.delivery === 'delivery' && !(customer.address || '').trim()) {
+    return res.status(400).json({ error: 'A delivery address is required for delivery orders' });
+  }
 
   const secretKey = process.env.STRIPE_SECRET_KEY;
   if (!secretKey) return res.status(500).json({ error: 'Stripe not configured' });

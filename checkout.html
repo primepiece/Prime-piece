@@ -689,6 +689,7 @@
     const email = document.getElementById('email').value.trim();
 
     if (!firstName || !lastName || !email || !email.includes('@')) return;
+    if (deliveryMode === 'delivery' && document.getElementById('address').value.trim().length < 10) return;
 
     document.getElementById('pay-btn-text').textContent = 'Setting up payment…';
     document.getElementById('pay-btn').disabled = true;
@@ -794,6 +795,7 @@
 
     } catch (err) {
       showError(err.message);
+      document.getElementById('pay-btn').disabled = false;
       document.getElementById('pay-btn-text').textContent = 'Pay Securely Now →';
     }
   }
@@ -833,7 +835,6 @@
   // ── Form submit ─────────────────────────────────────────
   document.getElementById('pay-btn').addEventListener('click', async () => {
     clearError();
-    if (!elements) { await initStripe(); return; }
 
     const firstName = document.getElementById('first-name').value.trim();
     const lastName = document.getElementById('last-name').value.trim();
@@ -841,6 +842,9 @@
 
     if (!firstName || !lastName) { showError('Please enter your full name.'); return; }
     if (!email || !email.includes('@')) { showError('Please enter a valid email address.'); return; }
+    if (deliveryMode === 'delivery' && document.getElementById('address').value.trim().length < 10) { showError('Please enter your delivery address.'); return; }
+
+    if (!elements) { await initStripe(); return; }
 
     const card = giftCardPayload();
     if (card && !card.to) { showError('Add who the printed card is for.'); return; }
