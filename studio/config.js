@@ -26,23 +26,17 @@ export const TIERS = {
 
 // w/h: the slab's real size in mm (the photo is stretched to exactly this).
 export const STONES = [
-  { id: 'maroon-magic',  name: 'Maroon Magic',  type: 'Burgundy marble',      tier: 'classic', w: 2400, h: 1600,
-    desc: 'Deep oxblood ground cracked with ivory veins.', reserved: [] },
-  { id: 'silver-drift',  name: 'Silver Drift',  type: 'White marble',         tier: 'classic', w: 2400, h: 1600,
-    desc: 'Soft white with grey veining drifting on the diagonal.', reserved: [] },
-  { id: 'blush-granite', name: 'Blush Granite', type: 'White granite',        tier: 'classic', w: 2400, h: 1600,
-    desc: 'Chalk-white stone with a fine web of lilac and charcoal lines.', reserved: [] },
-  { id: 'emerald-vein',  name: 'Emerald Vein',  type: 'Deep green marble',    tier: 'premium', w: 2400, h: 1600,
-    desc: 'Forest green packed with bright white crystalline veining.',
-    reserved: [{ x: 1650, y: 0, w: 750, h: 900, label: 'Reserved' }] },
-  { id: 'lava-vein',     name: 'Lava Vein',     type: 'Black & gold marble',  tier: 'premium', w: 2400, h: 1600,
-    desc: 'Near-black stone with gold and white veins torn across it.', reserved: [] },
-  { id: 'teal-tide',     name: 'Teal Tide',     type: 'Teal quartzite',       tier: 'premium', w: 2400, h: 1600,
-    desc: 'Cool sea-green bands washing across a pale ground.', reserved: [] },
-  { id: 'pink-storm',    name: 'Pink Storm',    type: 'Rose & grey marble',   tier: 'rare',    w: 2400, h: 1600,
-    desc: 'Wild bands of rose, rust and storm grey.', reserved: [] },
-  { id: 'jade-cloud',    name: 'Jade Cloud',    type: 'Green onyx',           tier: 'rare',    w: 2400, h: 1600,
-    desc: 'Translucent lime-jade onyx crossed by honey-coloured fault lines.', reserved: [] },
+  // Sizes below are estimates from the photos: replace w/h with each slab's measured size.
+  { id: 'carrara',         name: 'Carrara',         type: 'White marble',        tier: 'classic', w: 3000, h: 1890,
+    desc: 'Cool white ground with fine grey veining raking across on the diagonal.', reserved: [] },
+  { id: 'calacatta-gold',  name: 'Calacatta Gold',  type: 'White & gold marble', tier: 'premium', w: 2400, h: 1350,
+    desc: 'Warm ivory broken into large clasts by soft gold and taupe veins.', reserved: [] },
+  { id: 'nero-marquina',   name: 'Nero Marquina',   type: 'Black marble',        tier: 'premium', w: 1500, h: 1500,
+    desc: 'Deep black with a bright white web of fine veining.', reserved: [] },
+  { id: 'calacatta-viola', name: 'Calacatta Viola', type: 'White & violet marble', tier: 'rare', w: 3200, h: 1600,
+    desc: 'Bold white breccia set in rivers of plum, burgundy and charcoal.', reserved: [] },
+  { id: 'amazonite',       name: 'Amazonite',       type: 'Quartzite',           tier: 'rare',    w: 1800, h: 1013,
+    desc: 'Turquoise crystal fields in a silver-grey matrix, laced with white.', reserved: [] },
 ].map(s => ({ ...s, img: `studio/slabs/${s.id}.jpg`, thumb: `studio/slabs/${s.id}-thumb.jpg` }));
 
 const AUCKLAND = 'Auckland delivery · NZ freight';

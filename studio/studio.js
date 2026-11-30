@@ -30,26 +30,24 @@ function basinProfile(sz) {
   for (let i = N; i >= 0; i--) { const p = (i / N) * Math.PI / 2; inner.push([Rbi + (Ri - Rbi) * Math.sin(p), t + (H - t) * (1 - Math.cos(p))]); }
   // Lathe profile: axis → base → outer wall → rim → inner wall → inner floor → axis
   const pts = [[0, 0], ...outer, ...inner, [0, t]];
-  // ρ for each profile point = distance from the bowl's centre once the stone is "unfolded"
-  // onto the slab: the rim and inside are seen from above, the outer wall unrolls outward.
-  const rho = new Array(pts.length);
-  let arc = 0;
-  rho[1 + N] = R; // rim outer edge
-  for (let j = N; j >= 0; j--) {
-    const a = outer[j], b = outer[Math.min(j + 1, N)];
-    arc += Math.hypot(a[0] - b[0], a[1] - b[1]);
-    rho[1 + j] = R + arc;
-  }
-  rho[0] = R + arc + Rb; // base centre, unfolded furthest out
-  for (let j = 1 + N + 1; j < pts.length; j++) rho[j] = pts[j][0];
-  return { pts, rho, outerReach: R + arc };
+  // ρ for each profile point = distance along the stone's surface from the bottom of the bowl,
+  // i.e. the bowl unrolled flat onto the slab. Measuring along the surface (not straight down
+  // from above) keeps the veining evenly scaled up the steep walls instead of streaking.
+  const rho = new Array(pts.length), dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  const last = pts.length - 1;
+  rho[last] = 0;
+  for (let j = last - 1; j >= N + 2; j--) rho[j] = rho[j + 1] + dist(pts[j], pts[j + 1]);
+  rho[N + 1] = rho[N + 2] + dist(pts[N + 1], pts[N + 2]);           // across the rim
+  for (let j = N; j >= 0; j--) rho[j] = rho[j + 1] + dist(pts[j], pts[j + 1]); // down the outside
+  return { pts, rho, rimRho: rho[N + 1], outerReach: rho[1] };
 }
 
 function footprint() {
   const p = piece(), s = size();
   if (p.shape === 'box') return { kind: 'rect', w: s.L, h: s.W, flap: s.H };
   if (p.shape === 'side') return { kind: 'circle', r: s.D / 2, flap: 0 };
-  return { kind: 'circle', r: s.D / 2, flap: basinProfile(s).outerReach - s.D / 2 };
+  const bp = basinProfile(s);
+  return { kind: 'circle', r: bp.rimRho, flap: bp.outerReach - bp.rimRho };
 }
 
 // Half-extents of the top shape's bounding box once rotated.
@@ -101,7 +99,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 // PBR Neutral tone mapping keeps the stone's hue and saturation true to the slab photo
 // (ACES, the usual default, darkens and desaturates it).
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.toneMappingExposure = 1.0;
+renderer.toneMappingExposure = 0.92;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 viewer.prepend(renderer.domElement);
@@ -121,11 +119,11 @@ controls.autoRotate = true;
 controls.autoRotateSpeed = 0.6;
 controls.addEventListener('start', () => { controls.autoRotate = false; leaveTopView(); });
 
-const key = new THREE.DirectionalLight(0xfff6ea, 1.6);
+const key = new THREE.DirectionalLight(0xfff6ea, 1.3);
 key.castShadow = true;
 key.shadow.mapSize.set(2048, 2048);
 key.shadow.radius = 6;
-key.shadow.bias = -0.0004;
+key.shadow.bias = -0.0002;
 const fill = new THREE.DirectionalLight(0xf3f0ff, 0.45);
 scene.add(key, key.target, fill, new THREE.HemisphereLight(0xffffff, 0xd9cfc0, 0.35));
 
@@ -150,7 +148,7 @@ function slabTexture(st) {
 
 // Finishes: polished pieces get a hard, glassy clearcoat; honed ones a soft satin.
 const FINISH = {
-  polished: { roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 1 },
+  polished: { roughness: 0.22, clearcoat: 0.85, clearcoatRoughness: 0.06, envMapIntensity: 0.8 },
   honed:    { roughness: 0.62, clearcoat: 0, clearcoatRoughness: 0.5,  envMapIntensity: 0.6 },
 };
 const stoneMat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, ...FINISH.polished });
@@ -201,8 +199,8 @@ function buildBox(s) {
   const { L, W, H } = s;
   // Box faces unfold around the top like a cross: each side is the strip of slab next to the
   // matching top edge, so the veins run over every mitred edge exactly as they do in the workshop.
-  // A 3 mm eased edge, as on the real pieces, so the arrises catch the light.
-  const geo = withSlabLocal(new RoundedBoxGeometry(L, H, W, 3, 3), (x, y, z, n) => {
+  // A 5 mm eased edge, as on the real pieces, so the arrises catch the light.
+  const geo = withSlabLocal(new RoundedBoxGeometry(L, H, W, 4, 5), (x, y, z, n) => {
     const down = H / 2 - y; // distance below the top edge
     const ax = Math.abs(n[0]), ay = Math.abs(n[1]), az = Math.abs(n[2]);
     if (n[1] > 0 && ay >= ax && ay >= az) return [x, z];
@@ -309,6 +307,7 @@ function frameCamera() {
   camera.near = dist / 50; camera.far = dist * 20; camera.updateProjectionMatrix();
   key.position.set(r * 2.2, r * 4, r * 1.6);
   fill.position.set(-r * 3, r * 1.5, r * 2);
+  key.shadow.normalBias = r * 0.006; // keeps the eased edges free of shadow speckle
   const sc = key.shadow.camera; sc.left = sc.bottom = -r * 2; sc.right = sc.top = r * 2; sc.near = r * 0.5; sc.far = r * 10; sc.updateProjectionMatrix();
   controls.update();
 }
