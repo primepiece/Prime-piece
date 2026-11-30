@@ -1,0 +1,27 @@
+<template>
+  <style>
+    @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; src: url("assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Inter Tight"; font-weight: 500; src: url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; background: #1e1c19; overflow: hidden; }
+    .o-wrap { position: absolute; inset: 0; }
+    .o-wrap video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #o-line { position: absolute; left: 0; top: 1060px; width: 1080px; text-align: center; color: #f5f1ea; font: 500 92px/1.08 "Cormorant Garamond", serif; letter-spacing: -0.01em; text-shadow: 0 2px 28px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.5); }
+    #o-line span { display: inline-block; }
+  </style>
+  <div id="root" data-composition-id="oneofone" data-width="1080" data-height="1920">
+    <!-- Footage: the One of One plinth collection reel (Prime Piece's own). Caption-free stretches only:
+         engraved sign 15.17–17.2 s, book on Rosso Levanto marble 27.33–29.2 s. -->
+    <div class="o-wrap" id="o-w1"><video id="o-sign" class="clip" src="assets/footage/plinth-collection.mp4" data-start="0" data-duration="1.6" data-media-start="15.25" data-track-index="0" muted playsinline></video></div>
+    <div class="o-wrap" id="o-w2"><video id="o-marble" class="clip" src="assets/footage/plinth-collection.mp4" data-start="1.6" data-duration="1.7" data-media-start="27.4" data-track-index="0" muted playsinline></video></div>
+    <div id="o-line"><span>Nobody</span> <span>can</span><br /><span>recreate</span> <span>it.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#o-w1", { scale: 1.06 }, { scale: 1, duration: 1.6, ease: "power2.out" }, 0);
+    tl.fromTo("#o-w2", { scale: 1.08 }, { scale: 1.0, duration: 1.7, ease: "power2.out" }, 1.6);
+    tl.fromTo("#o-line span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, stagger: 0.09, ease: "power4.out" }, 0.75);
+    tl.to("#o-line", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power2.in" }, 3.12);
+    window.__timelines["oneofone"] = tl;
+  </script>
+</template>

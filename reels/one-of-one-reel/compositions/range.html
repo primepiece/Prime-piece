@@ -1,0 +1,38 @@
+<template>
+  <style>
+    @font-face { font-family: "Cormorant Garamond"; font-weight: 500; src: url("assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2"); }
+    @font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 400; src: url("assets/fonts/cormorant-garamond-latin-400-italic.woff2") format("woff2"); }
+    @font-face { font-family: "Inter Tight"; font-weight: 500; src: url("assets/fonts/inter-tight-latin-500-normal.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; background: #1e1c19; overflow: hidden; }
+    .r-shot { position: absolute; inset: 0; overflow: hidden; }
+    .r-wrap { position: absolute; inset: 0; }
+    .r-wrap video, .r-wrap img.r-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+    #r-s2 { background: #f4f2ef; }
+    #r-basin { position: absolute; left: 40px; top: 640px; width: 1000px; height: 1000px; object-fit: contain; }
+    .r-word { position: absolute; left: 0; top: 330px; width: 1080px; text-align: center; font: 500 150px/1 "Cormorant Garamond", serif; letter-spacing: -0.015em; color: #f5f1ea; text-shadow: 0 2px 28px rgba(0,0,0,.6); }
+    #r-w1t, #r-w2t, #r-w3t { color: #1e1c19; text-shadow: 0 0 30px rgba(245,241,234,.85); }
+    #r-dip { position: absolute; inset: 0; background: #000; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="range" data-width="1080" data-height="1920">
+    <div class="r-wrap" id="r-w1"><video id="r-plinth" class="clip" src="assets/footage/plinth-collection.mp4" data-start="0" data-duration="0.8" data-media-start="24.6" data-track-index="0" muted playsinline></video></div>
+    <div id="r-s1" class="clip r-shot" data-start="0" data-duration="0.8" data-track-index="1"><div class="r-word" id="r-w1t">Plinths.</div></div>
+    <div id="r-s2" class="clip r-shot" data-start="0.8" data-duration="0.8" data-track-index="0">
+      <div class="r-wrap" id="r-w2"><img id="r-basin" src="assets/products/basin-tiger-onyx.jpg" alt="Tiger onyx vessel basin" /></div>
+      <div class="r-word" id="r-w2t">Basins.</div>
+    </div>
+    <div id="r-s3" class="clip r-shot" data-start="1.6" data-duration="0.85" data-track-index="0">
+      <div class="r-wrap" id="r-w3"><img class="r-full" src="assets/products/side-table-real-home.jpg" alt="White and gold marble side table in a real living room" /></div>
+      <div class="r-word" id="r-w3t">Tables.</div>
+    </div>
+    <div id="r-dip"></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    [["#r-w1", "#r-w1t", 0], ["#r-w2", "#r-w2t", 0.8], ["#r-w3", "#r-w3t", 1.6]].forEach(([w, t, at]) => {
+      tl.fromTo(w, { scale: 1.07 }, { scale: 1, duration: 0.8, ease: "expo.out" }, at);
+      tl.fromTo(t, { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "power4.out" }, at + 0.04);
+    });
+    tl.fromTo("#r-dip", { opacity: 0 }, { opacity: 0.4, duration: 0.1, ease: "none" }, 2.33);
+    window.__timelines["range"] = tl;
+  </script>
+</template>
