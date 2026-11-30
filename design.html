@@ -153,6 +153,22 @@
   #ar-status { margin-top: 8px; font-size: 13px; color: #8a3b2f; min-height: 1em; }
   .cta:disabled { opacity: .45; cursor: default; }
 
+
+  /* Vein matching */
+  .matching { margin-top: 16px; }
+  .matching-head { font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 8px; }
+  .segs { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--cream-soft); gap: 2px; flex-wrap: wrap; }
+  .seg { padding: 8px 14px; border-radius: 999px; font-size: 12.5px; color: var(--ink-soft); transition: background .2s, color .2s; }
+  .seg[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(44,42,38,.12); }
+  .seg:disabled { opacity: .4; cursor: not-allowed; }
+  .copy.small { font-size: 12px; margin-top: 8px; }
+  .layout-warn { margin-top: 12px; font-size: 12.5px; line-height: 1.5; color: #7a4a1e; background: #f7eddc; border: 1px solid #ead5b0; border-radius: 8px; padding: 10px 12px; }
+
+  /* No WebGL: keep the studio usable without the 3D view */
+  .no-gl-note { display: none; position: absolute; inset: 0; place-items: center; padding: 40px; text-align: center; font-family: var(--display); font-size: 20px; color: var(--ink-soft); }
+  .no-gl .no-gl-note { display: grid; }
+  .no-gl .loading, .no-gl .tools, .no-gl .hint, .no-gl #vein-open, .no-gl #reveal-open { display: none !important; }
+
   /* Request dialog */
   dialog { margin: auto; width: min(520px, calc(100vw - 32px)); border: 0; border-radius: 14px; padding: 0; background: var(--panel); color: var(--ink); box-shadow: 0 30px 80px rgba(0,0,0,.25); }
   dialog::backdrop { background: rgba(28,26,22,.45); backdrop-filter: blur(3px); }
@@ -224,6 +240,7 @@
   <section class="stage" aria-label="3D preview">
     <div id="viewer">
       <div class="loading">Loading stone…</div>
+      <div class="no-gl-note">Your browser can't show the 3D preview, but everything else works: choose your stone and cut on the slab, and James will send you renders with your quote.</div>
       <div id="dim-labels" hidden></div>
     </div>
     <div class="title">
@@ -277,6 +294,12 @@
           <strong id="pick-title"></strong>
           <p id="pick-note"></p>
         </div>
+        <div class="matching" id="matching" hidden>
+          <div class="matching-head">Vein matching</div>
+          <div class="segs" id="matching-opts" role="group" aria-label="Vein matching"></div>
+          <p class="copy small" id="matching-detail"></p>
+        </div>
+        <p class="layout-warn" id="layout-warn" role="status" hidden></p>
         <div class="row-btns">
           <button type="button" id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4h-4"/></svg>Rotate 90°</button>
           <button type="button" id="next-pick" class="pick-btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.6l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg><span id="next-pick-label">James's picks</span></button>

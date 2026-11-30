@@ -76,6 +76,8 @@ export const PIECES = {
       { label: '1100 × 850 × 300', L: 1100, W: 850, H: 300, price: 4700 },   // estimate
     ],
     defaultSize: 1,
+    // Mitre layouts to offer, in order of preference (see MATCH_STYLES in layout.js).
+    matching: ['cross', 'band'],
   },
   plinth: {
     name: 'Pedestal Plinth', icon: 'plinth', shape: 'box',
@@ -87,6 +89,7 @@ export const PIECES = {
       { label: '300 × 300 × 800', L: 300, W: 300, H: 800, price: 3500 },     // estimate (marble H800 listed at $3,800–4,000)
     ],
     defaultSize: 2,
+    matching: ['band', 'cross'],
   },
   side: {
     name: 'Side Table', icon: 'side', shape: 'side',
