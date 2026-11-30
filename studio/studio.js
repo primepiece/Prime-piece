@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER } from './config.js';
+import { SAMPLE_SLABS, TIERS, STONES, PIECES, PIECE_ORDER, PICK_TYPES } from './config.js';
 import { KERF, MATCH_STYLES, cutLayout, boxSurfaceToLayout, toSlab, layoutExtents, partBounds, fits, cutList } from './layout.js';
 
 const $ = sel => document.querySelector(sel);
@@ -574,33 +574,63 @@ $('#matching-opts').addEventListener('click', e => {
 });
 
 // ───────────────────────── James's picks ─────────────────────────
-// The best spots on each slab, marked by James in config.js. Tapping one moves the cut there
-// and shows his note. Slabs without picks fall back to a random free spot ("Surprise me").
+// James's favourite cuts on each slab (config.js). Shown as gold markers on the slab and as
+// curated cards with his words; choosing one moves the cut there and updates the piece.
 const picksLayer = $('#picks-layer');
 let activePick = -1;
 const picks = () => stone().picks || [];
+const pickLabel = p => p ? (p.label || PICK_TYPES[p.type] || p.title || "James's Pick") : '';
+const pickSuits = p => !p.pieces || p.pieces.includes(state.piece);
+const shownPicks = () => { const all = picks().map((p, i) => [p, i]), ok = all.filter(([p]) => pickSuits(p)); return ok.length ? ok : all; };
 
 function renderPicks() {
-  const st = stone();
-  picksLayer.innerHTML = picks().map((p, i) => `
+  const st = stone(), shown = shownPicks();
+  picksLayer.innerHTML = shown.map(([p, i]) => `
     <button type="button" class="pick" data-pick="${i}" aria-pressed="${i === activePick}"
       style="left:${(p.x / st.w * 100).toFixed(2)}%;top:${(p.y / st.h * 100).toFixed(2)}%"
-      aria-label="James's pick: ${escHtml(p.title)}"><span aria-hidden="true">★</span></button>`).join('');
-  $('#next-pick-label').textContent = picks().length ? "James's picks" : 'Surprise me';
+      aria-label="${escHtml(pickLabel(p))}"><span aria-hidden="true">★</span></button>`).join('');
+  $('#jp').hidden = !shown.length;
+  $('#surprise').hidden = !!shown.length;
+  $('#jp-cards').innerHTML = shown.map(([p, i]) => `
+    <button type="button" class="jp-card" role="listitem" data-pick="${i}" aria-pressed="${i === activePick}">
+      <canvas width="472" height="208" aria-hidden="true"></canvas>
+      <div class="jp-body">
+        <div class="jp-label"><span aria-hidden="true">★</span>${escHtml(pickLabel(p))}</div>
+        <p class="jp-quote">“${escHtml(p.quote || p.note || '')}”</p>
+        <div class="jp-sign">James</div>
+      </div>
+    </button>`).join('');
+  drawPickThumbs();
 }
+// Each card shows the actual stone at that pick: the top's footprint cut from the slab photo.
+function drawPickThumbs() {
+  const st = stone(), img = slabImage(st);
+  if (!img.complete || !img.naturalWidth) return;
+  const top = layout().parts[0].rect, span = Math.max(top[2] - top[0], top[3] - top[1]) * 1.15;
+  const kx = img.naturalWidth / st.w, ky = img.naturalHeight / st.h;
+  $('#jp-cards').querySelectorAll('.jp-card').forEach(card => {
+    const p = picks()[+card.dataset.pick], c = card.querySelector('canvas'), g = c.getContext('2d');
+    const w = Math.min(span * 2.27, st.w), h = Math.min(w / 2.27, st.h);
+    const x = Math.min(Math.max(p.x - w / 2, 0), st.w - w), y = Math.min(Math.max(p.y - h / 2, 0), st.h - h);
+    g.drawImage(img, x * kx, y * ky, w * kx, h * ky, 0, 0, c.width, c.height);
+  });
+}
+on('slabimage', id => { if (id === state.stone) drawPickThumbs(); });
+
 function setActivePick(i) {
   if (i === activePick) return;
   activePick = i;
-  const p = picks()[i], card = $('#pick-card');
-  card.hidden = !p;
-  if (p) { $('#pick-title').textContent = p.title; $('#pick-note').textContent = p.note || ''; }
-  picksLayer.querySelectorAll('[data-pick]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pick === i));
+  const p = picks()[i];
+  document.querySelectorAll('#picks-layer [data-pick], #jp-cards [data-pick]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pick === i));
+  const badge = $('#pick-badge');
+  badge.hidden = !p;
+  if (p) badge.textContent = `★ ${pickLabel(p)}`;
   emit('pick', i);
 }
 function choosePick(i) {
   const p = picks()[i];
   if (!p) return;
-  if (p.style && styleOptions().includes(p.style) && styleFits(p.style)) { state.style = p.style; buildModel(); renderMatching(); }
+  if (p.style && styleOptions().includes(p.style) && styleFits(p.style) && p.style !== state.style) { state.style = p.style; buildModel(); renderMatching(); }
   resolveLayout();
   const rot = ROTS.includes(p.rot) ? p.rot : state.rot;
   if (!feasible || fits(layout(), rot, stone())) state.rot = rot;
@@ -611,10 +641,10 @@ function choosePick(i) {
   requestUpdate(); saveDesign();
 }
 picksLayer.addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) choosePick(+b.dataset.pick); });
-$('#next-pick').addEventListener('click', () => {
-  if (picks().length) return choosePick((activePick + 1) % picks().length);
+$('#jp-cards').addEventListener('click', e => { const b = e.target.closest('[data-pick]'); if (b) choosePick(+b.dataset.pick); });
+$('#surprise').addEventListener('click', () => {
   state.rot = ROTS[Math.floor(Math.random() * 4)];
-  settlePlacement(true); requestUpdate(); saveDesign();
+  settlePlacement(true); setActivePick(-1); requestUpdate(); saveDesign();
 });
 
 // design.html?edit=1 — click the slab to copy a spot's coordinates for config.js.
@@ -709,11 +739,13 @@ function setPiece(id, keepSize) {
   renderSizes();
   settlePlacement();
   buildModel(); renderText(); drawSlab();
+  if (activePick >= 0 && !pickSuits(picks()[activePick])) setActivePick(-1);
+  renderPicks();
 }
 function setSize(i) {
   state.size = i;
   state.style = styleOptions().includes(state.style) ? state.style : styleOptions()[0];
-  settlePlacement(); buildModel(); renderText(); drawSlab();
+  settlePlacement(); buildModel(); renderText(); drawSlab(); drawPickThumbs();
 }
 
 $('#pieces').addEventListener('click', e => { const b = e.target.closest('[data-piece]'); if (b) { setPiece(b.dataset.piece); saveDesign(); } });
@@ -960,7 +992,6 @@ $('#req-form').addEventListener('submit', async e => {
 });
 dialog.addEventListener('close', () => { $('#req-body').hidden = false; $('#req-done').hidden = true; });
 
-function pickLabel(p) { return p ? (p.title || p.label || '') : ''; }
 
 // ───────────────────────── Boot ─────────────────────────
 const startPick = readDesign();
