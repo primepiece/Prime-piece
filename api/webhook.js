@@ -51,6 +51,7 @@ export default async function handler(req, res) {
   const name = meta.customer_name;
   const itemsStr = meta.items || '';
   const delivery = meta.delivery || 'pickup';
+  const rural = meta.rural_surcharge === 'true';
   const notes = meta.notes || '';
   const promo = meta.promo || '';
   const amountPaid = pi.amount / 100; // Stripe stores in cents
@@ -240,7 +241,7 @@ export default async function handler(req, res) {
               <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
               <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Items</td><td>${itemsStr || '—'}</td></tr>
               <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Total Paid</td><td>NZD $${amountPaid.toLocaleString('en-NZ')}</td></tr>
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Delivery</td><td>${delivery}</td></tr>
+              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Delivery</td><td>${delivery}${rural ? ' <strong style="color:#7a3020;">(rural surcharge applied)</strong>' : ''}${delivery === 'international' ? ' <strong style="color:#7a3020;">— quote &amp; invoice shipping by hand before sending</strong>' : ''}</td></tr>
               ${meta.address ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;vertical-align:top;">Address</td><td>${meta.address}</td></tr>` : ''}
               ${voucherRows.length ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;vertical-align:top;">Notes for James</td><td>${voucherRows.join('<br>')}</td></tr>` : ''}
               ${promo ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;">Promo</td><td>${promo}</td></tr>` : ''}

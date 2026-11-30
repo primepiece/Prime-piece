@@ -333,11 +333,28 @@
           </div>
         </div>
       </label>
+      <label class="delivery-opt" id="opt-international" onclick="selectDelivery('international', this)">
+        <input type="radio" name="delivery" value="international">
+        <div>
+          <div class="delivery-opt-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="delivery-opt-title">International</div>
+            <div class="delivery-opt-desc">Outside NZ. No charge taken now — we'll email you an exact shipping quote before sending.</div>
+          </div>
+        </div>
+      </label>
     </div>
 
     <div class="field" id="address-field" style="display:none">
-      <label for="address">Delivery Address</label>
+      <label for="address" id="address-label">Delivery Address</label>
       <input type="text" id="address" placeholder="123 Example St, Auckland" autocomplete="street-address">
+      <p id="rural-note" style="display:none;font-size:12px;color:#7a3020;margin:6px 0 0;">Rural delivery (RD) detected — a $25 rural surcharge has been added below.</p>
     </div>
     </div>
     <p id="voucher-only-note" style="display:none;font-size:13px;color:var(--ink-soft);line-height:1.6;margin:20px 0 4px;">Gift vouchers are emailed to you straight after payment, ready to forward or print. No delivery needed.</p>
@@ -548,10 +565,12 @@
     };
   }
 
-  // Keep in sync with DELIVERY_FLAT_FEE / FREE_DELIVERY_THRESHOLD in api/checkout.js —
-  // this is display-only, the server computes the real charge.
+  // Keep in sync with DELIVERY_FLAT_FEE / FREE_DELIVERY_THRESHOLD / RURAL_SURCHARGE in
+  // api/checkout.js — this is display-only, the server computes the real charge.
   const DELIVERY_FLAT_FEE = 49;
   const FREE_DELIVERY_THRESHOLD = 500;
+  const RURAL_SURCHARGE = 25;
+  function isRuralAddress(addr) { return /\bRD\s*\d+\b/i.test(addr || ''); }
 
   // ── Render order summary ────────────────────────────────
   const summaryItems = document.getElementById('summary-items');
@@ -589,7 +608,9 @@
   let discountRate = 0;
 
   function deliveryFee() {
-    return (deliveryMode === 'delivery' && physicalTotal > 0 && physicalTotal < FREE_DELIVERY_THRESHOLD) ? DELIVERY_FLAT_FEE : 0;
+    if (deliveryMode !== 'delivery' || physicalTotal <= 0) return 0;
+    const rural = isRuralAddress(document.getElementById('address').value) ? RURAL_SURCHARGE : 0;
+    return (physicalTotal < FREE_DELIVERY_THRESHOLD ? DELIVERY_FLAT_FEE : 0) + rural;
   }
   // Voucher value is only known once the server has checked the code; until then it's 0.
   let voucherCode = '';
@@ -650,8 +671,11 @@
     deliveryMode = mode;
     document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('selected'));
     el.classList.add('selected');
-    document.getElementById('address-field').style.display = mode === 'delivery' ? 'flex' : 'none';
+    const showAddress = mode === 'delivery' || mode === 'international';
+    document.getElementById('address-field').style.display = showAddress ? 'flex' : 'none';
     document.getElementById('address-field').style.flexDirection = 'column';
+    document.getElementById('address-label').textContent = mode === 'international' ? 'Delivery Address (include country)' : 'Delivery Address';
+    document.getElementById('address').placeholder = mode === 'international' ? 'Full address, including country' : '123 Example St, Auckland';
     updateDeliveryLabel();
     // The charge amount just changed — the already-created PaymentIntent (if
     // any) is now stale for the new total, so force a fresh one next time
@@ -663,13 +687,17 @@
   function updateDeliveryLabel() {
     const fee = deliveryFee();
     discountedTotal = grandTotal();
+    const rural = deliveryMode === 'delivery' && isRuralAddress(document.getElementById('address').value);
+    document.getElementById('rural-note').style.display = rural ? 'block' : 'none';
     const el = document.getElementById('summary-delivery');
     if (el) {
       el.textContent = deliveryMode === 'email'
         ? 'Emailed — free'
         : deliveryMode === 'pickup'
         ? 'Free — Showroom pickup'
-        : (fee === 0 ? 'Free — orders $500+' : fmt(fee) + ' flat rate');
+        : deliveryMode === 'international'
+        ? 'Quote sent before sending'
+        : (fee === 0 ? 'Free — orders $500+' : fmt(fee) + (rural ? ' (incl. rural surcharge)' : ' flat rate'));
     }
     document.getElementById('summary-total').textContent = fmt(discountedTotal);
   }
@@ -693,6 +721,7 @@
     const email = document.getElementById('email').value.trim();
 
     if (!firstName || !lastName || !email || !email.includes('@')) return;
+    if ((deliveryMode === 'delivery' || deliveryMode === 'international') && document.getElementById('address').value.trim().length < 10) return;
 
     document.getElementById('pay-btn-text').textContent = 'Setting up payment…';
     document.getElementById('pay-btn').disabled = true;
@@ -712,7 +741,7 @@
             email,
             phone: document.getElementById('phone').value.trim(),
             delivery: deliveryMode,
-            address: deliveryMode === 'delivery' ? document.getElementById('address').value.trim() : '',
+            address: (deliveryMode === 'delivery' || deliveryMode === 'international') ? document.getElementById('address').value.trim() : '',
             notes: document.getElementById('notes').value.trim(),
           }
         })
@@ -800,12 +829,18 @@
     } catch (err) {
       if (seq !== initSeq) return;
       showError(err.message);
+      document.getElementById('pay-btn').disabled = false;
       document.getElementById('pay-btn-text').textContent = 'Pay Securely Now →';
     }
   }
 
   // Init Stripe when email is filled in and blurred
   // Also fire Klaviyo "Started Checkout" via server-side relay
+  document.getElementById('address').addEventListener('input', () => {
+    updateDeliveryLabel();
+    try { elements = null; } catch (_) {}
+  });
+
   document.getElementById('email').addEventListener('blur', () => {
     if (!elements) initStripe();
     const email = document.getElementById('email').value.trim();
@@ -839,7 +874,6 @@
   // ── Form submit ─────────────────────────────────────────
   document.getElementById('pay-btn').addEventListener('click', async () => {
     clearError();
-    if (!elements) { await initStripe(); return; }
 
     const firstName = document.getElementById('first-name').value.trim();
     const lastName = document.getElementById('last-name').value.trim();
@@ -847,6 +881,9 @@
 
     if (!firstName || !lastName) { showError('Please enter your full name.'); return; }
     if (!email || !email.includes('@')) { showError('Please enter a valid email address.'); return; }
+    if ((deliveryMode === 'delivery' || deliveryMode === 'international') && document.getElementById('address').value.trim().length < 10) { showError('Please enter your delivery address.'); return; }
+
+    if (!elements) { await initStripe(); return; }
 
     const card = giftCardPayload();
     if (card && !card.to) { showError('Add who the printed card is for.'); return; }
@@ -911,7 +948,7 @@
             email,
             phone: document.getElementById('phone').value.trim(),
             delivery: deliveryMode,
-            address: deliveryMode === 'delivery' ? document.getElementById('address').value.trim() : '',
+            address: (deliveryMode === 'delivery' || deliveryMode === 'international') ? document.getElementById('address').value.trim() : '',
             notes: document.getElementById('notes').value.trim(),
           },
         }),
