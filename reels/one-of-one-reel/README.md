@@ -1,3 +1,35 @@
+# Prime Piece — "One of One" V3 (campaign cut)
+
+1080 × 1920, 30 fps, 12.5 s, built to loop (the last frame is black, the first is "52" on black). `index.html` is V3.
+No voice; add music in the Instagram app.
+
+- 9:16 Reel: `renders/prime-piece-one-of-one_v3_9x16.mp4`
+- 4:5 feed/ads: `renders/prime-piece-one-of-one_v3_4x5.mp4`. Rendered from `archive/v3-index-4x5.html` (same film, the
+  sculpture reframed to fit a 4:5 window): copy it to the project root as `index-4x5.html`, render with
+  `-c index-4x5.html`, delete the copy, then `ffmpeg -vf crop=1080:1350:0:295`. Every text element sits in y 288–1248.
+- Covers: `renders/prime-piece-one-of-one_v3_cover_9x16.jpg` (upload as the Reel cover) and `_cover_grid-3x4.jpg`
+  (what the profile grid shows: the whole sculpture and plinth).
+
+| Film time | Beat | File |
+| --- | --- | --- |
+| 0.0 – 1.5 | "52" cut from White Haven marble on black; "boards. No two alike." | `compositions/v3-open.html` |
+| 1.53 – 1.95 | Zoom through the stone of the 5 into the marble | same |
+| 1.95 – 3.57 | Six boards, silhouette locked, stone changing, one slow push (all board photos share one studio set) | same |
+| 3.78 – 5.1 | Board dims; "12" in marble, "remain." | same |
+| 5.1 – 6.5 | "Only the beginning." over the plinth edge and the showroom plinth (real footage) | `compositions/v3-world.html` |
+| 6.53 – 8.23 | Pink onyx side table (client home) · vessel basin | same |
+| 8.23 – 12.5 | Sculpture plinth (client home), held; dims under the reveal; black at the end | same |
+| 9.55 – 12.5 | PRIME PIECE · One of One. · Natural stone · Auckland | `compositions/v3-reveal.html` |
+
+Cut from V2.1 on purpose: the "SERVING BOARDS" kicker and "In just two months." (positioned the brand as a board shop),
+the category plates and labels (read as website navigation), the red marble sweep (motion-blurred), the engraved-sign
+"bespoke" shot (soft, reads as signage). Kept with a caveat: the vessel basin image reads as a render; replace it with a
+photo of an installed basin when one exists.
+
+Before posting: confirm "52" and "12". On 1 Dec boards.html (origin/main) lists 38 boards & platters, 24 sold, 14 available.
+
+---
+
 # Prime Piece — "One of One" (V2, 150th post)
 
 Vertical 1080 × 1920, 30 fps, 11.9 s. **Status: V2, ready to post once the hook numbers are confirmed (below).**
