@@ -1,8 +1,8 @@
 {
   "redirects": [
-    { "source": "/about", "destination": "/#story", "permanent": true },
-    { "source": "/about-us", "destination": "/#story", "permanent": true },
-    { "source": "/story", "destination": "/#story", "permanent": true },
+    { "source": "/about", "destination": "/about.html", "permanent": true },
+    { "source": "/about-us", "destination": "/about.html", "permanent": true },
+    { "source": "/story", "destination": "/about.html", "permanent": true },
     { "source": "/process", "destination": "/custom.html#process", "permanent": true },
     { "source": "/custom", "destination": "/custom.html", "permanent": true },
     { "source": "/commission", "destination": "/custom.html", "permanent": true },
