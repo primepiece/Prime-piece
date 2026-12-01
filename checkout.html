@@ -409,7 +409,7 @@
     <span class="section-label-sm">Promo Code</span>
     <div class="field" style="flex-direction:row;gap:8px;align-items:flex-end;">
       <div style="flex:1;">
-        <input type="text" id="promo-code" placeholder="Enter code" style="text-transform:uppercase;">
+        <input type="text" id="promo-code" placeholder="Enter code" style="text-transform:uppercase;" autocomplete="off">
       </div>
       <button type="button" id="promo-btn" onclick="applyPromo()" style="padding:13px 20px;background:var(--sage);color:white;border:none;font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.24em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;white-space:nowrap;">Apply</button>
     </div>
@@ -995,7 +995,7 @@
 
   function fmt(n) { return '$' + n.toLocaleString('en-NZ'); }
 
-  const PROMO_CODES = { 'SAMPLEWORKSHOP': 0.10, 'PRIME10': 0.10, 'SIMONE10': 0.10 };
+  const PROMO_CODES = { 'SAMPLEWORKSHOP': 0.10, 'PRIME10': 0.10, 'SIMONE10': 0.10, 'THANKYOU15': 0.15 };
 
   function applyPromo() {
     const code = document.getElementById('promo-code').value.trim().toUpperCase();

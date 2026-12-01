@@ -111,7 +111,7 @@ export const CATALOG = {
 const BOARD_PAIR_SAVING = 19;
 const isBoard = id => id.startsWith('board-');
 
-const PROMO_CODES = { SAMPLEWORKSHOP: 0.10, PRIME10: 0.10, SIMONE10: 0.10 };
+const PROMO_CODES = { SAMPLEWORKSHOP: 0.10, PRIME10: 0.10, SIMONE10: 0.10, THANKYOU15: 0.15 };
 
 // Catalogue entries kept on record (names and prices stay valid for past orders and reporting)
 // but NOT sold through online checkout — none has a live Add to Cart anywhere on the site, so a
