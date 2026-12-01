@@ -1,10 +1,10 @@
 # Prime Piece — December serving board reel
 
-1080 × 1920, 30 fps, 12.9 s. Render: `renders/prime-piece-december-boards_v2_9x16.mp4` (v2: 2026 copy). `_9x16.mp4` without `_v2` is the first cut. No voice; add music in Instagram.
+1080 × 1920, 30 fps, 12.9 s. Render: `renders/prime-piece-december-boards_v3_9x16.mp4` (v3: "Over 50"; v2 said "Over 100"). `_9x16.mp4` without `_v2` is the first cut. No voice; add music in Instagram.
 
 | Film time | Footage | Line |
 | --- | --- | --- |
-| 0.0 – 3.0 | Six boards from V2.1 (Volcanic Ash, Emerald Vein, White Haven, Pink Storm, Golden Dune, Teal Tide), silhouette locked, one slow push | Over 100 boards / crafted in *2026.* |
+| 0.0 – 3.0 | Six boards from V2.1 (Volcanic Ash, Emerald Vein, White Haven, Pink Storm, Golden Dune, Teal Tide), silhouette locked, one slow push | Over 50 boards / crafted in *2026.* |
 | 3.0 – 5.2 | Packing in bubble wrap (packaging footage 3.15 s) | Only 14 *remain.* |
 | 5.2 – 7.75 | Name cards in hand (5.47 s), wrapped orders with cards (7.6 s) | Every single one, / *different.* |
 | 7.75 – 10.15 | Remaining boards on display (10.95 s), cut before the banner | A gift unlike / any *other.* |
