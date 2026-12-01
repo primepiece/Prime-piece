@@ -44,6 +44,7 @@ export const CATALOG = {
   'board-titanium-granite': { name: 'Midnight Gold', price: 99 },
   'board-volcanic-ash':  { name: 'Volcanic Ash', price: 99 },
   'board-white-haven':   { name: 'White Haven', price: 99 },
+  'board-jade-mist':     { name: 'Jade Mist — LITE Collection (Porcelain)', price: 99 },
   // Entertaining platters
   'platter-rosa-cloud':  { name: 'Rosa Cloud — Entertaining Platter', price: 189 },
   'platter-teal-tide':   { name: 'Teal Tide — Entertaining Platter', price: 189 },
