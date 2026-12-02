@@ -31,11 +31,31 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "LocalBusiness",
-      "@id": "https://www.primepiece.co.nz/#business",
+      "@type": ["Organization", "FurnitureStore"],
+      "@id": "https://www.primepiece.co.nz/#organization",
       "name": "Prime Piece",
-      "description": "Custom stone furniture handcrafted in Auckland, New Zealand. Marble coffee tables, stone plinths and bespoke commissions, plus natural stone vessel basins from a specialist workshop — shipped throughout New Zealand.",
-      "url": "https://www.primepiece.co.nz",
+      "legalName": "Prime Piece Limited",
+      "alternateName": ["Prime Piece NZ", "Prime Piece Auckland", "Prime Piece Stone Furniture"],
+      "description": "Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. The studio designs and handcrafts one-of-one marble coffee tables, side tables, stone plinths and serving boards, offers natural stone vessel basins, and takes bespoke stone furniture commissions throughout New Zealand.",
+      "disambiguatingDescription": "New Zealand sculptural stone furniture and design studio based in Wairau Valley, Auckland — maker of one-of-one natural stone tables, plinths, boards and basins.",
+      "slogan": "One of one",
+      "url": "https://www.primepiece.co.nz/",
+      "foundingDate": "2025",
+      "foundingLocation": {
+        "@type": "Place",
+        "name": "Auckland, New Zealand",
+        "address": {"@type": "PostalAddress", "addressLocality": "Auckland", "addressCountry": "NZ"}
+      },
+      "founder": {"@id": "https://www.primepiece.co.nz/about.html#james-hopwood"},
+      "knowsAbout": ["Sculptural stone furniture", "Natural stone furniture", "Marble coffee tables", "Stone plinths", "Marble serving boards", "Stone vessel basins", "Bespoke stone furniture", "Stonemasonry", "Interior design"],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        "telephone": "+64211466990",
+        "email": "james@primepiece.co.nz",
+        "areaServed": "NZ",
+        "availableLanguage": "English"
+      },
       "telephone": "+64211466990",
       "email": "james@primepiece.co.nz",
       "address": {
@@ -60,7 +80,15 @@
         }
       ],
       "image": "https://www.primepiece.co.nz/lounge-11.jpg",
-      "logo": "https://www.primepiece.co.nz/logo.png",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://www.primepiece.co.nz/#logo",
+        "url": "https://www.primepiece.co.nz/logo.png",
+        "contentUrl": "https://www.primepiece.co.nz/logo.png",
+        "width": 1024,
+        "height": 1024,
+        "caption": "Prime Piece"
+      },
       "priceRange": "$$$",
       "currenciesAccepted": "NZD",
       "areaServed": ["Auckland","New Zealand"],
@@ -71,7 +99,7 @@
         {"@type":"Offer","itemOffered":{"@type":"Product","name":"Marble Serving Boards NZ"},"hasMerchantReturnPolicy":{"@id":"https://www.primepiece.co.nz/#return-policy"},"shippingDetails":{"@id":"https://www.primepiece.co.nz/#shipping"}}
       ]},
       "hasMap": "https://www.google.com/maps/search/?api=1&query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland",
-      "sameAs": ["https://www.instagram.com/prime.piece", "https://g.page/r/CffRkazoCq0REAE"],
+      "sameAs": ["https://www.instagram.com/prime.piece/", "https://g.page/r/CffRkazoCq0REAE"],
       "aggregateRating": {
         "@type": "AggregateRating",
         "ratingValue": "5.0",
@@ -81,24 +109,38 @@
       }
     },
     {
+      "@type": "Person",
+      "@id": "https://www.primepiece.co.nz/about.html#james-hopwood",
+      "name": "James Hopwood",
+      "jobTitle": "Founder",
+      "description": "James Hopwood is an Auckland-based stonemason and the founder of Prime Piece, a sculptural stone furniture and design studio established in Auckland, New Zealand in 2025.",
+      "image": "https://www.primepiece.co.nz/james-hopwood-founder.jpg",
+      "url": "https://www.primepiece.co.nz/about.html",
+      "worksFor": {"@id": "https://www.primepiece.co.nz/#organization"},
+      "workLocation": {"@type": "Place", "name": "Auckland, New Zealand"},
+      "knowsAbout": ["Stonemasonry", "Natural stone", "Marble", "Sculptural stone furniture", "Furniture design"]
+    },
+    {
       "@type": "WebSite",
       "@id": "https://www.primepiece.co.nz/#website",
-      "url": "https://www.primepiece.co.nz",
+      "url": "https://www.primepiece.co.nz/",
       "name": "Prime Piece",
-      "description": "Handcrafted one-of-one stone furniture made in Auckland, New Zealand.",
-      "publisher": {"@id": "https://www.primepiece.co.nz/#business"}
+      "alternateName": ["Prime Piece NZ", "primepiece.co.nz"],
+      "description": "Official website of Prime Piece, a sculptural stone furniture and design studio in Auckland, New Zealand.",
+      "inLanguage": "en-NZ",
+      "publisher": {"@id": "https://www.primepiece.co.nz/#organization"}
     },
     {
       "@type": "WebPage",
       "@id": "https://www.primepiece.co.nz/#webpage",
-      "url": "https://www.primepiece.co.nz",
+      "url": "https://www.primepiece.co.nz/",
       "name": "Stone Furniture Auckland NZ | Marble Tables, Plinths & Stone Boards — Prime Piece",
       "description": "Handcrafted one-of-one marble tables, stone plinths and boards made in Auckland, New Zealand.",
       "isPartOf": {"@id": "https://www.primepiece.co.nz/#website"},
-      "about": {"@id": "https://www.primepiece.co.nz/#business"},
+      "about": {"@id": "https://www.primepiece.co.nz/#organization"},
       "breadcrumb": {
         "@type": "BreadcrumbList",
-        "itemListElement": [{"@type": "ListItem","position": 1,"name": "Home","item": "https://www.primepiece.co.nz"}]
+        "itemListElement": [{"@type": "ListItem","position": 1,"name": "Home","item": "https://www.primepiece.co.nz/"}]
       }
     },
     {
@@ -161,7 +203,7 @@
       "@id": "https://www.primepiece.co.nz/#bespoke-service",
       "name": "Bespoke Stone Furniture Commissions",
       "description": "Custom and bespoke stone furniture made to order in Auckland, New Zealand.",
-      "provider": {"@id": "https://www.primepiece.co.nz/#business"},
+      "provider": {"@id": "https://www.primepiece.co.nz/#organization"},
       "areaServed": ["Auckland", "New Zealand"],
       "serviceType": "Custom Stone Furniture",
       "url": "https://www.primepiece.co.nz/#contact"
@@ -643,10 +685,10 @@
       </ul>
     </li>
     <li><a href="custom.html">Custom</a></li>
-    <li><a href="#story">About</a></li>
+    <li><a href="about.html">About</a></li>
     <li><a href="trade.html">Trade</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="https://www.instagram.com/prime.piece" target="_blank" rel="noopener" class="nav-ig" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></a></li>
+    <li><a href="https://www.instagram.com/prime.piece/" target="_blank" rel="noopener" class="nav-ig" aria-label="Prime Piece on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></a></li>
   </ul>
   <button type="button" class="nav-hamburger" id="nav-hamburger" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
     <span></span><span></span><span></span>
@@ -660,7 +702,7 @@
     <div class="mm-sub"><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="boards.html">Boards</a><a href="basins.html">Basins</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="christmas.html">Christmas Release</a></div>
   </div>
   <a href="custom.html">Custom</a>
-  <a href="#story">About</a>
+  <a href="about.html">About</a>
   <a href="trade.html">Trade</a>
   <a href="#contact">Contact</a>
   <a href="#contact" class="mobile-shop-btn" data-enquire>Enquire Now</a>
@@ -871,10 +913,12 @@
     <div class="founder-title">Founder / Prime Piece</div>
     <div class="founder-divider"></div>
     <div class="founder-bio">
-      <p>James Hopwood is an Auckland-based stonemason and founder of Prime Piece, a sculptural stone furniture brand creating one-of-one plinths and tables handcrafted in New Zealand.</p>
+      <p>James Hopwood is an Auckland-based stonemason and the founder of Prime Piece, the sculptural stone furniture and design studio he established in 2025 to create one-of-one plinths, tables and boards handcrafted in New Zealand.</p>
       <p>Working with natural stone sourced from Italy and Spain, each piece is cut and finished by hand — shaped to celebrate the stone's own movement and texture, and never repeated.</p>
+      <p><a href="about.html" style="color:var(--sage-deep);text-decoration:underline;font-size:13px;">Read the Prime Piece story →</a></p>
     </div>
     <div class="founder-detail">
+      <div><div class="founder-detail-label">Founded</div><div class="founder-detail-val">2025</div></div>
       <div><div class="founder-detail-label">Based</div><div class="founder-detail-val">Auckland, NZ</div></div>
       <div><div class="founder-detail-label">Stone</div><div class="founder-detail-val">Italy &amp; Spain</div></div>
       <div><div class="founder-detail-label">Craft</div><div class="founder-detail-val">Stonemason</div></div>
@@ -1011,10 +1055,10 @@
     <div>
       <div class="footer-brand">PRIME PIECE</div>
       <div class="footer-brand-sub">one of one</div>
-      <p class="footer-brand-desc">Custom stone furniture handcrafted in Auckland, New Zealand. Marble tables, stone plinths and bespoke commissions, plus natural stone vessel basins from a specialist workshop — shipped throughout New Zealand.</p>
+      <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
     <div class="footer-col"><h4>Shop</h4><a href="gallery.html">Full Collection</a><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="basins.html">Stone Basins</a><a href="boards.html">Boards</a><a href="christmas.html">Christmas Release</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="custom.html">Custom Pieces</a><a href="made-to-order.html">Made to Order Basins</a></div>
-    <div class="footer-col"><h4>Brand</h4><a href="#story">About</a><a href="#collection">Collection</a><a href="trade.html">Trade & Designers</a><a href="https://www.instagram.com/prime.piece" target="_blank" rel="noopener">Instagram</a><a href="trust.html">Why Prime Piece</a></div>
+    <div class="footer-col"><h4>Brand</h4><a href="about.html">About</a><a href="#collection">Collection</a><a href="trade.html">Trade & Designers</a><a href="https://www.instagram.com/prime.piece/" target="_blank" rel="noopener">Instagram</a><a href="trust.html">Why Prime Piece</a></div>
     <div class="footer-col"><h4>Contact</h4><a href="mailto:james@primepiece.co.nz">james@primepiece.co.nz</a><a href="tel:0211466990">021 146 6990</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener">Wairau Valley, Auckland</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="returns.html">Returns</a></div>
     <div class="footer-col"><h4>Journal</h4><a href="blog-marble-coffee-table-nz.html">Styling a Marble Table NZ</a><a href="blog-marble-side-table-nz.html">Marble Side Tables NZ</a><a href="blog-vessel-basin-nz.html">Choosing a Vessel Basin NZ</a><a href="blog-stone-plinth-nz.html">Stone Plinths NZ Guide</a><a href="blog-marble-serving-board-nz.html">Marble Serving Boards NZ</a></div>
   </div>
