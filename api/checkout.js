@@ -102,6 +102,8 @@ export const CATALOG = {
   'release-green': { name: 'Christmas Release — Deep Green Grazing Board',   price: 399 },
   'release-white': { name: 'Christmas Release — White & Grey Grazing Board', price: 399 },
   'release-set':   { name: 'Christmas Release — Set of All Three',           price: 999 },
+  'xmas-keepsake-burgundy': { name: 'Engraved Stone Christmas Keepsake — Burgundy Ribbon', price: 79 },
+  'xmas-keepsake-ivory':    { name: 'Engraved Stone Christmas Keepsake — Ivory Ribbon',    price: 79 },
   // Gift vouchers — emailed as a code after payment (lib/vouchers.js)
   ...Object.fromEntries(Object.entries(VOUCHER_VALUES).map(([id, v]) => [id, { name: `Prime Piece Gift Voucher — $${v}`, price: v }])),
 };

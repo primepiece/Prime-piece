@@ -124,6 +124,14 @@
   .board-buy .btn.pp-add-btn { padding: 14px 28px; letter-spacing: 0.26em; border-color: var(--sage); background: var(--sage); color: #fff; }
   .board-buy .btn.pp-add-btn:hover, .board-buy .btn.pp-add-btn.in-cart { background: var(--sage-deep); border-color: var(--sage-deep); color: #fff; }
 
+  .keepsake-opts { display: flex; gap: 10px; margin: 20px 0 22px; flex-wrap: wrap; }
+  .keepsake-opt { position: relative; display: flex; align-items: center; gap: 9px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 1px; cursor: pointer; font-size: 12px; letter-spacing: 0.04em; color: var(--ink-soft); transition: border-color 0.2s, background 0.2s; user-select: none; }
+  .keepsake-opt input { position: absolute; opacity: 0; pointer-events: none; }
+  .keepsake-opt.selected { border-color: var(--sage); background: rgba(123,165,168,0.08); color: var(--ink); }
+  .keepsake-opt .swatch-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.12); }
+  .keepsake-opt.sold { opacity: 0.45; cursor: default; }
+  .keepsake-opt.sold .swatch-label::after { content: ' — Sold'; }
+
   .set { background: var(--cream-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 40px; position: relative; }
   .set .board { border-bottom: none; padding: 72px 0; }
 
@@ -259,6 +267,12 @@
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5.2 5.2l15.6 15.6M20.8 5.2L5.2 20.8"/><path d="M13 6l-2.4-2.4M13 6l2.4-2.4M13 20l-2.4 2.4M13 20l2.4 2.4M6 13l-2.4-2.4M6 13l-2.4 2.4M20 13l2.4-2.4M20 13l2.4 2.4"/></svg></div>
 
+<section class="boards" aria-label="Engraved Stone Christmas Keepsake">
+  <div class="wrap" id="keepsake"></div>
+</section>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5.2 5.2l15.6 15.6M20.8 5.2L5.2 20.8"/><path d="M13 6l-2.4-2.4M13 6l2.4-2.4M13 20l-2.4 2.4M13 20l2.4 2.4M6 13l-2.4-2.4M6 13l-2.4 2.4M20 13l2.4-2.4M20 13l2.4 2.4"/></svg></div>
+
 <section class="how">
   <div class="wrap">
     <div class="eyebrow">How the drop works</div>
@@ -279,7 +293,7 @@
   <h3>Will it arrive before Christmas?</h3>
   <p>Order by <strong>15 December</strong> for delivery anywhere in New Zealand before Christmas. After that, collect from the showroom at 209B Archers Road, Wairau Valley, Monday to Friday, 8am to 5pm.</p>
   <h3>Can I use a gift voucher?</h3>
-  <p>Yes, gift vouchers work on the Christmas Release. Discount codes don't apply to these three boards. Afterpay is available at checkout.</p>
+  <p>Yes, gift vouchers work on the Christmas Release. Discount codes don't apply to these pieces. Afterpay is available at checkout.</p>
   <h3>How do I look after it?</h3>
   <p>It comes sealed. Wipe up citrus, vinegar and wine promptly, wash with warm soapy water, and use it for serving rather than chopping.</p>
   <h3>What if someone else buys it first?</h3>
@@ -317,9 +331,23 @@ var RELEASE = {
     blurb: 'Red, green and white together: all three boards, for one table or three people on your list. Buying the set takes the whole release.' },
   specs: ['600 × 250mm', 'Rounded corners, polished edges', 'Cut and finished by hand in Wairau Valley, Auckland']
 };
+
+// Engraved Stone Christmas Keepsake: one product, two one-off ribbon colours, each its own
+// sold item (live Stripe-backed, same as the boards above — see RELEASE_ITEMS in lib/release.js).
+var KEEPSAKE = {
+  price: 79,
+  blurb: 'A festive keepsake in natural green stone, engraved with "Merry Christmas" and finished with a satin bow. Each piece has its own veining and comes with a black display stand for a mantel, shelf or Christmas table. Only two made, one in each ribbon colour.',
+  specs: ['Includes black display stand', 'Only one of each ribbon colour made'],
+  options: [
+    { id: 'xmas-keepsake-burgundy', name: 'Burgundy Ribbon', color: '#8E2C26', image: 'xmas-keepsake-burgundy.jpg' },
+    { id: 'xmas-keepsake-ivory',    name: 'Ivory Ribbon',    color: '#EDE9E2', image: 'xmas-keepsake-ivory.jpg' }
+  ]
+};
+
 (function () {
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var state = { live: true, sold: {} };
+  var keepsakeSelected = KEEPSAKE.options[0].id;
 
   function block(item, label, isSet) {
     var sold = !!state.sold[item.id];
@@ -344,19 +372,58 @@ var RELEASE = {
       '<div class="board-buy">' + buy + '</div></div></article>';
   }
 
-  function render() {
-    document.getElementById('boards').innerHTML = RELEASE.boards.map(function (b) { return block(b, 'No. ' + b.no + ' of 3'); }).join('');
-    document.getElementById('set').innerHTML = block(RELEASE.set, 'Set of 3', true);
-    var status = document.getElementById('hero-status');
-    var left = RELEASE.boards.filter(function (b) { return !state.sold[b.id]; }).length;
-    status.textContent = left ? 'On sale now · ' + left + ' of 3 left' : 'Sold out · Ask about a custom piece';
-    status.href = left ? '#boards' : 'custom.html';
+  function renderKeepsake() {
+    // Prefer whichever ribbon is still available if the current pick just sold.
+    if (state.sold[keepsakeSelected]) {
+      var stillAvailable = KEEPSAKE.options.filter(function (o) { return !state.sold[o.id]; })[0];
+      if (stillAvailable) keepsakeSelected = stillAvailable.id;
+    }
+    var current = KEEPSAKE.options.filter(function (o) { return o.id === keepsakeSelected; })[0] || KEEPSAKE.options[0];
+    var allSold = KEEPSAKE.options.every(function (o) { return state.sold[o.id]; });
+    var sold = !!state.sold[current.id];
+    var cartItem = { id: current.id, name: 'Engraved Stone Christmas Keepsake — ' + current.name, type: 'Christmas Keepsake', image: current.image, price: KEEPSAKE.price };
+    var price = '<span class="board-price">$' + KEEPSAKE.price.toLocaleString('en-NZ') + '<small>NZD</small></span>';
+    var buy = sold
+      ? '<span class="board-price">Sold</span><button class="btn" disabled>Sold</button>'
+      : price + '<button class="btn pp-add-btn" data-id="' + current.id + '" onclick=\'Cart.add(' + esc(JSON.stringify(cartItem)) + ')\'>Add to Cart →</button>';
+    var opts = KEEPSAKE.options.map(function (o) {
+      var isSold = !!state.sold[o.id];
+      var isSelected = o.id === keepsakeSelected;
+      return '<label class="keepsake-opt' + (isSelected ? ' selected' : '') + (isSold ? ' sold' : '') + '">' +
+        '<input type="radio" name="keepsake-ribbon" value="' + esc(o.id) + '"' + (isSelected ? ' checked' : '') + (isSold ? ' disabled' : '') + ' onchange="window.__selectKeepsake(\'' + esc(o.id) + '\')">' +
+        '<span class="swatch-dot" style="background:' + o.color + '"></span><span class="swatch-label">' + esc(o.name) + '</span></label>';
+    }).join('');
+    document.getElementById('keepsake').innerHTML =
+      '<article class="board" id="xmas-keepsake">' +
+      '<div class="board-media"><span class="badge">' + (allSold ? 'Sold Out' : 'New') + '</span>' +
+      '<img id="keepsake-img" src="' + esc(current.image.replace(/\.jpg$/, '.webp')) + '" alt="Engraved Stone Christmas Keepsake, styled preview, ' + esc(current.name) + ', Prime Piece" loading="lazy" width="1254" height="1254"></div>' +
+      '<div class="board-text"><div class="board-no">Keepsake</div>' +
+      '<h3>Engraved Stone Christmas Keepsake</h3>' +
+      '<p class="board-blurb">' + esc(KEEPSAKE.blurb) + '</p>' +
+      '<div class="keepsake-opts" role="radiogroup" aria-label="Ribbon colour">' + opts + '</div>' +
+      '<ul class="board-specs">' + KEEPSAKE.specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
+      '<div class="board-buy">' + buy + '</div></div></article>';
+  }
+  window.__selectKeepsake = function (id) { keepsakeSelected = id; renderKeepsake(); markInCart(); };
+
+  function markInCart() {
     try {
       var inCart = (JSON.parse(localStorage.getItem('pp_cart_v2')) || []).map(function (i) { return i.id; });
       document.querySelectorAll('.pp-add-btn[data-id]').forEach(function (btn) {
         if (inCart.indexOf(btn.dataset.id) > -1) { btn.classList.add('in-cart'); btn.textContent = 'In Cart ✓'; }
       });
     } catch (_) {}
+  }
+
+  function render() {
+    document.getElementById('boards').innerHTML = RELEASE.boards.map(function (b) { return block(b, 'No. ' + b.no + ' of 3'); }).join('');
+    document.getElementById('set').innerHTML = block(RELEASE.set, 'Set of 3', true);
+    renderKeepsake();
+    var status = document.getElementById('hero-status');
+    var left = RELEASE.boards.filter(function (b) { return !state.sold[b.id]; }).length;
+    status.textContent = left ? 'On sale now · ' + left + ' of 3 left' : 'Sold out · Ask about a custom piece';
+    status.href = left ? '#boards' : 'custom.html';
+    markInCart();
   }
 
   render();
