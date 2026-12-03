@@ -1,4 +1,4 @@
-import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold } from '../lib/release.js';
+import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold, unmarkSold } from '../lib/release.js';
 import { buildProductFeed } from '../lib/product-feed.js';
 import { VOUCHER_VALUES, isVoucher, findVoucher, spendVoucher, issueVoucher, voucherEmailHtml, sendEmail, GIFT_CARD_LIVE, GIFT_CARD_PRICE } from '../lib/vouchers.js';
 
@@ -203,6 +203,27 @@ export default async function handler(req, res) {
     try {
       const boards = await markSold(itemIds, 'manual-admin');
       return res.status(200).json({ ok: true, markedSold: boards });
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  // GET /api/checkout?admin_unmark_sold=1&key=...&items=... — put a Christmas Release board
+  // back on sale (a reservation fell through, a sale was cancelled). Protected by ADMIN_ACTION_KEY.
+  if (req.method === 'GET' && req.query && req.query.admin_unmark_sold) {
+    res.setHeader('Cache-Control', 'no-store');
+    const { key, items } = req.query;
+    if (!process.env.ADMIN_ACTION_KEY || key !== process.env.ADMIN_ACTION_KEY) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+    const itemIds = String(items || '').split(',').map(s => s.trim()).filter(Boolean);
+    const invalid = itemIds.filter(id => !isRelease(id));
+    if (!itemIds.length || invalid.length) {
+      return res.status(400).json({ error: 'Pass items=release-red,release-green (valid Christmas Release ids only)', invalid });
+    }
+    try {
+      const boards = await unmarkSold(itemIds);
+      return res.status(200).json({ ok: true, markedAvailable: boards });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }
