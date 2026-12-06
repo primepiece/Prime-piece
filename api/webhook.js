@@ -105,6 +105,9 @@ export default async function handler(req, res) {
               attributes: {
                 metric: { data: { type: 'metric', attributes: { name: 'Placed Order' } } },
                 profile: { data: { type: 'profile', id: profileId } },
+                // Top-level value is what Klaviyo sums for revenue (flow/campaign attribution, RPR).
+                value: amountPaid,
+                unique_id: pi.id,
                 properties: {
                   order_id: pi.id,
                   value: amountPaid,

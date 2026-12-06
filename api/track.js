@@ -71,6 +71,9 @@ export default async function handler(req, res) {
             metric: {
               data: { type: 'metric', attributes: { name: event } },
             },
+            // Klaviyo only sums revenue from the event's top-level `value`, so without this every
+            // cart/checkout report shows $0. Both send cart_value (the cart total, as Klaviyo expects).
+            ...(eventValue(properties) !== null ? { value: eventValue(properties) } : {}),
             profile: {
               data: { type: 'profile', id: profileId },
             },
@@ -92,4 +95,9 @@ export default async function handler(req, res) {
     // Never return 5xx — don't let tracking failures break the customer journey
     return res.status(200).json({ ok: false, note: 'server error' });
   }
+}
+
+function eventValue(p) {
+  const v = Number(p.cart_value ?? p.value ?? p.price);
+  return Number.isFinite(v) && v > 0 ? v : null;
 }

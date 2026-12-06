@@ -149,3 +149,11 @@ body.has-promo { padding-top: 36px; }
 body.has-promo nav.site-nav:not(.site-nav--inflow) { top: 36px; }
 body.has-promo .pp-promo.inflow { position: relative; }
 body.has-promo.promo-inflow { padding-top: 0; }
+
+/* Christmas phase copy (see PPXmas in site-nav.js): an element for another phase stays hidden even
+   if its class sets a display value. */
+[data-xmas][hidden] { display: none !important; }
+@media (max-width: 480px) {
+  .pp-promo { padding: 0 36px 0 12px; font-size: 11px; letter-spacing: 0.02em; }
+  .pp-promo a span { display: none; }
+}
