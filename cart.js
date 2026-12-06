@@ -8,7 +8,7 @@
 
   // Free-delivery threshold: display-only, keep in sync with FREE_DELIVERY_THRESHOLD in
   // api/checkout.js. Vouchers are emailed, not delivered, so they don't count toward it.
-  const FREE_DELIVERY_THRESHOLD = 500;
+  const FREE_DELIVERY_THRESHOLD = 480;
   function physicalTotal(items) { return items.reduce((s, i) => s + (i.type === 'Gift Voucher' ? 0 : i.price), 0); }
   function boardCount(items) { return items.filter(i => i.id.startsWith('board-')).length; }
   function pairSaving(items) { return Math.floor(boardCount(items) / 2) * BOARD_PAIR_SAVING; }

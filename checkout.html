@@ -132,6 +132,10 @@
   .xmas-delivery-note strong { font-weight: 500; color: var(--ink); }
   .xmas-delivery-note--late { background: rgba(201,169,110,0.12); border-left-color: #C9A96E; }
   .xmas-delivery-note[hidden] { display: none; }
+  #high-value-note { margin: 4px 0 16px; }
+  #high-value-note a { color: inherit; }
+  .payment-hint { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 12px; }
+  .payment-hint[hidden] { display: none; }
 
   /* Printed gift card add-on */
   .gc-toggle {
@@ -333,7 +337,7 @@
           </div>
           <div>
             <div class="delivery-opt-title">NZ-Wide Delivery</div>
-            <div class="delivery-opt-desc">Auckland, Wellington, Christchurch &amp; beyond. $49 flat rate, free on orders $500+. We'll confirm timing with you personally after purchase.</div>
+            <div class="delivery-opt-desc">Auckland, Wellington, Christchurch &amp; beyond. $49 flat rate, free on orders $480+. We'll confirm timing with you personally after purchase.</div>
           </div>
         </div>
       </label>
@@ -433,8 +437,10 @@
     <div class="section-divider"></div>
     <span class="section-label-sm">Payment</span>
 
+    <p class="payment-hint" id="payment-hint">Payment options appear here once your name and email<span id="payment-hint-address" hidden> and delivery address</span> are filled in.</p>
     <div id="payment-element"></div>
     <div id="pay-error"></div>
+    <p class="xmas-delivery-note" id="high-value-note" hidden><strong>Choosing a larger piece?</strong> You're welcome to see it first at our Wairau Valley showroom (Monday to Friday, 8am to 5pm), or ask James for more photos and exact measurements: call or text <a href="tel:+64211466990">021 146 6990</a>. Afterpay is available on orders up to $2,000.</p>
 
     <button class="pay-btn" id="pay-btn" disabled>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -574,7 +580,7 @@
   // Keep in sync with DELIVERY_FLAT_FEE / FREE_DELIVERY_THRESHOLD / RURAL_SURCHARGE in
   // api/checkout.js — this is display-only, the server computes the real charge.
   const DELIVERY_FLAT_FEE = 49;
-  const FREE_DELIVERY_THRESHOLD = 500;
+  const FREE_DELIVERY_THRESHOLD = 480;
   const RURAL_SURCHARGE = 25;
   function isRuralAddress(addr) { return /\bRD\s*\d+\b/i.test(addr || ''); }
 
@@ -627,6 +633,7 @@
   }
 
   let discountedTotal = grandTotal();
+  document.getElementById('high-value-note').hidden = physicalTotal < 500;
 
   renderSummary();
 
@@ -678,11 +685,13 @@
     document.querySelectorAll('.delivery-opt').forEach(o => o.classList.remove('selected'));
     el.classList.add('selected');
     const showAddress = mode === 'delivery' || mode === 'international';
+    document.getElementById('payment-hint-address').hidden = !showAddress;
     document.getElementById('address-field').style.display = showAddress ? 'flex' : 'none';
     document.getElementById('address-field').style.flexDirection = 'column';
     document.getElementById('address-label').textContent = mode === 'international' ? 'Delivery Address (include country)' : 'Delivery Address';
     document.getElementById('address').placeholder = mode === 'international' ? 'Full address, including country' : '123 Example St, Auckland';
     updateDeliveryLabel();
+    try { if (!paymentElement) initWhenAddressReadyOrNow(); } catch (_) {}
     // The charge amount just changed — the already-created PaymentIntent (if
     // any) is now stale for the new total, so force a fresh one next time
     // payment is set up (same pattern applyPromo() uses below). Guarded in
@@ -703,9 +712,21 @@
         ? 'Free — Showroom pickup'
         : deliveryMode === 'international'
         ? 'Quote sent before sending'
-        : (fee === 0 ? 'Free — orders $500+' : fmt(fee) + (rural ? ' (incl. rural surcharge)' : ' flat rate'));
+        : (fee === 0 ? 'Free — orders $480+' : fmt(fee) + (rural ? ' (incl. rural surcharge)' : ' flat rate'));
     }
     document.getElementById('summary-total').textContent = fmt(discountedTotal);
+    // Guarded: this first runs before the Stripe variables below exist.
+    try {
+      if (paymentElement && !document.getElementById('pay-btn').disabled && !voucherCoversAll) {
+        document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(discountedTotal) + ' NZD →';
+      }
+    } catch (_) {}
+  }
+
+  // Pickup needs no address, so the card form can appear as soon as name and email are in.
+  function initWhenAddressReadyOrNow() {
+    if (deliveryMode === 'pickup' || deliveryMode === 'email') { if (typeof initStripe === 'function') initStripe(); }
+    else if (typeof initWhenAddressReady === 'function') initWhenAddressReady();
   }
 
   // ── Stripe setup ────────────────────────────────────────
@@ -713,6 +734,9 @@
   const STRIPE_PK = 'pk_live_51TdgtkPHY4KtKdlo106yHJpEE1mPzAxoKBTowTTjWQ0QKhLWxmBT1piPZvWlxCYm7z6W3EZ4gyRSGzrt2L5gtrZU00HZJIW0sx';
   const stripe = Stripe(STRIPE_PK);
   let elements, paymentElement;
+  // The Elements group the card form is mounted in. `elements` is cleared whenever the order
+  // changes; this keeps the mounted form so the change can be applied without wiping the card.
+  let mountedElements = null;
   let clientSecret = null;
   // Each call supersedes the last: only the newest server reply may update the page, so a slow
   // earlier reply (e.g. from before a voucher was applied) can't undo it or mount a stale payment.
@@ -742,6 +766,7 @@
           promoCode: appliedPromo,
           voucherCode,
           giftCard: giftCardPayload(),
+          paymentIntentId: (paymentElement && mountedElements && clientSecret) ? clientSecret.split('_secret_')[0] : undefined,
           customer: {
             name: firstName + ' ' + lastName,
             email,
@@ -800,17 +825,28 @@
         document.getElementById('summary-total').textContent = fmt(discountedTotal);
       }
 
+      // Same payment, new details: the card form stays as the customer filled it.
+      if (data.updated && paymentElement && mountedElements && data.clientSecret === clientSecret) {
+        elements = mountedElements;
+        await elements.fetchUpdates();
+        if (seq !== initSeq) return;
+        document.getElementById('pay-btn').disabled = false;
+        document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(discountedTotal) + ' NZD →';
+        return 'updated';
+      }
+
       // Applying a promo code after the payment form already mounted (elements
       // reset to null) re-runs this — unmount the stale Element first so we
       // don't stack a second Stripe iframe into the same container.
-      if (paymentElement) { try { paymentElement.unmount(); } catch (_) {} paymentElement = null; }
+      if (paymentElement) { try { paymentElement.unmount(); } catch (_) {} paymentElement = null; mountedElements = null; }
 
       // Voucher covers the whole order: no card needed.
       if (voucherCoversAll) {
         elements = 'voucher';
         document.getElementById('pay-btn').disabled = false;
         document.getElementById('pay-btn-text').textContent = 'Place Order — Paid by Voucher →';
-        return;
+        document.getElementById('payment-hint').hidden = true;
+        return 'voucher';
       }
 
       elements = stripe.elements({ clientSecret, appearance: {
@@ -827,10 +863,13 @@
       }});
       paymentElement = elements.create('payment');
       paymentElement.mount('#payment-element');
+      mountedElements = elements;
+      document.getElementById('payment-hint').hidden = true;
       paymentElement.on('ready', () => {
         document.getElementById('pay-btn').disabled = false;
         document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(discountedTotal) + ' NZD →';
       });
+      return 'mounted';
 
     } catch (err) {
       if (seq !== initSeq) return;
@@ -842,10 +881,21 @@
 
   // Init Stripe when email is filled in and blurred
   // Also fire Klaviyo "Started Checkout" via server-side relay
+  // Once a full address is typed, show the card form straight away (delivery orders need the
+  // address before payment can be set up). Later edits just mark the payment for an update.
+  let addressTimer = null;
+  function initWhenAddressReady() {
+    clearTimeout(addressTimer);
+    addressTimer = setTimeout(() => {
+      if (!paymentElement && document.getElementById('address').value.trim().length >= 10) initStripe();
+    }, 900);
+  }
   document.getElementById('address').addEventListener('input', () => {
     updateDeliveryLabel();
     try { elements = null; } catch (_) {}
+    initWhenAddressReady();
   });
+  document.getElementById('address').addEventListener('blur', initWhenAddressReady);
 
   document.getElementById('email').addEventListener('blur', () => {
     if (!elements) initStripe();
@@ -889,13 +939,15 @@
     if (!email || !email.includes('@')) { showError('Please enter a valid email address.'); return; }
     if ((deliveryMode === 'delivery' || deliveryMode === 'international') && document.getElementById('address').value.trim().length < 10) { showError('Please enter your delivery address.'); return; }
 
-    if (!elements) { await initStripe(); return; }
+    // Something changed since payment was set up: apply it, then carry on paying in the same
+    // click if the card form is unchanged. A newly shown card form needs filling in first.
+    if (!elements) { if (await initStripe() !== 'updated') return; }
 
     const card = giftCardPayload();
     if (card && !card.to) { showError('Add who the printed card is for.'); return; }
     if (card && card.mode === 'post' && card.address.length < 10) { showError('Add the full address to post the printed card to.'); return; }
     // Card details changed after payment was set up: refresh it so they're saved with the order.
-    if (JSON.stringify(card) !== giftCardSent) { await initStripe(); return; }
+    if (JSON.stringify(card) !== giftCardSent) { if (await initStripe() !== 'updated') return; }
 
     document.getElementById('pay-btn').disabled = true;
     document.getElementById('pay-btn-text').textContent = 'Processing…';
