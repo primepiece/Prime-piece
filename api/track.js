@@ -19,6 +19,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid email' });
   }
 
+  // Google's Merchant Center crawler (storebot) walks the checkout with fake addresses, and
+  // test addresses do the same: keep both out of Klaviyo so they don't inflate abandoned
+  // checkouts or receive recovery emails.
+  if (/@(storebotmail\.joonix\.net|example\.(com|org|net))$/i.test(email)) {
+    return res.status(200).json({ ok: true, note: 'skipped bot/test address' });
+  }
+
   const klaviyoKey = process.env.KLAVIYO_API_KEY;
   if (!klaviyoKey) {
     // Fail silently in production if not configured — don't break the customer journey
