@@ -128,6 +128,10 @@
     color: var(--ink); margin-bottom: 2px;
   }
   .delivery-opt-desc { font-size: 11px; color: var(--stone); line-height: 1.5; }
+  .xmas-delivery-note { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); background: rgba(123,165,168,0.08); border-left: 2px solid var(--sage); padding: 10px 14px; margin: -4px 0 16px; }
+  .xmas-delivery-note strong { font-weight: 500; color: var(--ink); }
+  .xmas-delivery-note--late { background: rgba(201,169,110,0.12); border-left-color: #C9A96E; }
+  .xmas-delivery-note[hidden] { display: none; }
 
   /* Printed gift card add-on */
   .gc-toggle {
@@ -350,6 +354,8 @@
         </div>
       </label>
     </div>
+    <p class="xmas-delivery-note" data-xmas="ship"><strong>Christmas:</strong> order by Tuesday 15 December for NZ-wide delivery before Christmas. Showroom pickup is free, any weekday.</p>
+    <p class="xmas-delivery-note xmas-delivery-note--late" data-xmas="collect" hidden><strong>Need it for Christmas?</strong> Courier delivery has closed for Christmas, so a delivery ordered now will arrive after the 25th. Choose free showroom pickup and collect from Wairau Valley, Monday to Friday, 8am to 5pm.</p>
 
     <div class="field" id="address-field" style="display:none">
       <label for="address" id="address-label">Delivery Address</label>
@@ -1026,5 +1032,6 @@
     }
   }
 </script>
+<script src="site-nav.js" defer></script>
 </body>
 </html>
