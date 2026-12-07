@@ -1,4 +1,4 @@
-import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold } from '../lib/release.js';
+import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold, unmarkSold } from '../lib/release.js';
 import { buildProductFeed } from '../lib/product-feed.js';
 import { VOUCHER_VALUES, isVoucher, findVoucher, spendVoucher, issueVoucher, voucherEmailHtml, sendEmail, GIFT_CARD_LIVE, GIFT_CARD_PRICE } from '../lib/vouchers.js';
 
@@ -150,7 +150,7 @@ const isWelcomeEligible = id => !!CATALOG[id] && !NOT_SOLD_ONLINE.has(id) && !WE
 // NZ-wide delivery: flat rate, free over the threshold. Showroom pickup is
 // always free and isn't affected by this.
 export const DELIVERY_FLAT_FEE = 49;
-export const FREE_DELIVERY_THRESHOLD = 500;
+export const FREE_DELIVERY_THRESHOLD = 480;
 // Rural NZ addresses (RD delivery) cost more to send than the flat fee covers — detected from
 // the address text itself (e.g. "RD 9", "RD1"), no extra field needed. Adjust the dollar amount
 // here if real courier costs change; keep in sync with the same regex in checkout.html.
@@ -203,6 +203,27 @@ export default async function handler(req, res) {
     try {
       const boards = await markSold(itemIds, 'manual-admin');
       return res.status(200).json({ ok: true, markedSold: boards });
+    } catch (err) {
+      return res.status(500).json({ error: err.message });
+    }
+  }
+
+  // GET /api/checkout?admin_unmark_sold=1&key=...&items=... — put a Christmas Release board
+  // back on sale (a reservation fell through, a sale was cancelled). Protected by ADMIN_ACTION_KEY.
+  if (req.method === 'GET' && req.query && req.query.admin_unmark_sold) {
+    res.setHeader('Cache-Control', 'no-store');
+    const { key, items } = req.query;
+    if (!process.env.ADMIN_ACTION_KEY || key !== process.env.ADMIN_ACTION_KEY) {
+      return res.status(403).json({ error: 'Forbidden' });
+    }
+    const itemIds = String(items || '').split(',').map(s => s.trim()).filter(Boolean);
+    const invalid = itemIds.filter(id => !isRelease(id));
+    if (!itemIds.length || invalid.length) {
+      return res.status(400).json({ error: 'Pass items=release-red,release-green (valid Christmas Release ids only)', invalid });
+    }
+    try {
+      const boards = await unmarkSold(itemIds);
+      return res.status(200).json({ ok: true, markedAvailable: boards });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -406,6 +427,36 @@ export default async function handler(req, res) {
   });
 
   try {
+    // A change made after the card form loaded (delivery address, delivery option, promo code,
+    // printed card) updates the PaymentIntent the form is already attached to, so the card
+    // details the customer typed stay put. Only an unpaid intent this checkout created can be
+    // updated; anything else gets a fresh one, as before.
+    const existing = await updatablePaymentIntent(req.body.paymentIntentId, secretKey);
+    let data;
+    if (existing) {
+      const update = new URLSearchParams(body);
+      update.delete('currency');
+      update.delete('automatic_payment_methods[enabled]');
+      const updRes = await fetch(`https://api.stripe.com/v1/payment_intents/${existing}`, {
+        method: 'POST',
+        headers: { 'Authorization': `Bearer ${secretKey}`, 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: update.toString(),
+      });
+      data = await updRes.json();
+      if (!data.error) {
+        return res.status(200).json({
+          clientSecret: data.client_secret,
+          updated: true,
+          amount: totalCents / 100,
+          pairSaving,
+          giftCardFee,
+          voucher: voucherInfo,
+          promo: { code, applied: discount > 0, discount, message: promoMessage },
+        });
+      }
+      console.error('Stripe update error, creating a new PaymentIntent instead:', data.error);
+    }
+
     const stripeRes = await fetch('https://api.stripe.com/v1/payment_intents', {
       method: 'POST',
       headers: {
@@ -415,7 +466,7 @@ export default async function handler(req, res) {
       body: body.toString(),
     });
 
-    const data = await stripeRes.json();
+    data = await stripeRes.json();
 
     if (data.error) {
       console.error('Stripe error:', data.error);
@@ -434,6 +485,23 @@ export default async function handler(req, res) {
   } catch (err) {
     console.error('Checkout error:', err);
     return res.status(500).json({ error: 'Payment setup failed' });
+  }
+}
+
+// The id of a PaymentIntent that is safe to update in place: it exists, nothing has been paid,
+// and it was made by this checkout (it carries our customer_email metadata). Otherwise null.
+async function updatablePaymentIntent(id, secretKey) {
+  if (typeof id !== 'string' || !/^pi_[A-Za-z0-9]{10,64}$/.test(id)) return null;
+  try {
+    const r = await fetch(`https://api.stripe.com/v1/payment_intents/${id}`, {
+      headers: { 'Authorization': `Bearer ${secretKey}` },
+    });
+    const pi = await r.json();
+    if (pi.error || !pi.metadata || !pi.metadata.customer_email) return null;
+    return ['requires_payment_method', 'requires_confirmation'].includes(pi.status) ? pi.id : null;
+  } catch (err) {
+    console.error('PaymentIntent lookup error:', err);
+    return null;
   }
 }
 

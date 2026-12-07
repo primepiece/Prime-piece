@@ -672,6 +672,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
+    <li><a href="gifts.html">Gifts</a></li>
     <li class="nav-dd">
       <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-dd-menu">Collections <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
       <ul class="nav-dd-menu" id="nav-dd-menu">
@@ -697,6 +698,7 @@
 
 <div class="mobile-menu site-mobile-menu" id="mobile-menu">
   <a href="gallery.html">Shop</a>
+  <a href="gifts.html">Christmas Gifts</a>
   <div class="mm-group">
     <span class="mm-label">Collections</span>
     <div class="mm-sub"><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="boards.html">Boards</a><a href="basins.html">Basins</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="christmas.html">Christmas Release</a></div>
@@ -718,7 +720,7 @@
     <h1>One of one.<br>Made in stone.</h1>
     <p class="hero-sub">Marble coffee tables and natural stone objects, handcrafted in Auckland.</p>
     <div class="btn-group hero-btn-group">
-      <a href="#christmas-gifting" class="btn btn-primary hero-primary">Shop Christmas Gifts <span class="btn-arrow">→</span></a>
+      <a href="gifts.html" class="btn btn-primary hero-primary">Shop Christmas Gifts <span class="btn-arrow">→</span></a>
       <a href="gallery.html" class="hero-textlink">Explore Furniture <span class="btn-arrow">→</span></a>
     </div>
   </div>
@@ -734,20 +736,20 @@
         <a href="#reviews" style="font-size:11px;color:var(--stone);text-decoration:none;border-bottom:1px solid var(--line);">5.0 — 22 Google Reviews</a>
       </div>
     </div>
-    <p class="collection-desc">Boards, platters and gift vouchers from $99 — order by 15 December for Christmas delivery, vouchers sent instantly with no cut-off. <a href="gifts.html" style="color:var(--sage-deep);">Shop Gifts Under $200 →</a></p>
+    <p class="collection-desc"><span data-xmas="ship after">Serving boards from $99, limited-edition Christmas pieces and gift vouchers. <strong data-xmas="ship" style="font-weight:500;">Order by Tuesday 15 December for NZ-wide Christmas delivery</strong><span data-xmas="ship">, or collect free from our Wairau Valley showroom.</span></span><span data-xmas="collect" hidden>Courier delivery has closed for Christmas. <strong style="font-weight:500;">Collect free from our Wairau Valley showroom</strong> on a weekday, or send a gift voucher by email in a minute.</span> <a href="gifts.html" style="color:var(--sage-deep);">Shop the Christmas Gift Edit →</a></p>
   </div>
   <div class="collection-grid gift-grid-3">
-    <a href="boards.html?p=platter-dune" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="platter-dune.webp" alt="Dune — travertine marble entertaining platter">
+    <a href="christmas.html" class="collection-card">
+      <img loading="lazy" class="collection-card-img" src="release-red.webp" alt="Christmas Release burgundy red natural stone grazing board, one of one">
       <div class="collection-card-label">
-        <div><span class="collection-card-name">Dune</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">Travertine Platter — $189</div></div>
+        <div><span class="collection-card-name">Limited Edition</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">Christmas pieces from $79 · one of each</div></div>
         <span class="collection-card-arrow">↗</span>
       </div>
     </a>
-    <a href="boards.html" class="collection-card">
+    <a href="gifts.html#under-100" class="collection-card">
       <img loading="lazy" class="collection-card-img" src="board-white-haven-web.webp" alt="White Haven — white marble serving board">
       <div class="collection-card-label">
-        <div><span class="collection-card-name">Boards</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">From $99 · any two for $179</div></div>
+        <div><span class="collection-card-name">Boards &amp; Platters</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">From $99 · any two boards $179</div></div>
         <span class="collection-card-arrow">↗</span>
       </div>
     </a>
@@ -1405,18 +1407,5 @@ async function footerSubscribe(event, form, source) {
 
 <script src="site-nav.js" defer></script>
 <script src="photo-upload.js" defer></script>
-<script>
-// Homepage-only: swap the shared Christmas voucher banner for a broader
-// gifting message tonight, pointing at the new gifting section below.
-// Same element, same dismiss (localStorage key), no change for other pages.
-document.addEventListener('DOMContentLoaded', function () {
-  var bar = document.querySelector('.pp-promo');
-  if (!bar) return;
-  var a = bar.querySelector('a');
-  if (!a) return;
-  a.href = '#christmas-gifting';
-  a.innerHTML = 'Christmas Gifting<span>Shop Under $200 →</span>';
-});
-</script>
 </body>
 </html>

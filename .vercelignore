@@ -3,3 +3,6 @@ reels/
 brand-kit/
 giveaway-2026/
 CLAUDE.md
+
+# Never deploy data exports (subscriber lists, order exports)
+*.csv

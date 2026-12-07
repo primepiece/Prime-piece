@@ -159,6 +159,84 @@
     .board-foot .enquire-btn { width: 100%; justify-content: center; padding: 10px 8px; letter-spacing: 0.16em; }
     footer { padding: 28px 20px; }
   }
+
+  /* Christmas Gift Edit (Dec 2026) */
+  .gift-deadline--late { border-color: #C9A96E; color: var(--ink); background: rgba(201,169,110,0.1); }
+  .gift-deadline a { color: inherit; }
+  .gx-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
+  .gx-jump a { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: rgba(255,255,255,0.35); transition: border-color 0.2s, color 0.2s; }
+  .gx-jump a:hover { border-color: var(--sage); color: var(--sage-deep); }
+  [id="limited"], [id="under-100"], [id="under-200"], [id="entertaining"], [id="side-tables"], [id="vouchers"], [id="collect"], [id="corporate"] { scroll-margin-top: 96px; }
+  .gx-stock { font-size: 13px; color: #C9A96A; letter-spacing: 0.04em; margin-top: 18px; min-height: 1em; }
+  .gx-stock--light { color: var(--sage-deep); margin: -8px 0 18px; }
+  .gx-stock:empty { display: none; }
+
+  .gx-limited { background: var(--ink); color: var(--cream); margin-top: 56px; }
+  .gx-limited-inner { max-width: 1200px; margin: 0 auto; padding: 72px 56px 64px; }
+  .gx-limited-head { max-width: 640px; margin-bottom: 36px; }
+  .gx-limited .eyebrow { color: #A8C3C5; }
+  .gx-limited .eyebrow::before { background: #A8C3C5; }
+  .gx-limited h2 { color: var(--cream); font-size: clamp(32px, 4.4vw, 52px); }
+  .gx-limited h2 em { color: #A8C3C5; }
+  .gx-limited-head p { color: rgba(245,241,234,0.72); font-size: 15px; margin-top: 18px; }
+  .gx-limited-head .gx-stock { color: #C9A96A; }
+  .gx-limited .release-cta { display: inline-block; margin-top: 28px; text-decoration: none; }
+  .gx-limited .grid-status, .gx-limited .grid-status a { color: rgba(245,241,234,0.72); }
+
+  .gx-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+  .gx-card { display: flex; flex-direction: column; background: rgba(245,241,234,0.04); border: 1px solid rgba(245,241,234,0.12); }
+  .gx-media { position: relative; display: block; aspect-ratio: 1/1; overflow: hidden; background: #3a3732; }
+  .gx-media img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); }
+  .gx-card:hover .gx-media img { transform: scale(1.04); }
+  .gx-badge { position: absolute; top: 14px; left: 14px; padding: 4px 10px; background: #C9A96A; color: var(--ink); font-size: 9px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+  .gx-info { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+  .gx-name { font-family: var(--display); font-size: 22px; font-weight: 300; color: var(--cream); line-height: 1.2; }
+  .gx-meta { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,241,234,0.55); margin: 6px 0 16px; }
+  .gx-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .gx-price { font-size: 15px; color: #C9A96A; }
+  .gx-card .enquire-btn { padding: 10px 14px; }
+
+  .gx-host { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .gx-host-card { display: flex; flex-direction: column; text-decoration: none; color: var(--ink); }
+  .gx-host-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; margin-bottom: 14px; }
+  .gx-host-label { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--sage-deep); font-weight: 500; }
+  .gx-host-card strong { font-family: var(--display); font-size: 24px; font-weight: 300; margin: 4px 0 2px; }
+  .gx-host-card span:last-child { font-size: 13px; color: var(--ink-soft); }
+  .gx-host-card:hover strong { color: var(--sage-deep); }
+
+  .voucher-banner-img { display: block; }
+  .gx-voucher-buy { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 16px; }
+  .gx-voucher-buy .enquire-btn { text-decoration: none; padding: 10px 18px; }
+  .voucher-banner-link { text-decoration: none; }
+
+  .gx-collect { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 44px 0; }
+  .gx-collect p { font-size: 15px; color: var(--ink-soft); margin: 16px 0 18px; max-width: 560px; }
+  .gx-collect p strong { color: var(--ink); font-weight: 500; }
+  .gx-map { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-deep); font-weight: 500; text-decoration: none; }
+  .gx-map:hover { text-decoration: underline; }
+  .gx-collect-facts { list-style: none; }
+  .gx-collect-facts li { padding: 14px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+  .gx-collect-facts li:last-child { border-bottom: none; }
+  .gx-collect-facts strong { font-family: var(--display); font-size: 21px; font-weight: 400; }
+  .gx-collect-facts strong a { color: inherit; text-decoration: none; }
+  .gx-collect-facts span { font-size: 12.5px; color: var(--stone); text-align: right; }
+  .cta h2 em { color: #A8C3C5; }
+
+  @media (max-width: 1000px) { .gx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 768px) {
+    .gx-limited-inner { padding: 52px 16px 48px; }
+    .gx-grid { gap: 12px; }
+    .gx-info { padding: 14px 12px 16px; }
+    .gx-name { font-size: 19px; }
+    .gx-foot { flex-direction: column; align-items: stretch; }
+    .gx-card .enquire-btn { justify-content: center; }
+    .gx-host { grid-template-columns: 1fr; gap: 28px; }
+    .gx-collect { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; }
+    .gx-jump { gap: 6px; flex-wrap: nowrap; overflow-x: auto; margin: 24px -20px 0; padding: 0 20px 4px; scrollbar-width: none; }
+    .gx-jump::-webkit-scrollbar { display: none; }
+    .gx-jump a { flex: 0 0 auto; }
+    .gx-jump a { padding: 7px 11px; font-size: 10px; letter-spacing: 0.1em; }
+  }
 </style>
 </head>
 <body>
@@ -170,6 +248,7 @@
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
+    <li><a href="gifts.html" class="is-current" aria-current="page">Gifts</a></li>
     <li class="nav-dd">
       <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-dd-menu">Collections <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
       <ul class="nav-dd-menu" id="nav-dd-menu">
@@ -194,6 +273,7 @@
 
 <div class="mobile-menu site-mobile-menu" id="mobile-menu">
   <a href="gallery.html">Shop</a>
+  <a href="gifts.html">Christmas Gifts</a>
   <div class="mm-group">
     <span class="mm-label">Collections</span>
     <div class="mm-sub"><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="boards.html">Boards</a><a href="basins.html">Basins</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="christmas.html">Christmas Release</a></div>
@@ -207,56 +287,106 @@
 </div>
 
 <section class="gift-hero">
-  <div class="eyebrow">Christmas Gifts</div>
+  <div class="eyebrow">The Christmas Gift Edit</div>
   <h1>Stone gifts,<br><em>under $200.</em></h1>
-  <p class="gift-sub">Marble and onyx serving boards from $99, entertaining platters at $189, and <a href="gift-vouchers.html" style="color:var(--sage-deep);">gift vouchers</a> emailed instantly. Every board is cut from natural stone in our Auckland workshop, so no two are the same.</p>
-  <p class="gift-deadline">Order by 15 December for Christmas delivery. <a href="/blog-stone-christmas-gifts-nz.html" style="color:inherit;">Read our Christmas gift guide →</a></p>
+  <p class="gift-sub">Serving boards from $99, entertaining platters, limited-edition Christmas pieces and <a href="gift-vouchers.html" style="color:var(--sage-deep);">gift vouchers</a> emailed instantly. Each one is cut from its own piece of natural stone in our Auckland workshop, so the piece in the photo is the piece you receive.</p>
+  <p class="gift-deadline" data-xmas="ship">Order by Tuesday 15 December for NZ-wide Christmas delivery, or collect free in Wairau Valley.</p>
+  <p class="gift-deadline gift-deadline--late" data-xmas="collect" hidden>Christmas courier delivery has closed. <a href="#collect">Collect free from the showroom</a> or <a href="#vouchers">send a voucher in a minute</a>.</p>
+  <nav class="gx-jump" aria-label="Gift edit sections">
+    <a href="#limited">Limited edition</a><a href="#under-100">Under $100</a><a href="#under-200">Under $200</a><a href="#entertaining">Christmas entertaining</a><a href="#side-tables">Side tables</a><a href="#vouchers">Gift vouchers</a><a href="#collect">Collect in Auckland</a>
+  </nav>
 </section>
 
 <div class="perks">
   <div class="perk"><strong>Any two boards, $179</strong><span>Taken off automatically at checkout.</span></div>
-  <div class="perk"><strong>$49 NZ-wide delivery</strong><span>Free on orders of $500 or more.</span></div>
+  <div class="perk" data-xmas="ship after"><strong>$49 NZ-wide delivery</strong><span>Free on orders of $480 or more.</span></div>
+  <div class="perk" data-xmas="collect" hidden><strong>Vouchers in a minute</strong><span>Emailed the moment you pay. No cut-off.</span></div>
   <div class="perk"><strong>Collect for free</strong><span>209B Archers Road, Wairau Valley. Mon–Fri 8am–5pm.</span></div>
 </div>
 
-<section class="release" id="christmas-release">
-  <a class="release-inner release-link" href="christmas.html">
-    <img src="release-set.webp" alt="The three Christmas Release grazing boards: burgundy red, deep green, and white with grey veining" loading="lazy">
-    <div>
-      <span class="eyebrow">Christmas Release 2026</span>
-      <h2>Three grazing boards.<br><em>One of each.</em></h2>
-      <span class="release-sub">Burgundy red, deep green, and white with grey veining. 600 × 250mm, signed and numbered, made by hand in our Wairau Valley workshop. When they're gone, they're gone.</span>
-      <span class="release-cta">See the Christmas Release →</span>
+<section class="gx-limited" id="limited">
+  <div class="gx-limited-inner">
+    <div class="gx-limited-head">
+      <span class="eyebrow">Limited Edition · Christmas 2026</span>
+      <h2>Made once,<br><em>for this Christmas.</em></h2>
+      <p>The Christmas Release grazing boards are 600 × 250mm, signed and numbered, and cut by hand in our Wairau Valley workshop. Three were made, one in each stone. The engraved stone keepsakes are one-offs too: two pieces, one in each ribbon colour. None will be remade.</p>
+      <p class="gx-stock" id="limited-stock" aria-live="polite"></p>
     </div>
-  </a>
+    <div class="gx-grid gx-grid--dark" id="grid-limited"><p class="grid-status">Loading the Christmas pieces… or <a href="christmas.html">see the Christmas Release</a>.</p></div>
+    <a class="release-cta" href="christmas.html">The full Christmas Release →</a>
+  </div>
 </section>
 
-<section class="gift-section" id="boards">
+<section class="gift-section" id="under-100">
   <div class="gift-section-head">
-    <h2>Serving boards, <em>$99</em></h2>
-    <span class="gift-section-note">L 300 × W 200mm · carved handle · food safe</span>
+    <h2>Under <em>$100</em></h2>
+    <span class="gift-section-note">Serving boards $99 · L 300 × W 200mm · carved handle · food safe</span>
   </div>
+  <p class="gx-stock gx-stock--light" id="board-stock" aria-live="polite"></p>
   <div class="boards-grid" id="grid-board"><p class="grid-status">Loading boards… or <a href="boards.html">see them all here</a>.</p></div>
+  <p class="gift-section-foot">Also under $100: the <a href="#limited">engraved stone Christmas keepsake</a> at $79, and the <a href="/voucher-100">$100 gift voucher</a>, emailed instantly.</p>
 </section>
 
-<section class="gift-section" id="platters">
+<section class="gift-section" id="under-200">
   <div class="gift-section-head">
-    <h2>Entertaining platters, <em>$189</em></h2>
-    <span class="gift-section-note">L 350 × W 250mm · for cheese, antipasti and sharing</span>
+    <h2>Under <em>$200</em></h2>
+    <span class="gift-section-note">Entertaining platters $189 · L 350 × W 250mm · for cheese, antipasti and sharing</span>
   </div>
+  <p class="gx-stock gx-stock--light" id="platter-stock" aria-live="polite"></p>
   <div class="boards-grid" id="grid-platter"><p class="grid-status">Loading platters… or <a href="boards.html">see them all here</a>.</p></div>
+  <p class="gift-section-foot">Also under $200: <a href="#under-100">any two serving boards for $179</a>, or the <a href="/voucher-200">$200 gift voucher</a>.</p>
+</section>
+
+<section class="gift-section" id="entertaining">
+  <div class="gift-section-head">
+    <h2>Christmas <em>entertaining</em></h2>
+    <span class="gift-section-note">Natural stone stays cool, so cheese and butter keep their shape on a warm December table.</span>
+  </div>
+  <div class="gx-host">
+    <a href="#limited" class="gx-host-card"><img src="release-red.webp" alt="Burgundy red stone grazing board from the Christmas Release" loading="lazy"><span class="gx-host-label">The long lunch</span><strong>Grazing board, 600mm</strong><span>Christmas Release · $399</span></a>
+    <a href="#under-200" class="gx-host-card"><img src="platter-silver-mist.webp" alt="Silver Mist natural stone entertaining platter" loading="lazy"><span class="gx-host-label">The cheese course</span><strong>Entertaining platter</strong><span>350 × 250mm · $189</span></a>
+    <a href="#under-100" class="gx-host-card"><img src="board-teal-tide-5.webp" alt="Teal Tide natural stone serving board with carved handle" loading="lazy"><span class="gx-host-label">For the host</span><strong>Serving board</strong><span>$99, or any two for $179</span></a>
+  </div>
+</section>
+
+<section class="gift-section" id="side-tables">
+  <div class="gift-section-head">
+    <h2>A bigger gift: <em>side tables, ready now</em></h2>
+    <span class="gift-section-note">Natural stone · 450mm across · 500mm high · black steel frame</span>
+  </div>
+  <p class="gx-stock gx-stock--light" id="table-stock" aria-live="polite"></p>
+  <div class="boards-grid" id="grid-table"><p class="grid-status">Loading tables… or <a href="tables.html">see every table</a>.</p></div>
+  <p class="gift-section-foot">Finished and in the showroom now, not made to order. This collection is ending, and once a table sells it won't be remade. <a href="tables.html">All tables →</a></p>
 </section>
 
 <section class="gift-section" id="vouchers">
-  <a class="voucher-banner" href="gift-vouchers.html">
-    <img src="voucher-card-200.webp" alt="Prime Piece gift voucher" loading="lazy">
+  <div class="voucher-banner">
+    <a href="gift-vouchers.html" class="voucher-banner-img"><img src="voucher-card-200.webp" alt="Prime Piece gift voucher" loading="lazy"></a>
     <span>
       <span class="eyebrow">Gift Vouchers</span>
       <strong>Can't choose? <em>Let them pick the stone.</em></strong>
-      <span class="voucher-banner-sub">$100, $200 or $500, emailed instantly and spendable on anything in the collection. No Christmas cut-off.</span>
-      <span class="voucher-banner-link">Shop Gift Vouchers →</span>
+      <span class="voucher-banner-sub">Emailed the moment you pay, ready to forward or print, and spendable on anything in the collection for 3 years. No Christmas cut-off.</span>
+      <span class="gx-voucher-buy"><a href="/voucher-100" class="enquire-btn">$100 →</a><a href="/voucher-200" class="enquire-btn">$200 →</a><a href="/voucher-500" class="enquire-btn">$500 →</a></span>
+      <a href="gift-vouchers.html" class="voucher-banner-link">Printed cards and how vouchers work →</a>
     </span>
-  </a>
+  </div>
+</section>
+
+<section class="gift-section" id="collect">
+  <div class="gx-collect">
+    <div>
+      <span class="eyebrow">Auckland Collection</span>
+      <h2>Collect from <em>the showroom.</em></h2>
+      <p data-xmas="ship after">Choose Showroom Pickup at checkout and there's nothing to pay for delivery. James will be in touch within a day to arrange a time, and you can see the stone in person before you take it home.</p>
+      <p data-xmas="collect" hidden><strong>The way to get a piece in hand before Christmas.</strong> Courier delivery has closed, but showroom pickup hasn't: choose Showroom Pickup at checkout and James will be in touch within a day to arrange a time.</p>
+      <a class="gx-map" href="https://www.google.com/maps/search/?api=1&amp;query=209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener">209B Archers Road, Wairau Valley, Auckland →</a>
+    </div>
+    <ul class="gx-collect-facts">
+      <li><strong>Free</strong><span>No minimum order</span></li>
+      <li><strong>Mon–Fri, 8am–5pm</strong><span>Weekdays at the showroom</span></li>
+      <li><strong><a href="tel:0211466990">021 146 6990</a></strong><span>Call James to check a piece or a time</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="gift-section corporate" id="corporate">
@@ -268,13 +398,13 @@
       <ul>
         <li>Every board is a different stone, so no two clients get the same gift</li>
         <li>Mix boards, platters and vouchers to suit different clients</li>
-        <li>Order by late November for delivery before your end-of-year drop-offs</li>
+        <li>Tell us the date you need them by and James will confirm what can be ready before Christmas</li>
       </ul>
     </div>
     <form class="corporate-form" id="corporate-form" novalidate>
       <div class="cf-row"><label>Your name<input name="name" required autocomplete="name"></label><label>Company<input name="company" autocomplete="organization"></label></div>
       <div class="cf-row"><label>Email<input name="email" type="email" required autocomplete="email"></label><label>Phone<input name="phone" type="tel" autocomplete="tel"></label></div>
-      <div class="cf-row"><label>How many gifts?<input name="quantity" inputmode="numeric" placeholder="e.g. 20"></label><label>Needed by<input name="date" placeholder="e.g. 5 December"></label></div>
+      <div class="cf-row"><label>How many gifts?<input name="quantity" inputmode="numeric" placeholder="e.g. 20"></label><label>Needed by<input name="date" placeholder="e.g. 18 December"></label></div>
       <label>Anything else? (budget per gift, mix of items, logo or card ideas)<textarea name="details" rows="3"></textarea></label>
       <button type="submit" class="enquire-btn" id="cf-submit">Get a Quote →</button>
       <p class="cf-msg" id="cf-msg" hidden></p>
@@ -300,10 +430,11 @@
 
 <section class="faq">
   <h2>Gift <em>questions</em></h2>
+  <h3>Will it arrive before Christmas?</h3>
+  <p data-xmas="ship after">Order by <strong>Tuesday 15 December</strong> for delivery anywhere in New Zealand before Christmas. Boards ship for $49, or free on orders of $480 or more. Missed the date? Collect from the showroom on a weekday. Questions? Call James on <a href="tel:0211466990">021 146 6990</a>.</p>
+  <p data-xmas="collect" hidden>Courier delivery has closed for Christmas, so a delivery ordered now will arrive after the 25th. For Christmas, choose <strong>Showroom Pickup</strong> at checkout and collect from 209B Archers Road, Wairau Valley, on a weekday, or send a <a href="#vouchers">gift voucher</a>, which arrives by email in a minute. Questions? Call James on <a href="tel:0211466990">021 146 6990</a>.</p>
   <h3>How does the two-board price work?</h3>
   <p>Add any two serving boards to your cart and they come to $179 instead of $198. It's applied at checkout automatically, and works for every pair, so four boards are $358.</p>
-  <h3>Will it arrive before Christmas?</h3>
-  <p>Order by <strong>15 December</strong> for delivery before Christmas. Boards ship anywhere in New Zealand for $49, or free on orders of $500 or more. Missed the date? Collect from the showroom on a weekday. Questions? Call James on <a href="tel:0211466990">021 146 6990</a>.</p>
   <h3>How do gift vouchers work?</h3>
   <p>Pay online and the voucher code is emailed to you straight away, so there's nothing to ship and no Christmas cut-off. Forward the email or print it for a card. The code works at checkout or in the showroom for 3 years, and if they spend less than the voucher, the change comes back as a new voucher. <a href="gift-vouchers.html">See gift vouchers →</a></p>
   <h3>Can I pay with Afterpay?</h3>
@@ -313,10 +444,10 @@
 </section>
 
 <section class="cta">
-  <h2>Looking for something <em>bigger?</em></h2>
-  <p>Marble side tables from $490, ready to ship.</p>
-  <a href="blog-marble-side-table-nz.html">Side Tables Guide</a>
-  <a href="tables.html" class="ghost">All Tables →</a>
+  <h2>Need a hand <em>choosing?</em></h2>
+  <p>Tell James who it's for and your budget, and he'll suggest a piece.</p>
+  <a href="tel:0211466990">Call 021 146 6990</a>
+  <a href="https://www.instagram.com/prime.piece/" target="_blank" rel="noopener" class="ghost">Message on Instagram</a>
 </section>
 
 <footer>
@@ -326,15 +457,37 @@
 
 <script src="cart.js"></script>
 <script>
-// Products come straight from boards.html, so a board marked sold there
-// disappears here too. Only cards with a live Add to Cart button are shown.
+// Christmas Gift Edit. Everything for sale here is read from the live source at page load, so a
+// piece that sells disappears here too and the stock lines only ever count real pieces:
+//  - boards and platters: boards.html (cards with a live Add to Cart)
+//  - side tables: the coffee-table grid on tables.html (cards with a live Add to Cart)
+//  - Christmas Release and keepsakes: /api/checkout?release=1 (Stripe-backed sold tracking)
+// Names, images and prices of the Christmas pieces must match christmas.html and CATALOG in
+// api/checkout.js.
 (function () {
-  var grids = { board: document.getElementById('grid-board'), platter: document.getElementById('grid-platter') };
-  function fail() {
-    Object.keys(grids).forEach(function (k) {
-      grids[k].innerHTML = '<p class="grid-status">Couldn\'t load the pieces here. <a href="boards.html">See every board and platter →</a></p>';
+  var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var money = function (n) { return '$' + Number(n).toLocaleString('en-NZ'); };
+  var words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  var num = function (n) { return words[n] || String(n); };
+  var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+  var setText = function (id, text) { var el = document.getElementById(id); if (el) el.textContent = text; };
+  function inCart() { try { return (JSON.parse(localStorage.getItem('pp_cart_v2')) || []).map(function (i) { return i.id; }); } catch (_) { return []; } }
+  function markInCart(root) {
+    var ids = inCart();
+    (root || document).querySelectorAll('.pp-add-btn[data-id]').forEach(function (btn) {
+      if (ids.indexOf(btn.dataset.id) > -1) { btn.classList.add('in-cart'); btn.textContent = 'In Cart ✓'; }
     });
   }
+  function bindAdd(btn, item) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      if (window.Cart) Cart.add(item);
+      btn.classList.add('in-cart'); btn.textContent = 'In Cart ✓';
+    });
+  }
+
+  // ── Boards and platters ──────────────────────────────────────────────────────
+  var grids = { board: document.getElementById('grid-board'), platter: document.getElementById('grid-platter') };
   fetch('boards.html').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
     var doc = new DOMParser().parseFromString(html, 'text/html');
     var counts = { board: 0, platter: 0 };
@@ -353,13 +506,96 @@
     Object.keys(grids).forEach(function (k) {
       if (!counts[k]) grids[k].innerHTML = '<p class="grid-status">All sold for now. <a href="boards.html">See the full range →</a></p>';
     });
-    try {
-      var inCart = (JSON.parse(localStorage.getItem('pp_cart_v2')) || []).map(function (i) { return i.id; });
-      document.querySelectorAll('.pp-add-btn[data-id]').forEach(function (btn) {
-        if (inCart.indexOf(btn.dataset.id) > -1) { btn.classList.add('in-cart'); btn.textContent = 'In Cart ✓'; }
-      });
-    } catch (_) {}
-  }).catch(fail);
+    if (counts.board) setText('board-stock', cap(num(counts.board)) + ' board' + (counts.board === 1 ? '' : 's') + ' available, each cut from its own piece of stone. When one sells, it\'s gone.');
+    if (counts.platter) setText('platter-stock', cap(num(counts.platter)) + ' platter' + (counts.platter === 1 ? '' : 's') + ' available, each one of one.');
+    markInCart();
+  }).catch(function () {
+    Object.keys(grids).forEach(function (k) {
+      grids[k].innerHTML = '<p class="grid-status">Couldn\'t load the pieces here. <a href="boards.html">See every board and platter →</a></p>';
+    });
+  });
+
+  // ── Ready-to-ship side tables ────────────────────────────────────────────────
+  var tableGrid = document.getElementById('grid-table');
+  fetch('tables.html').then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (html) {
+    var doc = new DOMParser().parseFromString(html, 'text/html');
+    var cards = [];
+    doc.querySelectorAll('#coffee-grid .table-card').forEach(function (src) {
+      var btn = src.querySelector('.pp-add-btn');
+      if (!btn) return;
+      var m = (btn.getAttribute('onclick') || '').match(/Cart\.add\((\{[\s\S]*\})\)/);
+      if (!m) return;
+      var item = {};
+      ['id', 'name', 'type', 'image'].forEach(function (k) { var x = m[1].match(new RegExp(k + ":'([^']*)'")); if (x) item[k] = x[1]; });
+      var p = m[1].match(/price:(\d+)/); if (p) item.price = Number(p[1]);
+      if (!item.id || !item.price) return;
+      var img = src.querySelector('.table-img');
+      var stone = src.querySelector('.table-stone');
+      cards.push({ item: item, img: img ? img.getAttribute('src') : item.image, stone: stone ? stone.textContent.trim() : '' });
+    });
+    if (!cards.length) { tableGrid.innerHTML = '<p class="grid-status">These have all found homes. <a href="tables.html">See every table →</a></p>'; return; }
+    tableGrid.innerHTML = cards.map(function (c) {
+      var href = 'tables.html?p=' + encodeURIComponent(c.item.id);
+      return '<div class="board-card" data-href="' + esc(href) + '">' +
+        '<div class="board-img-wrap"><span class="board-badge">Ready now</span><img class="board-img" src="' + esc(c.img) + '" alt="' + esc(c.item.name + ' — ' + c.stone + ' side table, Prime Piece Auckland') + '" loading="lazy"></div>' +
+        '<div class="board-info"><div class="board-name">' + esc(c.item.name) + '</div><div class="board-stone">' + esc(c.stone) + '</div>' +
+        '<div class="board-dims">500mm (H) × 450mm (Dia) · black steel frame</div>' +
+        '<div class="board-price">' + money(c.item.price) + '</div>' +
+        '<div class="board-foot"><span class="board-type">Side Table</span><button class="enquire-btn pp-add-btn" data-id="' + esc(c.item.id) + '">Add to Cart →</button></div></div></div>';
+    }).join('');
+    tableGrid.querySelectorAll('.board-card').forEach(function (card, i) {
+      card.addEventListener('click', function () { location.href = card.getAttribute('data-href'); });
+      bindAdd(card.querySelector('.pp-add-btn'), cards[i].item);
+    });
+    setText('table-stock', cards.length === 1 ? 'The last one remains.' : 'Final ' + num(cards.length) + ' remain.');
+    markInCart(tableGrid);
+  }).catch(function () {
+    tableGrid.innerHTML = '<p class="grid-status">Couldn\'t load the tables here. <a href="tables.html">See every table →</a></p>';
+  });
+
+  // ── Limited edition: Christmas Release boards and keepsakes ──────────────────
+  var LIMITED = [
+    { id: 'release-red', name: 'Burgundy Red', meta: 'Grazing board · No. 1 of 3', badge: 'One of one', price: 399, image: 'release-red.jpg', href: 'christmas.html#release-red',
+      cart: { name: 'Christmas Release — Burgundy Red', type: 'Christmas Release' }, group: 'board' },
+    { id: 'release-green', name: 'Deep Green', meta: 'Grazing board · No. 2 of 3', badge: 'One of one', price: 399, image: 'release-green.jpg', href: 'christmas.html#release-green',
+      cart: { name: 'Christmas Release — Deep Green', type: 'Christmas Release' }, group: 'board' },
+    { id: 'release-white', name: 'White & Grey', meta: 'Grazing board · No. 3 of 3', badge: 'One of one', price: 399, image: 'release-white.jpg', href: 'christmas.html#release-white',
+      cart: { name: 'Christmas Release — White & Grey', type: 'Christmas Release' }, group: 'board' },
+    { id: 'xmas-keepsake-burgundy', name: 'Keepsake, Burgundy Ribbon', meta: 'Engraved stone · one made', badge: 'Under $100', price: 79, image: 'xmas-keepsake-burgundy.jpg', href: 'christmas.html#xmas-keepsake',
+      cart: { name: 'Engraved Stone Christmas Keepsake — Burgundy Ribbon', type: 'Christmas Keepsake' }, group: 'keepsake' },
+    { id: 'xmas-keepsake-ivory', name: 'Keepsake, Ivory Ribbon', meta: 'Engraved stone · one made', badge: 'Under $100', price: 79, image: 'xmas-keepsake-ivory.jpg', href: 'christmas.html#xmas-keepsake',
+      cart: { name: 'Engraved Stone Christmas Keepsake — Ivory Ribbon', type: 'Christmas Keepsake' }, group: 'keepsake' }
+  ];
+  var limitedGrid = document.getElementById('grid-limited');
+  fetch('/api/checkout?release=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    if (!d || !d.live || d.error) throw 0;
+    var sold = d.sold || {};
+    var avail = LIMITED.filter(function (p) { return !sold[p.id]; });
+    if (!avail.length) {
+      limitedGrid.innerHTML = '<p class="grid-status">Every Christmas piece has found a home. <a href="custom.html">Ask James about a custom piece →</a></p>';
+      setText('limited-stock', '');
+      return;
+    }
+    limitedGrid.innerHTML = avail.map(function (p) {
+      return '<article class="gx-card"><a class="gx-media" href="' + esc(p.href) + '"><img src="' + esc(p.image.replace(/\.jpg$/, '.webp')) + '" alt="' + esc(p.cart.name + ', Prime Piece') + '" loading="lazy"><span class="gx-badge">' + esc(p.badge) + '</span></a>' +
+        '<div class="gx-info"><div class="gx-name">' + esc(p.name) + '</div><div class="gx-meta">' + esc(p.meta) + '</div>' +
+        '<div class="gx-foot"><span class="gx-price">' + money(p.price) + '</span><button class="enquire-btn pp-add-btn" data-id="' + esc(p.id) + '">Add to Cart →</button></div></div></article>';
+    }).join('');
+    limitedGrid.querySelectorAll('.pp-add-btn').forEach(function (btn, i) {
+      var p = avail[i];
+      bindAdd(btn, { id: p.id, name: p.cart.name, type: p.cart.type, image: p.image, price: p.price });
+    });
+    var boardsLeft = avail.filter(function (p) { return p.group === 'board'; }).length;
+    var keepLeft = avail.filter(function (p) { return p.group === 'keepsake'; }).length;
+    var soldNames = LIMITED.filter(function (p) { return p.group === 'board' && sold[p.id]; }).map(function (p) { return p.name; });
+    var parts = [];
+    parts.push(boardsLeft ? cap(num(boardsLeft)) + ' of three grazing boards remain' + (soldNames.length ? ' (' + soldNames.join(' and ') + (soldNames.length > 1 ? ' have' : ' has') + ' sold)' : '') : 'All three grazing boards have sold');
+    parts.push(keepLeft === 2 ? 'both keepsakes remain' : keepLeft === 1 ? 'one keepsake remains' : 'both keepsakes have sold');
+    setText('limited-stock', parts.join(' · ') + '.');
+    markInCart(limitedGrid);
+  }).catch(function () {
+    limitedGrid.innerHTML = '<p class="grid-status">Couldn\'t check which Christmas pieces are left just now. <a href="christmas.html">See the Christmas Release →</a></p>';
+  });
 })();
 </script>
 <script>
