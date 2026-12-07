@@ -660,6 +660,34 @@
     .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
     html { scroll-behavior: auto; }
   }
+
+  /* Christmas in Stone launch (7 Dec 2026). Temporary: remove after Christmas, with the hero link and the feature band. */
+  .hero-new { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 9px 16px; border: 1px solid rgba(255,255,255,0.38); background: rgba(18,15,12,0.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: #fff; text-decoration: none; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500; transition: background 0.3s, border-color 0.3s; }
+  .hero-new:hover { background: rgba(18,15,12,0.38); border-color: rgba(255,255,255,0.7); }
+  .hero-new:hover .btn-arrow { transform: translateX(4px); }
+  .hero-new-dot { width: 6px; height: 6px; border-radius: 50%; background: #E9D5C2; flex-shrink: 0; }
+  .cis-feature { background: linear-gradient(180deg, #F3EBE1 0%, #ECE1D3 100%); padding: 104px 56px; }
+  .cis-feature-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 88px; align-items: center; }
+  .cis-feature-eyebrow { font-size: 10.5px; letter-spacing: 0.38em; text-transform: uppercase; color: #8C6F57; font-weight: 500; display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
+  .cis-feature-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+  .cis-feature h2 { font-size: clamp(44px, 5.4vw, 84px); line-height: 0.98; letter-spacing: -0.015em; }
+  .cis-feature-text { font-family: var(--display); font-size: clamp(20px, 1.8vw, 25px); line-height: 1.45; color: var(--ink-soft); margin: 26px 0 0; max-width: 440px; }
+  .cis-feature-price { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin: 26px 0 30px; display: flex; align-items: center; gap: 10px; }
+  .cis-feature-price::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7E1F2B; }
+  .cis-feature-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 34px; background: var(--ink); color: var(--cream); text-decoration: none; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; transition: background 0.3s; }
+  .cis-feature-btn:hover { background: #45413A; }
+  .cis-feature-btn:hover .btn-arrow { transform: translateX(4px); }
+  .cis-feature-media { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .cis-feature-media img { width: 100%; height: auto; aspect-ratio: 1122 / 1402; display: block; background: #E8D6C4; box-shadow: 0 34px 60px -34px rgba(74,52,33,0.42), 0 2px 6px rgba(74,52,33,0.06); }
+  .cis-feature-media img:nth-child(2) { margin-top: 56px; }
+  @media (max-width: 899px) {
+    .cis-feature { padding: 64px 22px 72px; }
+    .cis-feature-inner { grid-template-columns: 1fr; gap: 40px; }
+    .cis-feature-media { order: -1; gap: 12px; }
+    .cis-feature-media img:nth-child(2) { margin-top: 28px; }
+    .cis-feature-btn { width: 100%; justify-content: center; }
+  }
 </style>
 <link rel="stylesheet" href="site-nav.css">
 </head>
@@ -716,6 +744,7 @@
      "Shop Coffee Tables" -> tables.html#cat-coffee / "Christmas Release" -> christmas.html after. -->
 <section class="hero">
   <div class="hero-content">
+    <a class="hero-new" href="christmas.html"><span class="hero-new-dot" aria-hidden="true"></span>New &middot; Christmas in Stone <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
     <div class="eyebrow">Handcrafted in Auckland</div>
     <h1>One of one.<br>Made in stone.</h1>
     <p class="hero-sub">Marble coffee tables and natural stone objects, handcrafted in Auckland.</p>
@@ -723,6 +752,23 @@
       <a href="gifts.html" class="btn btn-primary hero-primary">Shop Christmas Gifts <span class="btn-arrow">→</span></a>
       <a href="gallery.html" class="hero-textlink">Explore Furniture <span class="btn-arrow">→</span></a>
     </div>
+  </div>
+</section>
+
+<!-- Christmas in Stone launch (7 Dec 2026). Temporary: remove after Christmas, or once both keepsakes have sold. -->
+<section class="cis-feature" id="christmas-in-stone" aria-labelledby="cis-feature-title">
+  <div class="cis-feature-inner">
+    <div class="cis-feature-copy reveal">
+      <span class="cis-feature-eyebrow">New &middot; Only two made</span>
+      <h2 id="cis-feature-title">Christmas in Stone.</h2>
+      <p class="cis-feature-text">Two engraved natural stone keepsakes, each finished with a satin ribbon. Each one of one.</p>
+      <p class="cis-feature-price">$79 NZD each</p>
+      <a class="cis-feature-btn" href="christmas.html">Discover the Collection <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+    </div>
+    <a class="cis-feature-media" href="christmas.html" tabindex="-1" aria-hidden="true">
+      <img src="xmas-in-stone-burgundy-720.webp" width="720" height="900" loading="lazy" alt="">
+      <img src="xmas-in-stone-ivory-720.webp" width="720" height="900" loading="lazy" alt="">
+    </a>
   </div>
 </section>
 

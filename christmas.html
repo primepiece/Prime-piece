@@ -184,6 +184,98 @@
     .cta { padding: 72px 16px; margin-top: 72px; }
     footer { padding: 28px 20px; }
   }
+
+  /* The grazing-board release now sits below Christmas in Stone, so its header is a section, not the page hero. */
+  .hero.hero--release { padding-top: 104px; }
+  .hero .h1 { font-family: var(--display); font-size: clamp(44px, 7vw, 92px); font-weight: 300; line-height: 1; letter-spacing: -0.02em; }
+  .hero .h1 em { font-style: italic; color: var(--sage-soft); }
+  @media (max-width: 768px) { .hero.hero--release { padding-top: 72px; } }
+</style>
+<style>
+  /* ── Christmas in Stone (launch 7 Dec 2026) ─────────────────────────────────── */
+  .cis { --champagne: #F3EBE1; --champagne-deep: #ECE1D3; --bronze: #8C6F57; --ink: #2C2A26; --ink-soft: #5A5248; --rule: rgba(44,42,38,0.14); --burgundy: #7E1F2B; }
+  .cis [id] { scroll-margin-top: 112px; }
+  .cis-eyebrow { font-size: 10.5px; letter-spacing: 0.38em; text-transform: uppercase; color: var(--bronze); font-weight: 500; display: flex; align-items: center; gap: 14px; }
+  .cis-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+  .cis-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 18px 34px; background: var(--ink); color: #F5F1EA; border: 1px solid var(--ink);
+    font: 500 10.5px var(--body); letter-spacing: 0.3em; text-transform: uppercase; text-decoration: none; cursor: pointer; border-radius: 0; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .cis-btn:hover { background: #45413A; border-color: #45413A; }
+  .cis-btn:focus-visible, .cis-card-buy:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
+  .cis-btn span { transition: transform 0.3s; }
+  .cis-btn:hover span { transform: translateY(2px); }
+
+  /* Hero */
+  .cis-hero { background: linear-gradient(180deg, var(--champagne) 0%, var(--champagne-deep) 100%); padding: 148px 56px 112px; color: var(--ink); }
+  .cis-hero-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); grid-template-areas: "head media" "body media"; column-gap: 88px; align-items: start; }
+  .cis-head { grid-area: head; align-self: end; }
+  .cis-head h1 { font-family: var(--display); font-weight: 300; font-size: clamp(54px, 6.6vw, 104px); line-height: 0.98; letter-spacing: -0.015em; margin-top: 30px; }
+  .cis-body { grid-area: body; padding-top: 34px; }
+  .cis-lines { font-family: var(--display); font-size: clamp(22px, 2vw, 27px); font-weight: 400; line-height: 1.45; color: var(--ink-soft); }
+  .cis-lines em { font-style: italic; color: var(--ink); }
+  .cis-rule { width: 56px; height: 1px; background: var(--rule); margin: 30px 0; }
+  .cis-cta-row { display: flex; align-items: center; gap: 26px; flex-wrap: wrap; }
+  .cis-avail { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 10px; }
+  .cis-avail::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--burgundy); }
+  .cis-diptych { grid-area: media; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
+  .cis-diptych a { display: block; }
+  .cis-diptych a:nth-child(2) { margin-top: 64px; }
+  .cis-diptych img, .cis-card-media img { width: 100%; height: auto; aspect-ratio: 1122 / 1402; display: block; background: #E8D6C4; }
+  .cis-diptych img { box-shadow: 0 34px 60px -34px rgba(74, 52, 33, 0.42), 0 2px 6px rgba(74, 52, 33, 0.06); }
+  .cis-diptych figcaption { font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; color: var(--ink-soft); margin-top: 16px; }
+
+  /* Collection */
+  .cis-collection { background: #F7F2EB; padding: 120px 56px 128px; color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .cis-wrap { max-width: 1080px; margin: 0 auto; }
+  .cis-section-head { text-align: center; margin-bottom: 72px; }
+  .cis-section-head .cis-eyebrow { justify-content: center; }
+  .cis-section-head .cis-eyebrow::after { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
+  .cis-section-head h2 { font-family: var(--display); font-weight: 300; font-size: clamp(36px, 4.4vw, 58px); line-height: 1.05; margin-top: 22px; }
+  .cis-section-head p { font-size: 14px; color: var(--ink-soft); margin-top: 16px; letter-spacing: 0.02em; }
+  .cis-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+  .cis-card { display: flex; flex-direction: column; }
+  .cis-card-media { position: relative; box-shadow: 0 40px 70px -42px rgba(74, 52, 33, 0.45), 0 2px 8px rgba(74, 52, 33, 0.06); }
+  .cis-card-tag { position: absolute; top: 18px; left: 18px; padding: 7px 12px; background: rgba(247, 242, 235, 0.92); font-size: 9.5px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500; color: var(--ink); }
+  .cis-card.is-sold .cis-card-media img { filter: grayscale(0.55) brightness(0.86); }
+  .cis-card.is-sold .cis-card-tag { background: var(--ink); color: #F5F1EA; }
+  .cis-card-body { padding-top: 34px; text-align: center; display: flex; flex-direction: column; align-items: center; flex: 1; }
+  .cis-card-no { font-family: var(--display); font-style: italic; font-size: 18px; color: var(--bronze); }
+  .cis-card h3 { font-family: var(--display); font-weight: 300; font-size: clamp(32px, 3.2vw, 42px); line-height: 1.05; margin-top: 6px; }
+  .cis-card-kind { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); margin-top: 10px; }
+  .cis-card-meta { display: flex; align-items: baseline; justify-content: center; gap: 22px; margin: 24px 0 24px; flex-wrap: wrap; }
+  .cis-price { font-family: var(--display); font-size: 32px; font-weight: 400; line-height: 1; }
+  .cis-price small { font-family: var(--body); font-size: 11px; letter-spacing: 0.18em; color: var(--ink-soft); margin-left: 6px; }
+  .cis-stock { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--burgundy); display: inline-flex; align-items: center; gap: 9px; font-weight: 500; }
+  .cis-stock::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .cis-card.is-sold .cis-stock { color: var(--ink-soft); }
+  .cis-card-buy { width: 100%; max-width: 340px; margin-top: auto; }
+  /* cart.js injects a generic .pp-add-btn style after load; keep the campaign button's look. */
+  .cis .cis-btn.pp-add-btn { padding: 18px 34px; background: var(--ink); color: #F5F1EA; border: 1px solid var(--ink); font-size: 10.5px; letter-spacing: 0.3em; border-radius: 0; justify-content: center; }
+  .cis .cis-btn.pp-add-btn:hover, .cis .cis-btn.pp-add-btn.in-cart { background: #45413A; border-color: #45413A; color: #F5F1EA; }
+  .cis-card-buy[disabled] { background: transparent; color: var(--ink-soft); border-color: var(--rule); cursor: default; }
+  .cis-story { max-width: 640px; margin: 104px auto 0; text-align: center; }
+  .cis-story .cis-lede { font-family: var(--display); font-size: clamp(28px, 3vw, 38px); font-weight: 300; line-height: 1.2; color: var(--ink); margin-bottom: 26px; }
+  .cis-story p { font-size: 15.5px; line-height: 1.85; color: var(--ink-soft); }
+  .cis-story p + p { margin-top: 14px; }
+  .cis-story .cis-sign { font-family: var(--display); font-style: italic; font-size: 22px; color: var(--ink); margin-top: 26px; }
+  .cis-details { list-style: none; margin: 40px auto 0; max-width: 520px; border-top: 1px solid var(--rule); }
+  .cis-details li { font-size: 13px; color: var(--ink-soft); padding: 14px 0; border-bottom: 1px solid var(--rule); }
+
+  @media (max-width: 899px) {
+    .cis-hero { padding: 112px 22px 72px; }
+    .cis-hero-inner { grid-template-columns: 1fr; grid-template-areas: "head" "media" "body"; }
+    .cis-head h1 { margin-top: 20px; margin-bottom: 30px; }
+    .cis-diptych { gap: 12px; }
+    .cis-diptych a:nth-child(2) { margin-top: 28px; }
+    .cis-diptych figcaption { font-size: 8.5px; letter-spacing: 0.18em; margin-top: 10px; }
+    .cis-body { padding-top: 30px; }
+    .cis-rule { margin: 24px 0; }
+    .cis-cta-row { gap: 18px; }
+    .cis-btn { width: 100%; }
+    .cis-collection { padding: 80px 22px 88px; }
+    .cis-section-head { margin-bottom: 48px; }
+    .cis-cards { grid-template-columns: 1fr; gap: 72px; max-width: 460px; margin: 0 auto; }
+    .cis-story { margin-top: 80px; }
+  }
 </style>
 </head>
 <body>
@@ -233,12 +325,69 @@
   <a href="tel:0211466990" class="mm-phone">021 146 6990</a>
 </div>
 
-<header class="hero dark">
+<!-- Christmas in Stone: two engraved keepsakes, launched 7 Dec 2026. Leads the page; the grazing-board
+     release follows below. Share links: christmas.html (or /christmas-in-stone), #keepsakes, #burgundy-ribbon, #ivory-ribbon. -->
+<div class="cis">
+<header class="cis-hero" id="christmas-in-stone" aria-labelledby="cis-title">
+  <div class="cis-hero-inner">
+    <div class="cis-head">
+      <p class="cis-eyebrow">New &middot; Christmas 2026</p>
+      <h1 id="cis-title">Christmas in Stone.</h1>
+    </div>
+    <div class="cis-diptych">
+      <figure>
+        <a href="#burgundy-ribbon"><img src="xmas-in-stone-burgundy.webp" srcset="xmas-in-stone-burgundy-720.webp 720w, xmas-in-stone-burgundy.webp 1122w" sizes="(max-width: 899px) 46vw, 31vw" width="1122" height="1402" fetchpriority="high" alt="Engraved green stone Christmas keepsake with a burgundy satin ribbon, on a black display stand"></a>
+        <figcaption>No. 1 &middot; Burgundy Ribbon</figcaption>
+      </figure>
+      <figure>
+        <a href="#ivory-ribbon"><img src="xmas-in-stone-ivory.webp" srcset="xmas-in-stone-ivory-720.webp 720w, xmas-in-stone-ivory.webp 1122w" sizes="(max-width: 899px) 46vw, 31vw" width="1122" height="1402" fetchpriority="high" alt="Engraved green stone Christmas keepsake with an ivory satin ribbon, on a black display stand"></a>
+        <figcaption>No. 2 &middot; Ivory Ribbon</figcaption>
+      </figure>
+    </div>
+    <div class="cis-body">
+      <p class="cis-lines">Two individually crafted pieces.<br>Each one of one.<br><em>A gift unlike any other.</em></p>
+      <div class="cis-rule" aria-hidden="true"></div>
+      <div class="cis-cta-row">
+        <a class="cis-btn" href="#keepsakes">Discover the Collection <span aria-hidden="true">&darr;</span></a>
+        <span class="cis-avail" id="cis-avail">$79 NZD each &middot; Only two available</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="cis-collection" id="keepsakes" aria-labelledby="cis-collection-title">
+  <span id="xmas-keepsake"></span>
+  <div class="cis-wrap">
+    <div class="cis-section-head">
+      <p class="cis-eyebrow">The Collection</p>
+      <h2 id="cis-collection-title">Engraved Stone Christmas Keepsakes</h2>
+      <p id="cis-count">Two pieces &middot; Each one of one &middot; $79 NZD</p>
+    </div>
+    <div class="cis-cards" id="keepsake-cards"></div>
+    <div class="cis-story">
+      <p class="cis-lede">A little piece of Christmas, carved in natural stone.</p>
+      <p>Individually crafted and engraved with &ldquo;Merry Christmas&rdquo;, each keepsake celebrates the unique beauty of natural stone, finished with a delicate satin ribbon.</p>
+      <p>Designed to be brought out and treasured, Christmas after Christmas.</p>
+      <p class="cis-sign">Only two available. Each one of one.</p>
+      <ul class="cis-details">
+        <li>Only one of each ribbon colour made</li>
+        <li data-xmas="ship">Order by Tuesday 15 December for NZ-wide Christmas delivery, or collect free from our Wairau Valley showroom</li>
+        <li data-xmas="collect" hidden>Courier delivery has closed for Christmas. Collect free from our Wairau Valley showroom, Monday to Friday</li>
+        <li data-xmas="after" hidden>Delivered NZ-wide, or collect free from our Wairau Valley showroom</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="divider" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5.2 5.2l15.6 15.6M20.8 5.2L5.2 20.8"/><path d="M13 6l-2.4-2.4M13 6l2.4-2.4M13 20l-2.4 2.4M13 20l2.4 2.4M6 13l-2.4-2.4M6 13l-2.4 2.4M20 13l2.4-2.4M20 13l2.4 2.4"/></svg></div>
+
+<section class="hero dark hero--release" aria-labelledby="release-title">
   <div class="snow" aria-hidden="true"><i style="left:13%;animation-duration:15s;animation-delay:-3s"></i><i style="left:50%;animation-duration:22s;animation-delay:-8s"></i><i style="left:87%;animation-duration:18s;animation-delay:-13s"></i><i style="left:24%;animation-duration:14s;animation-delay:-4s"></i><i style="left:61%;animation-duration:21s;animation-delay:-2s"></i><i style="left:98%;animation-duration:17s;animation-delay:-11s"></i><i style="left:35%;animation-duration:24s;animation-delay:-9s"></i><i style="left:72%;animation-duration:20s;animation-delay:-18s"></i><i style="left:9%;animation-duration:16s;animation-delay:-11s"></i><i style="left:46%;animation-duration:23s;animation-delay:-2s"></i><i style="left:83%;animation-duration:19s;animation-delay:-15s"></i><i style="left:20%;animation-duration:15s;animation-delay:-13s"></i><i style="left:57%;animation-duration:22s;animation-delay:-19s"></i><i style="left:94%;animation-duration:18s;animation-delay:-14s"></i><i style="left:31%;animation-duration:14s;animation-delay:-3s"></i><i style="left:68%;animation-duration:21s;animation-delay:-15s"></i><i style="left:5%;animation-duration:17s;animation-delay:-15s"></i><i style="left:42%;animation-duration:24s;animation-delay:-16s"></i><i style="left:79%;animation-duration:20s;animation-delay:-13s"></i><i style="left:16%;animation-duration:16s;animation-delay:-2s"></i><i style="left:53%;animation-duration:23s;animation-delay:-11s"></i><i style="left:90%;animation-duration:19s;animation-delay:-13s"></i></div>
   <svg class="sprig" viewBox="0 0 240 240" aria-hidden="true"><path d="M10 230 Q84 108 230 10"/><path d="M21.8 211.4l20.5 -4.9M21.8 211.4l-3.5 -20.8M28.0 202.2l20.1 -4.4M28.0 202.2l-3.0 -20.4M34.5 193.0l19.7 -3.9M34.5 193.0l-2.5 -20.0M41.1 184.0l19.4 -3.5M41.1 184.0l-2.1 -19.6M48.0 175.0l19.0 -3.1M48.0 175.0l-1.7 -19.1M55.1 166.0l18.6 -2.6M55.1 166.0l-1.3 -18.7M62.4 157.2l18.1 -2.2M62.4 157.2l-0.9 -18.3M69.9 148.4l17.7 -1.9M69.9 148.4l-0.6 -17.8M77.6 139.7l17.3 -1.5M77.6 139.7l-0.3 -17.3M85.5 131.1l16.8 -1.2M85.5 131.1l0.0 -16.9M93.6 122.5l16.4 -0.9M93.6 122.5l0.3 -16.4M102.0 114.0l15.9 -0.6M102.0 114.0l0.6 -15.9M110.6 105.6l15.5 -0.3M110.6 105.6l0.8 -15.5M119.3 97.2l15.0 -0.0M119.3 97.2l1.0 -15.0M128.3 88.9l14.6 0.2M128.3 88.9l1.2 -14.5M137.6 80.7l14.1 0.4M137.6 80.7l1.4 -14.0M147.0 72.6l13.6 0.6M147.0 72.6l1.6 -13.5M156.6 64.5l13.1 0.8M156.6 64.5l1.7 -13.0M166.4 56.5l12.7 1.0M166.4 56.5l1.8 -12.6M176.5 48.6l12.2 1.1M176.5 48.6l2.0 -12.1M186.8 40.7l11.7 1.2M186.8 40.7l2.0 -11.6M197.3 32.9l11.2 1.3M197.3 32.9l2.1 -11.1M208.0 25.2l10.7 1.4M208.0 25.2l2.2 -10.6M218.9 17.6l10.3 1.5M218.9 17.6l2.2 -10.1M230.0 10.0l9.8 1.6M230.0 10.0l2.3 -9.6"/></svg>
   <div class="wrap">
     <div class="eyebrow">Christmas Release 2026</div>
-    <h1>Three grazing boards.<br><em>One of each.</em></h1>
+    <h2 class="h1" id="release-title">Three grazing boards.<br><em>One of each.</em></h2>
     <div class="ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
     <p class="hero-sub">Burgundy red, deep green, and white with grey veining: Christmas colours, in natural stone. Three boards, cut and finished by hand in our Wairau Valley workshop. When they're gone, they're gone.</p>
     <a class="hero-status" id="hero-status" href="#boards">On sale now · One of each</a>
@@ -255,9 +404,7 @@
       <div class="fact" data-xmas="ship"><strong>Order by 15 Dec</strong><span>For delivery before Christmas</span></div><div class="fact" data-xmas="collect after" hidden><strong>Collect free</strong><span>Wairau Valley showroom, weekdays</span></div>
     </div>
   </div>
-</header>
-
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5.2 5.2l15.6 15.6M20.8 5.2L5.2 20.8"/><path d="M13 6l-2.4-2.4M13 6l2.4-2.4M13 20l-2.4 2.4M13 20l2.4 2.4M6 13l-2.4-2.4M6 13l-2.4 2.4M20 13l2.4-2.4M20 13l2.4 2.4"/></svg></div>
+</section>
 
 <section class="boards" aria-label="The three boards">
   <div class="wrap" id="boards"></div>
@@ -265,12 +412,6 @@
 
 <section class="set" aria-label="The set of all three">
   <div class="wrap" id="set"></div>
-</section>
-
-<div class="divider" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5.2 5.2l15.6 15.6M20.8 5.2L5.2 20.8"/><path d="M13 6l-2.4-2.4M13 6l2.4-2.4M13 20l-2.4 2.4M13 20l2.4 2.4M6 13l-2.4-2.4M6 13l-2.4 2.4M20 13l2.4-2.4M20 13l2.4 2.4"/></svg></div>
-
-<section class="boards" aria-label="Engraved Stone Christmas Keepsake">
-  <div class="wrap" id="keepsake"></div>
 </section>
 
 <div class="divider" aria-hidden="true"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v22M2 13h22M5.2 5.2l15.6 15.6M20.8 5.2L5.2 20.8"/><path d="M13 6l-2.4-2.4M13 6l2.4-2.4M13 20l-2.4 2.4M13 20l2.4 2.4M6 13l-2.4-2.4M6 13l-2.4 2.4M20 13l2.4-2.4M20 13l2.4 2.4"/></svg></div>
@@ -334,22 +475,22 @@ var RELEASE = {
   specs: ['600 × 250mm', 'Rounded corners, polished edges', 'Cut and finished by hand in Wairau Valley, Auckland']
 };
 
-// Engraved Stone Christmas Keepsake: one product, two one-off ribbon colours, each its own
-// sold item (live Stripe-backed, same as the boards above — see RELEASE_ITEMS in lib/release.js).
+// Christmas in Stone: the Engraved Stone Christmas Keepsake, two one-off pieces (one per ribbon
+// colour). Each is its own sellable item with live Stripe-backed sold tracking, same as the boards
+// above (RELEASE_ITEMS in lib/release.js). IDs, names and price must match CATALOG in api/checkout.js.
 var KEEPSAKE = {
   price: 79,
-  blurb: 'A festive keepsake in natural green stone, engraved with "Merry Christmas" and finished with a satin bow. Each piece has its own veining. Only two made, one in each ribbon colour.',
-  specs: ['Only one of each ribbon colour made'],
   options: [
-    { id: 'xmas-keepsake-burgundy', name: 'Burgundy Ribbon', color: '#8E2C26', image: 'xmas-keepsake-burgundy.jpg' },
-    { id: 'xmas-keepsake-ivory',    name: 'Ivory Ribbon',    color: '#EDE9E2', image: 'xmas-keepsake-ivory.jpg' }
+    { id: 'xmas-keepsake-burgundy', anchor: 'burgundy-ribbon', no: 1, name: 'Burgundy Ribbon', image: 'xmas-in-stone-burgundy.jpg',
+      alt: 'Engraved green stone Christmas keepsake with a burgundy satin ribbon, on a black display stand' },
+    { id: 'xmas-keepsake-ivory',    anchor: 'ivory-ribbon',    no: 2, name: 'Ivory Ribbon',    image: 'xmas-in-stone-ivory.jpg',
+      alt: 'Engraved green stone Christmas keepsake with an ivory satin ribbon, on a black display stand' }
   ]
 };
 
 (function () {
   var esc = function (t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var state = { live: true, sold: {} };
-  var keepsakeSelected = KEEPSAKE.options[0].id;
 
   function block(item, label, isSet) {
     var sold = !!state.sold[item.id];
@@ -375,38 +516,29 @@ var KEEPSAKE = {
   }
 
   function renderKeepsake() {
-    // Prefer whichever ribbon is still available if the current pick just sold.
-    if (state.sold[keepsakeSelected]) {
-      var stillAvailable = KEEPSAKE.options.filter(function (o) { return !state.sold[o.id]; })[0];
-      if (stillAvailable) keepsakeSelected = stillAvailable.id;
-    }
-    var current = KEEPSAKE.options.filter(function (o) { return o.id === keepsakeSelected; })[0] || KEEPSAKE.options[0];
-    var allSold = KEEPSAKE.options.every(function (o) { return state.sold[o.id]; });
-    var sold = !!state.sold[current.id];
-    var cartItem = { id: current.id, name: 'Engraved Stone Christmas Keepsake — ' + current.name, type: 'Christmas Keepsake', image: current.image, price: KEEPSAKE.price };
-    var price = '<span class="board-price">$' + KEEPSAKE.price.toLocaleString('en-NZ') + '<small>NZD</small></span>';
-    var buy = sold
-      ? '<span class="board-price">Sold</span><button class="btn" disabled>Sold</button>'
-      : price + '<button class="btn pp-add-btn" data-id="' + current.id + '" onclick=\'Cart.add(' + esc(JSON.stringify(cartItem)) + ')\'>Add to Cart →</button>';
-    var opts = KEEPSAKE.options.map(function (o) {
-      var isSold = !!state.sold[o.id];
-      var isSelected = o.id === keepsakeSelected;
-      return '<label class="keepsake-opt' + (isSelected ? ' selected' : '') + (isSold ? ' sold' : '') + '">' +
-        '<input type="radio" name="keepsake-ribbon" value="' + esc(o.id) + '"' + (isSelected ? ' checked' : '') + (isSold ? ' disabled' : '') + ' onchange="window.__selectKeepsake(\'' + esc(o.id) + '\')">' +
-        '<span class="swatch-dot" style="background:' + o.color + '"></span><span class="swatch-label">' + esc(o.name) + '</span></label>';
+    var left = KEEPSAKE.options.filter(function (o) { return !state.sold[o.id]; }).length;
+    document.getElementById('keepsake-cards').innerHTML = KEEPSAKE.options.map(function (o) {
+      var sold = !!state.sold[o.id];
+      var cartItem = { id: o.id, name: 'Engraved Stone Christmas Keepsake — ' + o.name, type: 'Christmas Keepsake', image: o.image, price: KEEPSAKE.price };
+      var webp = o.image.replace(/\.jpg$/, '');
+      var buy = sold
+        ? '<button class="cis-btn cis-card-buy" disabled>Sold</button>'
+        : '<button class="cis-btn cis-card-buy pp-add-btn" data-id="' + esc(o.id) + '" onclick=\'Cart.add(' + esc(JSON.stringify(cartItem)) + ')\'>Add to Cart →</button>';
+      return '<article class="cis-card' + (sold ? ' is-sold' : '') + '" id="' + esc(o.anchor) + '" aria-labelledby="' + esc(o.anchor) + '-title">' +
+        '<div class="cis-card-media"><span class="cis-card-tag">' + (sold ? 'Sold' : 'One of one') + '</span>' +
+        '<img src="' + esc(webp) + '.webp" srcset="' + esc(webp) + '-720.webp 720w, ' + esc(webp) + '.webp 1122w" sizes="(max-width: 899px) 92vw, 504px" width="1122" height="1402" loading="lazy" alt="' + esc(o.alt) + '"></div>' +
+        '<div class="cis-card-body"><p class="cis-card-no">No. ' + o.no + ' of 2</p>' +
+        '<h3 id="' + esc(o.anchor) + '-title">' + esc(o.name) + '</h3>' +
+        '<p class="cis-card-kind">Engraved Stone Christmas Keepsake</p>' +
+        '<div class="cis-card-meta"><span class="cis-price">$' + KEEPSAKE.price + '<small>NZD</small></span>' +
+        '<span class="cis-stock">' + (sold ? 'Sold' : 'One available') + '</span></div>' +
+        buy + '</div></article>';
     }).join('');
-    document.getElementById('keepsake').innerHTML =
-      '<article class="board" id="xmas-keepsake">' +
-      '<div class="board-media"><span class="badge">' + (allSold ? 'Sold Out' : 'New') + '</span>' +
-      '<img id="keepsake-img" src="' + esc(current.image.replace(/\.jpg$/, '.webp')) + '" alt="Engraved Stone Christmas Keepsake, styled preview, ' + esc(current.name) + ', Prime Piece" loading="lazy" width="1254" height="1254"></div>' +
-      '<div class="board-text"><div class="board-no">Keepsake</div>' +
-      '<h3>Engraved Stone Christmas Keepsake</h3>' +
-      '<p class="board-blurb">' + esc(KEEPSAKE.blurb) + '</p>' +
-      '<div class="keepsake-opts" role="radiogroup" aria-label="Ribbon colour">' + opts + '</div>' +
-      '<ul class="board-specs">' + KEEPSAKE.specs.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' +
-      '<div class="board-buy">' + buy + '</div></div></article>';
+    document.getElementById('cis-avail').textContent = left === 2 ? '$79 NZD each · Only two available'
+      : left === 1 ? '$79 NZD · Only one remains' : 'Both pieces have sold';
+    document.getElementById('cis-count').textContent = left === 2 ? 'Two pieces · Each one of one · $79 NZD'
+      : left === 1 ? 'One of two remains · $79 NZD' : 'Both pieces have sold · Thank you';
   }
-  window.__selectKeepsake = function (id) { keepsakeSelected = id; renderKeepsake(); markInCart(); };
 
   function markInCart() {
     try {
@@ -429,6 +561,12 @@ var KEEPSAKE = {
   }
 
   render();
+  // Instagram links can point straight at one piece (#burgundy-ribbon / #ivory-ribbon). Those cards are
+  // rendered by this script, so make sure the page lands on them once they exist.
+  if (/^#(burgundy|ivory)-ribbon$/.test(location.hash)) {
+    var target = document.getElementById(location.hash.slice(1));
+    if (target) requestAnimationFrame(function () { target.scrollIntoView(); });
+  }
   fetch('/api/checkout?release=1', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
     if (!d) return;
     state.sold = d.sold || {};
