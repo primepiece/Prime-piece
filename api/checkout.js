@@ -46,6 +46,7 @@ export const CATALOG = {
   'board-white-haven':   { name: 'White Haven', price: 99 },
   'board-jade-mist':     { name: 'Jade Mist — LITE Collection (Porcelain)', price: 99 },
   'board-rosso-levanto': { name: 'Rosso Levanto', price: 99 },
+  'board-rosso-levanto-2': { name: 'Rosso Levanto II', price: 99 },
   // Entertaining platters
   'platter-rosa-cloud':  { name: 'Rosa Cloud — Entertaining Platter', price: 189 },
   'platter-teal-tide':   { name: 'Teal Tide — Entertaining Platter', price: 189 },
