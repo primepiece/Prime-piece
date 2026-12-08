@@ -1,4 +1,4 @@
-// v3 typography: renders each caption as its own transparent 1080x1920 PNG (build/v3/type-<group>.png)
+// v3 and v4 typography: renders each caption as its own transparent 1080x1920 PNG (build/v3/type-<group>.png)
 // so build-v3.py can bring each one in on its shot. Uses the site's own font files.
 // Usage (from the reel folder): NODE_PATH=$(npm root -g) node scripts/render-type-v3.mjs
 import { createRequire } from 'node:module';
@@ -27,6 +27,11 @@ export const LINES = [
   { group: 'oneofone', text: 'Each one of one.',      baseline: 470, css: ITALIC },
   { group: 'every',    text: 'Brought out',           baseline: 420, css: ROMAN + CREAM },
   { group: 'every',    text: 'every Christmas.',      baseline: 536, css: ITALIC + CREAM },
+  // v4
+  { group: 'two',      text: 'I only made',           baseline: 420, css: ROMAN },
+  { group: 'two',      text: 'two of these.',         baseline: 536, css: ITALIC },
+  { group: 'every-dark', text: 'Brought out',         baseline: 330, css: ROMAN },
+  { group: 'every-dark', text: 'every Christmas.',    baseline: 446, css: ITALIC },
 ];
 
 const html = `<!doctype html><html><head><style>

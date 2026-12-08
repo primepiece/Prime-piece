@@ -2,7 +2,14 @@
 
 Launch: Saturday 5 December 2026. Vertical 1080 × 1920, 30 fps.
 
-- **Latest: `renders/prime-piece-christmas-in-stone_v3-hook.mp4`** (10 s): the hook cut, built for reach (see v3 below)
+- **Latest: `renders/prime-piece-christmas-in-stone_v4-8s_no-music.mp4`** (8 s, silent track: add a trending sound in
+  Instagram). Built by `scripts/build-v4.py`:
+  - 0–2 s: the ribbon close-up, with "I only made / two of these."
+  - 2–4 s: the pull-back reveal from v3, with "Solid natural stone."
+  - 4–8 s: the candlelit mantel, with "Brought out / every Christmas." This is the hands-free last 0.6 s of an
+    AI-generated Canva clip (`assets/footage/canva-ai-pov.mp4`), played slowly forwards and back, with a push-in.
+  - The rest of that clip (AI hands) isn't used.
+- `renders/prime-piece-christmas-in-stone_v3-hook.mp4` (10 s): the hook cut (see v3 below)
   - `..._v3-hook_no-music.mp4`: the same picture with a silent track, to post with a trending sound from Instagram's library
   - `caption-v3.txt`: its caption
 - `renders/prime-piece-christmas-in-stone_v2.mp4` (10.5 s): the slow campaign cut, with original piano-and-strings score
