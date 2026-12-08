@@ -124,3 +124,12 @@ where the lettering shimmers, the vein shifts or the ribbon changes shape.
   `end-card.webp`). Full-resolution originals
   would make the engraving sharper in the close shots, where the ivory photo is upscaled up to about 33 %.
 - `assets/fonts/`: Cormorant Garamond and Inter Tight, the site's fonts (OFL).
+
+## Candlelit reveal: fast cut
+
+`renders/prime-piece-christmas-in-stone_candlelit-fast.mp4` (6.3 s, 1080x1920, 30 fps) is the Canva AI candlelit
+reveal film (`assets/footage/canva-candlelit-reveal.mov`, 10.1 s, kept unchanged) re-timed for retention. Each shot is
+sped up separately, fastest at the start: the engraving macro at 2.0x (1.5 s), the burgundy keepsake on the mantel at
+1.6x (2.1 s), and the pair at 1.4x (2.65 s). The soundtrack is time-stretched to the new length with its pitch kept,
+then normalised to -14 LUFS. Rebuild with `bash scripts/build-candlelit-fast.sh`. In Canva it is video
+`VAHdLX_T0jU`. Not published.
