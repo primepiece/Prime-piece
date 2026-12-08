@@ -2,9 +2,47 @@
 
 Launch: Saturday 5 December 2026. Vertical 1080 × 1920, 30 fps.
 
-- **Latest: `renders/prime-piece-christmas-in-stone_v2.mp4`** (10.5 s): the campaign cut, with original piano-and-strings score
+- **Latest: `renders/prime-piece-christmas-in-stone_v3-hook.mp4`** (10 s): the hook cut, built for reach (see v3 below)
+  - `..._v3-hook_no-music.mp4`: the same picture with a silent track, to post with a trending sound from Instagram's library
+  - `caption-v3.txt`: its caption
+- `renders/prime-piece-christmas-in-stone_v2.mp4` (10.5 s): the slow campaign cut, with original piano-and-strings score
 - `renders/prime-piece-christmas-in-stone_v1*.mp4` (9.5 s): the first cut, kept for reference
-- `caption.txt`: the post caption. The price (NZ$89 each) lives only here, not on screen.
+- `caption.txt`: the v1/v2 caption. It says NZ$89 each; the website charges $79, so check the price before reusing it.
+
+## v3: the hook cut
+
+The 7 Dec carousel didn't travel, so v3 is built for the first second: a caption is on screen from frame 0, every
+shot is one beat or two of a 120 bpm score, and the payoff lands with a reveal at 3 s. It uses all five campaign stills.
+
+| Time | Shot | Caption | Sound |
+| --- | --- | --- | --- |
+| 0.0 – 1.0 | Burgundy ribbon knot and copper vein, close, pushing in | Not glass. | glass ting |
+| 1.0 – 2.0 | Ivory ribbon knot, close, drifting | Not ceramic. | ceramic clink |
+| 2.0 – 3.0 | The whole "MERRY CHRISTMAS" engraving, then a fast eased pull-back (motion-blurred) | none | stone knock, riser |
+| 3.0 – 4.0 | The burgundy piece revealed on its stand | *Solid natural stone.* | stone knock; groove drops in |
+| 4.0 – 5.0 | The ivory piece | *Each one of one.* | |
+| 5.0 – 7.0 | Candlelit mantel, slow push | Brought out *every Christmas.* (cream on the wall) | |
+| 7.0 – 8.0 | The campaign pair ("Christmas in Stone." is in the image) | none | |
+| 8.0 – 10.0 | End card ("A gift unlike any other. Only two available. primepiece.co.nz" is in the image) | none | groove stops, chord rings out |
+
+The end is near-silent and cuts back to the hook, so the reel loops. Captions sit in the upper third (y 313–570),
+clear of Instagram's top bar and inside the 3:4 grid crop; the products sit below them, clear of the caption area.
+
+- `scripts/render-type-v3.mjs` renders the captions (Cormorant Garamond, the site's font) to `build/v3/type-*.png`.
+- `scripts/build-v3.py` builds the picture. The 4:5 stills are only scaled and moved. Each is set on a larger
+  canvas whose margins continue the photo (mirrored texture at the edge, fading to a soft blur with matching
+  grain), so the product can sit low in the 9:16 frame with room for the caption above. Close-ups are enlarged
+  about 2× (the stills are 1122 px wide), with a light unsharp mask; full-resolution photos would make them sharper.
+- `scripts/audio-v3.py` writes the score, synthesised here (no licence needed): struck glass, ceramic and stone for
+  the hook, then kick, snap, shaker, bass, felt piano and bells over Dmaj9 | Bm7 | Dmaj9 | Bm9 | Gmaj9 | Em9 |
+  A7sus4 | Dmaj9. Mastered to -14 LUFS, peaks under -1 dBFS.
+
+```bash
+NODE_PATH=$(npm root -g) node scripts/render-type-v3.mjs
+python3 scripts/audio-v3.py
+python3 scripts/build-v3.py            # about 1.5 min; --preview <seconds...> writes frames to build/v3/preview/
+ffmpeg -i build/v3/video.mp4 -i build/v3/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart renders/<name>.mp4
+```
 
 Both cuts are built from the two product stills. The Runway clip of light crossing the copper vein hasn't been added
 to this folder. No Runway credits have been spent on this reel.
@@ -74,6 +112,8 @@ where the lettering shimmers, the vein shifts or the ribbon changes shape.
 
 ## Assets
 
-- `assets/stills/`: the two supplied product photos, byte-for-byte (web-resolution WebP). Full-resolution originals
+- `assets/stills/`: the supplied photos, byte-for-byte (web-resolution WebP): `burgundy-ribbon.webp` and
+  `ivory-ribbon.webp` (v1, v2), and the 4:5 campaign set used by v3 (`*-4x5.webp`, `mantel.webp`, `campaign-pair.webp`,
+  `end-card.webp`). Full-resolution originals
   would make the engraving sharper in the close shots, where the ivory photo is upscaled up to about 33 %.
 - `assets/fonts/`: Cormorant Garamond and Inter Tight, the site's fonts (OFL).
