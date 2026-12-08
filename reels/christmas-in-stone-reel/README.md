@@ -133,3 +133,13 @@ sped up separately, fastest at the start: the engraving macro at 2.0x (1.5 s), t
 1.6x (2.1 s), and the pair at 1.4x (2.65 s). The soundtrack is time-stretched to the new length with its pitch kept,
 then normalised to -14 LUFS. Rebuild with `bash scripts/build-candlelit-fast.sh`. In Canva it is video
 `VAHdLX_T0jU`. Not published.
+
+## Candlelit reveal: 5 s cut with lock-up
+
+`renders/prime-piece-christmas-in-stone_candlelit-5s.mp4` (5.0 s, 1080x1920, 30 fps), built by
+`python3 scripts/build-candlelit-5s.py`. Same source film, re-timed harder: the engraving macro at 2.8x (1.1 s), the
+burgundy on the mantel at 2.2x (1.5 s) and the pair at about 1.56x (2.4 s), frame-blended but never across a cut. From
+3.55 s the picture darkens and softens under the Prime Piece lock-up (`assets/type-brand.png`, the same one as the
+From Slab to Space reels), which rises in from 3.75 s. The picture fades to black over the last 0.45 s while the
+lock-up holds. The soundtrack is time-stretched to 5 s with pitch kept, fades out over the last 0.7 s, -14 LUFS.
+In Canva it is video `VAHdLjbOL5E`. Not published. The 6.3 s cut above is kept.
