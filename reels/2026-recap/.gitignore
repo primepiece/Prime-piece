@@ -1,0 +1,4 @@
+build/
+# source clips and render held back until the owner decides (see README)
+assets/footage/
+renders/
