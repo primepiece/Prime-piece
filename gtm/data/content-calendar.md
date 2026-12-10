@@ -14,6 +14,12 @@
 | 2026-12-09 | X | 2. Maker's process | New on the site this week: Jade Mist (LITE Collection, porcelain) | draft (hold: needs [JAMES] facts) |
 | 2026-12-10 | LinkedIn | 5. Founder POV | Two things happened this fortnight that pull in opposite directions. | draft |
 | 2026-12-11 | X | 1. Stone stories | Pink onyx. Forest-green marble. Golden quartzite. (voucher card last day) | draft |
+| 2026-12-14 | X | 3. In the space | Christmas, carved in stone. ("Christmas in Stone" reel) | draft |
+| 2026-12-15 | LinkedIn | 1. Stone stories | One extraordinary slab, two individual pieces. ("From slab to space" reel) | draft |
+| 2026-12-16 | X | 2. Maker's process | A customer left us a five-star Google review recently for two charcuterie boards. | draft |
+| 2026-12-16 | LinkedIn | 4. Designer utility | If a project needs stone early in 2027, the brief needs to land before the break. | draft |
+| 2026-12-17 | LinkedIn | 5. Founder POV | Stone furniture doesn't go in a courier bag. (nationwide freight for 2027) | draft (hold line: needs [JAMES] freight confirmation) |
+| 2026-12-18 | X | 6. Trade proof | One extraordinary slab, two individual pieces, crafted for a space of their own. | draft |
 
 ## Week of 23 Nov 2026
 
@@ -180,3 +186,97 @@ Image: `board-pink-storm-web.jpg`, `board-emerald-vein-web.jpg`, `board-golden-d
 >
 > Printed voucher cards: order by today. Emailed: any time.
 > primepiece.co.nz/gift-vouchers.html
+
+## Week of 14 Dec 2026
+
+Audiences this week: interior designers, architects and hospitality (trade programme, planning 2027 projects before the break), plus last-minute Christmas gifting (the 20 `xmas-gifting-2026` corporate accounts and retail). This is the last full selling week before Christmas. Pillar order: 3 → 1 → 2 → 4 → 5 → 6. Each pillar is used once, none twice in a row, and the batch doesn't start on 1 because last week ended on it.
+
+Sources: James's two finished reels from 9 Dec ("From slab to space" and "Christmas in Stone"). His own caption lines are used word for word where they appear in quotes below. Lead times come from `icp.md` (furniture 2–3 weeks, basins 6–8 weeks). Trade benefits come from `trade.html` / `icp.md`. Board finishing details are from `christmas.html` (rounded corners, polished edges, cut and finished by hand), and delivery wording is from the site FAQ (Auckland delivery arranged personally, freight arranged to the rest of NZ). The Google review is described, not quoted, and the reviewer isn't named. The freight partner isn't named. Jade Mist (9 Dec X post) stays on HOLD and isn't repeated here.
+
+### Mon 14 Dec · X · Pillar 3 In the space
+Image: the "Christmas in Stone" reel (candlelit reveal). James has the file. It isn't in the repo. · Post: 8:00am
+Before posting: [JAMES: confirm the last order date for NZ-wide Christmas delivery. The site currently says 15 December. If that date has passed by the time this goes up, swap the line for "Collect from the Wairau Valley showroom until [JAMES: last collection day before Christmas], or send an emailed voucher any time."] [JAMES: confirm what's left in the limited-edition Christmas collection and which page the link should go to, e.g. primepiece.co.nz/christmas.html. If it has sold out, point to primepiece.co.nz/gifts.html instead.] Keep it ≤270 characters once the date is filled in (267 with "15 December").
+
+> Christmas, carved in stone. A timeless addition to your festive traditions.
+>
+> Individually crafted from natural stone, with no two ever the same.
+>
+> Order by [JAMES: last order date for NZ-wide Christmas delivery] for delivery before Christmas.
+> Discover our limited-edition Christmas collection at primepiece.co.nz
+
+### Tue 15 Dec · LinkedIn · Pillar 1 Stone stories
+Image: the "From slab to space" reel. James has the file. It isn't in the repo. If LinkedIn needs a still, use a frame from the reel. Only use `basin-pink-cut.webp` if it really is one of the two pieces. Otherwise leave it out so the post doesn't imply something it isn't. · Post: 7:45am
+Before posting: don't name the client or the address. Describe the space by type only (e.g. "a Remuera ensuite"), and only if the client is happy with that.
+
+> One extraordinary slab, two individual pieces.
+>
+> That was the brief behind a recent job in [JAMES: the stone, e.g. "pink onyx"]: [JAMES: what the two pieces are and the space type, e.g. "a pair of vessel basins for a family bathroom"].
+>
+> When two pieces come out of the same slab, they share the stone but never the same face. Every cut lands on different veining, so you plan where each piece sits before anything is cut. [JAMES: one detail only you'd know, e.g. the slab's size or weight, how you laid out the cuts, or how long the finish took.]
+>
+> Nature created the detail. We gave it a purpose.
+>
+> For designers, architects and hospitality fit-outs, this is the useful bit. If a project needs a pair (two basins, two side tables, a plinth and a table), they can come from one slab and still be individual pieces.
+>
+> Would you spec a pair from one slab, or two different stones?
+>
+> #NaturalStone #InteriorDesign #Architecture
+
+### Wed 16 Dec · X · Pillar 2 Maker's process
+Image: none. Post text-only, or use [JAMES: your own photo of the two boards, if you have one and the customer is happy for you to use it]. Don't use a range photo here, because next to this text it would read as her boards. Don't screenshot the review unless she's OK with it and her name is cropped out. · Post: 12:00pm
+
+> A customer left us a five-star Google review recently for two charcuterie boards.
+>
+> What a review can't show is the polishing. Every corner and edge is rounded and finished by hand until it feels right. It's the slowest step in making a board, and the one I'd never rush.
+
+### Wed 16 Dec · LinkedIn · Pillar 4 Designer utility
+Image: carousel of stone swatches, `swatch-carrara.jpg`, `swatch-green.jpg`, `swatch-rosso.jpg`, `swatch-travertine.jpg`, then `basin-pietra-grey-1.jpg` · Post: 7:45am
+Before posting: [JAMES: workshop close and reopen dates over Christmas / New Year.] [JAMES: confirm you're happy to take briefs, render requests and sample requests over the break, or say when you'll reply.]
+
+> If a project needs stone early in 2027, the brief needs to land before the break.
+>
+> The numbers I'd plan around:
+>
+> Furniture (tables, plinths, custom pieces): around 2–3 weeks.
+> Stone vessel and pedestal basins: 6–8 weeks.
+> The workshop closes [JAMES: close date] and reopens [JAMES: reopen date].
+>
+> Basins are the item to watch. Count 6–8 weeks from the day we reopen and you'll quickly see whether a February or March handover is realistic.
+>
+> What helps to send before Christmas:
+> A phone photo of the space and rough dimensions. For trade clients I'll render the piece into the room so the client can sign off over the holidays.
+> The stones you're considering. I can courier physical samples to your studio.
+>
+> There's no minimum order and no account manager. You deal with me directly.
+>
+> What's the first project on your desk for 2027?
+>
+> #InteriorDesign #Architecture #NaturalStone
+
+### Thu 17 Dec · LinkedIn · Pillar 5 Founder POV
+Image: `process-3.jpg` (travertine plinth in place in a white room). The file is stored sideways, so rotate it before posting. Don't imply it's a piece delivered outside Auckland. · Post: 7:45am
+**Hold the "now" line until James confirms the freight partnership is in place.** Don't name the freight company. If it isn't confirmed by posting day, use the fallback line and don't say "now delivering nationwide".
+
+> Stone furniture doesn't go in a courier bag.
+>
+> In Auckland I arrange every delivery personally, white-glove, into the room. Outside Auckland, boards ship NZ-wide, and for furniture I've been arranging freight job by job.
+>
+> [JAMES: only if the partnership is confirmed: "From [JAMES: month] 2027, tables, plinths and basins go anywhere in New Zealand with a dedicated freight partner, [JAMES: door-to-door / inside delivery, as agreed]." Fallback if it isn't confirmed: "For 2027 I'm setting up a proper nationwide freight partner, so that becomes one simple step instead of a new quote every time."]
+>
+> The aim is for a designer in Queenstown or a hotel in Wellington to spec a piece the same way an Auckland client does: a render of the piece in their space first, physical samples to the studio, then the piece arrives ready to place.
+>
+> If you've got a project outside Auckland next year, I'd like to hear about it.
+>
+> Designers outside Auckland: what has held you back from speccing stone from out of town?
+>
+> #NaturalStone #InteriorDesign #MadeInNZ
+
+### Fri 18 Dec · X · Pillar 6 Trade proof
+Image: the "From slab to space" reel (same file as Tuesday's LinkedIn post. X is a different audience). · Post: 12:00pm
+Before posting: the post doesn't say this job had a render, so don't add that unless it did.
+
+> One extraordinary slab, two individual pieces, crafted for a space of their own.
+>
+> For trade clients I'll render the piece into the real room before the stone is cut, so everyone agrees on it first.
+>
+> Nature created the detail. We gave it a purpose.
