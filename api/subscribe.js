@@ -5,8 +5,19 @@ export default async function handler(req, res) {
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
-  const { email, name, source = 'Website Popup', ref } = req.body;
+  const { email, name, source, ref } = req.body;
   if (!email) return res.status(400).json({ error: 'Email required' });
+
+  // Every real signup form on the site passes an explicit source (see the
+  // fetch('/api/subscribe') calls across index.html, boards.html, cart.js,
+  // etc.) — there is no legitimate path that omits it. A request with no
+  // source, or one outside this list, isn't coming from the site itself;
+  // it's a direct hit on this endpoint (bot/script), so reject it before it
+  // reaches Klaviyo or sends anyone a discount code.
+  const KNOWN_SOURCES = new Set(['Footer Signup', 'Homepage Welcome', 'Cart Drawer', 'basin-collection-teaser', 'christmas-release']);
+  if (!KNOWN_SOURCES.has(source)) {
+    return res.status(400).json({ error: 'Invalid source' });
+  }
 
   // Campaign attribution (e.g. ?ref=simone) — purely informational, never
   // changes which branch below runs, so it can't reopen the discount-email
