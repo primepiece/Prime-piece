@@ -1,0 +1,6 @@
+build/
+# supplied media and render held back until the owner decides (see README)
+assets/photos/
+assets/footage/
+assets/concept/
+renders/
