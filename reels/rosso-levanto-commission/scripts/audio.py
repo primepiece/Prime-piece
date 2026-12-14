@@ -1,12 +1,11 @@
-"""Rosso Levanto score: an original composition, synthesised here, so it needs no third-party licence.
-80 bpm (one beat = 0.75 s), 4/4, D major with a B minor opening, 30 s; the film cuts on its beats.
+"""Rosso Levanto v2 score: an original composition, synthesised here, so it needs no third-party licence.
+96 bpm (one beat = 0.625 s), 4/4, D major with a B minor opening, 20.625 s; the film cuts on its beats.
 
-  0.00 - 3.00   the stone     dark, filtered Bm9 pad, sparse piano in quarters
-  3.00 - 7.50   the design    the piano moves to eighths over Gmaj9 and Em9, a bell on the turn
-  7.50 - 14.25  the making    a soft heartbeat pulse builds, A7sus4 and a riser into the reveal
-  14.25         the reveal    a deep hit and a rolled Dadd9, the pad opens
-  20.25 - 26.25 the home      the pulse falls back to half time, warmer voicings
-  26.25 - 30.00 the close     a resolving Dmaj9, a high answer and bells under the lock-up
+  0.00 - 5.00   the stone, the design   a heartbeat pulse from the first frame, filtered pad, piano in eighths
+  5.00 - 10.00  the making              a shaker on the eighths, A7sus4 and a riser into the reveal
+  10.00         the reveal              a beat of silence, then a deep hit and a rolled Dadd9; the pad opens
+  13.75 - 17.50 the home                the pulse falls back to half time, warmer voicings
+  17.50 - 20.63 the close               a resolving Dmaj9, a high answer and bells under the lock-up
 
 Usage (from the reel folder): python3 scripts/audio.py  ->  build/score.wav (-14 LUFS, peaks under -1 dBFS)
 """
@@ -17,7 +16,8 @@ import pyloudnorm as pyln
 from scipy.signal import butter, sosfilt, fftconvolve
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SR, DUR = 48000, 30.0
+B = 0.625
+SR, DUR = 48000, 33 * B
 N = int(SR * DUR)
 t = np.arange(N) / SR
 rng = np.random.default_rng(23)
@@ -50,22 +50,22 @@ def place(sig, start, gain=1.0):
 # (start, end, bass, voicing)
 BM9, GMAJ9, EM9, A7SUS4 = [59, 62, 66, 69, 73], [55, 59, 62, 66, 69], [55, 59, 62, 66, 71], [55, 57, 62, 64, 69]
 DADD9, DMAJ9 = [57, 62, 64, 66, 69], [50, 57, 61, 64, 66, 69]
-CHORDS = [
-    (0.0, 3.0, 47, BM9),          # the stone
-    (3.0, 5.25, 43, GMAJ9),       # the design
-    (5.25, 7.5, 40, EM9),
-    (7.5, 9.0, 47, BM9),          # the making
-    (9.0, 10.5, 43, GMAJ9),
-    (10.5, 12.0, 40, EM9),
-    (12.0, 14.25, 45, A7SUS4),    # tension into the reveal
-    (14.25, 16.5, 38, DADD9),     # the reveal
-    (16.5, 18.0, 47, BM9),
-    (18.0, 20.25, 43, GMAJ9),
-    (20.25, 22.5, 38, DADD9),     # the home
-    (22.5, 24.75, 43, GMAJ9),
-    (24.75, 26.25, 45, A7SUS4),
-    (26.25, 30.0, 38, DMAJ9),     # the close
-]
+CHORDS = [(s * B, e * B, bass, v) for s, e, bass, v in [
+    (0, 4, 47, BM9),          # the stone
+    (4, 6, 43, GMAJ9),        # the design
+    (6, 8, 40, EM9),
+    (8, 10, 47, BM9),         # the making
+    (10, 12, 43, GMAJ9),
+    (12, 14, 40, EM9),
+    (14, 16, 45, A7SUS4),     # tension into the reveal
+    (16, 18, 38, DADD9),      # the reveal
+    (18, 20, 47, BM9),
+    (20, 22, 43, GMAJ9),
+    (22, 24, 38, DADD9),      # the home
+    (24, 26, 43, GMAJ9),
+    (26, 28, 45, A7SUS4),
+    (28, 33, 38, DMAJ9),      # the close
+]]
 
 
 # ---------------------------------------------------------------- pad: detuned soft saw-ish stacks, slow attack
@@ -85,12 +85,12 @@ def pad_voice(m, s, e):
 
 pad = sum(pad_voice(m, s, e) for s, e, _, v in CHORDS for m in v)
 # the filter opens across the film: dark and close at the hook, full at the reveal
-cut = np.interp(t, [0, 2.9, 3.0, 14.2, 14.25, 26.25, 30.0], [650, 1100, 1700, 2800, 3900, 3600, 2200])
+cut = np.interp(t, [0, 2.45, 2.5, 9.8, 10.0, 17.5, DUR], [800, 1300, 1900, 3000, 4000, 3700, 2300])
 pad_out = np.zeros(N)
 blk = 2400
 for i in range(0, N, blk):                                     # block-wise time-varying low-pass
     pad_out[i:i + blk] = lp(pad[max(0, i - 4800):i + blk], cut[i])[-(min(blk, N - i)):]
-pad = pad_out * np.interp(t, [0, 0.8, 14.2, 14.25, 26.25, 29.0, 30.0], [0.5, 0.9, 1.0, 1.3, 1.1, 0.8, 0.0])
+pad = pad_out * np.interp(t, [0, 0.4, 9.8, 9.85, 10.0, 17.5, DUR - 1.0, DUR], [0.6, 0.9, 1.0, 0.25, 1.3, 1.1, 0.8, 0.0])
 
 
 # ---------------------------------------------------------------- felt piano
@@ -114,20 +114,22 @@ piano = np.zeros(N)
 pattern = [0, 2, 4, 3, 1, 3, 4, 2]
 for s, e, _, v in CHORDS[:-1]:
     hi = [m + 12 for m in v]
-    step = 0.75 if s < 3.0 else (0.375 if s < 20.25 else 0.75)   # quarters at the stone and home, eighths between
+    step = B / 2 if s < 22 * B else B                      # eighths until the home, quarters there
     for j, b in enumerate(np.arange(s, e - 1e-6, step)):
-        vel = 0.2 + 0.08 * min(b / 14.25, 1) if b < 20.25 else 0.24
+        vel = 0.2 + 0.08 * min(b / (16 * B), 1) if b < 22 * B else 0.24
+        if 16 * B - 0.25 <= b < 16 * B:
+            continue                                           # the beat of silence before the reveal
         if j == 0:
             vel += 0.06                                        # lean on the chord change, where the cuts are
         piano += piano_note(hi[pattern[j % len(pattern)]], b + rng.uniform(0, 0.008), vel, 2.6)
 # the reveal and the close: rolled chords and a high answer
 for j, m in enumerate([38, 50, 57, 62, 64, 66, 69, 74]):
-    piano += piano_note(m, 14.25 + j * 0.045, 0.42, 2.6)
+    piano += piano_note(m, 16 * B + j * 0.04, 0.44, 2.4)
 for j, m in enumerate([43, 55, 59, 62, 66, 71]):
-    piano += piano_note(m, 20.25 + j * 0.05, 0.32, 2.4)
+    piano += piano_note(m, 22 * B + j * 0.045, 0.32, 2.2)
 for j, m in enumerate([38, 50, 57, 61, 64, 69, 73, 76]):
-    piano += piano_note(m, 26.25 + j * 0.05, 0.42, 3.4)
-piano += piano_note(81, 27.0, 0.24, 2.0) + piano_note(78, 27.75, 0.2, 1.8) + piano_note(74, 28.5, 0.17, 1.5)
+    piano += piano_note(m, 28 * B + j * 0.045, 0.42, 3.0)
+piano += piano_note(81, 30 * B, 0.24, 1.8) + piano_note(78, 31 * B, 0.2, 1.4)
 
 
 # ---------------------------------------------------------------- low pulse (heartbeat), riser and the hit
@@ -139,11 +141,11 @@ def thump(v):
 
 
 pulse = np.zeros(N)
-for b in np.arange(7.5, 14.25, 0.75):                          # the making: a heartbeat on every beat, building
-    pulse += place(thump(0.35 + 0.35 * (b - 7.5) / 6.75), b)
-for b in np.arange(15.0, 20.25, 0.75):                         # the reveal: steady
-    pulse += place(thump(0.5), b)
-for b in np.arange(21.0, 26.25, 1.5):                          # the home: half time
+for b in np.arange(0, 16 * B - 0.3, B):                        # a heartbeat on every beat from the first frame, building
+    pulse += place(thump(0.3 + 0.4 * b / (16 * B)), b)
+for b in np.arange(17 * B, 22 * B - 0.01, B):                  # the reveal: steady
+    pulse += place(thump(0.55), b)
+for b in np.arange(23 * B, 28 * B - 0.01, 2 * B):              # the home: half time
     pulse += place(thump(0.35), b)
 
 
@@ -153,17 +155,16 @@ def tick(v):                                                   # a very soft sha
 
 
 ticks = np.zeros(N)
-for j, b in enumerate(np.arange(9.0, 14.25, 0.375)):
-    ticks += place(tick(0.06 if j % 2 else 0.035), b)
+for j, b in enumerate(np.arange(8 * B, 16 * B - 0.3, B / 2)):
+    ticks += place(tick(0.07 if j % 2 else 0.04), b)
 pulse += ticks
 
-air = bp(rng.standard_normal(N), 2500, 9000) * 0.012 * np.interp(t, [0, 14.2, 14.25, 30.0], [1.0, 1.3, 0.6, 0])
-riser = bp(rng.standard_normal(N), 700, 8000) * (np.interp(t, [1.5, 2.97, 3.0], [0, 1, 0]) ** 2.4 * 0.06 +
-                                                  np.interp(t, [11.5, 14.22, 14.25], [0, 1, 0]) ** 2.4 * 0.13)
+air = bp(rng.standard_normal(N), 2500, 9000) * 0.012 * np.interp(t, [0, 9.8, 10.0, DUR], [1.0, 1.3, 0.6, 0])
+riser = bp(rng.standard_normal(N), 700, 8000) * np.interp(t, [7.5, 16 * B - 0.26, 16 * B - 0.25], [0, 1, 0]) ** 2.4 * 0.14
 
 tt = np.arange(int(2.6 * SR)) / SR
 boom = np.sin(2 * np.pi * np.cumsum(38 + 30 * np.exp(-tt / 0.08)) / SR) * np.exp(-tt / 0.9) * np.clip(tt / 0.003, 0, 1)
-hit = place(boom, 7.5, 0.35) + place(boom, 14.25, 0.95) + place(boom, 20.25, 0.4) + place(boom, 26.25, 0.5)
+hit = place(boom, 0, 0.45) + place(boom, 8 * B, 0.3) + place(boom, 16 * B, 1.0) + place(boom, 22 * B, 0.4) + place(boom, 28 * B, 0.5)
 
 
 # soft scene bells on the scene changes
@@ -174,8 +175,8 @@ def bell(m, start, vel, length=2.0):
     return place(out * np.clip(tt / 0.002, 0, 1), start, vel)
 
 
-bells = bell(78, 3.0, 0.08) + bell(83, 5.25, 0.06) + bell(81, 7.5, 0.07) + bell(85, 14.25, 0.12) + bell(83, 20.25, 0.08) +\
-    bell(90, 26.25, 0.1) + bell(86, 27.0, 0.06) + bell(85, 28.5, 0.05)
+bells = bell(78, 4 * B, 0.08) + bell(83, 6 * B, 0.06) + bell(81, 8 * B, 0.07) + bell(85, 16 * B, 0.12) + \
+    bell(83, 22 * B, 0.08) + bell(90, 28 * B, 0.1) + bell(86, 29 * B, 0.06)
 
 
 # ---------------------------------------------------------------- mix
@@ -201,7 +202,7 @@ dry = pan(pad, -0.15) * 0.16 + pan(piano, 0.12) * 0.55 + pan(pulse, 0) * 0.75 + 
 wet = room(pad * 0.16 + piano * 0.55 + bells * 0.5 + riser * 0.6, 2.6)
 mix = dry + wet * 0.45
 mix = hp(mix.T, 28).T
-fade = np.clip((DUR - t) / 1.2, 0, 1)[:, None]
+fade = np.clip((DUR - t) / 0.9, 0, 1)[:, None]
 mix *= fade
 
 meter = pyln.Meter(SR)

@@ -1,5 +1,21 @@
 # Rosso Levanto: A Bespoke Commission
 
+## v2 (current): faster, stone-isolating grade
+
+`renders/prime-piece-rosso-levanto-commission_v2.mp4`: 20.6 s, cut to a 96 bpm score with every cut on a beat.
+In Canva it is video `VAHdv96iGEs`. Not published. Built by `scripts/build.py` and `scripts/audio.py`.
+
+- Same story and lines as v1, in 33 beats: stone 4, design 4, making 8 (one detail a beat, then the top lowered into
+  place), reveal 6, home 6, close 5.
+- Detail inserts cropped from the photos: the steel joint, the cut top's veining, the top close-up, a top corner.
+- The grade isolates the stone: everything that is not burgundy marble loses most of its colour and drops a little,
+  so the workshop falls back; deeper S-curve, bloom on the highlights, stronger vignette.
+- The reveal: the music drops out for a beat, the picture dips to black, then a hit and a slow punch-out on the pair.
+- The two opening slab clips are toned back to match the stills' burgundy.
+
+## v1: the 30 s cut
+
+
 `renders/prime-piece-rosso-levanto-commission.mp4`: 30 s, 1080x1920, 30 fps, original score at -14 LUFS.
 In Canva it is video `VAHdvh7SbRk`. Not published. The brief that came with the assets is in `brief.txt`.
 
@@ -29,6 +45,7 @@ From this folder:
 
     NODE_PATH=$(npm root -g) node scripts/render-type.mjs   # build/type-*.png
     python3 scripts/audio.py                                # build/score.wav
-    python3 scripts/build.py                                # renders/prime-piece-rosso-levanto-commission.mp4
+    python3 scripts/build.py                                # v2: renders/prime-piece-rosso-levanto-commission_v2.mp4
+    # v1: python3 scripts/audio-v1.py && python3 scripts/build-v1.py
 
 The shot list (`SHOTS`), dissolves (`DISSOLVE`) and type timings (`TYPE_TIMES`) are at the top of `scripts/build.py`.
