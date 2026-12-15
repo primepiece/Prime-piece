@@ -105,6 +105,9 @@ export default async function handler(req, res) {
               attributes: {
                 metric: { data: { type: 'metric', attributes: { name: 'Placed Order' } } },
                 profile: { data: { type: 'profile', id: profileId } },
+                // Top-level value is what Klaviyo sums for revenue (flow/campaign attribution, RPR).
+                value: amountPaid,
+                unique_id: pi.id,
                 properties: {
                   order_id: pi.id,
                   value: amountPaid,
@@ -162,7 +165,7 @@ export default async function handler(req, res) {
         ? `Redeemed ${meta.voucher_code}: $${applied} used`
         : `⚠️ ${meta.voucher_code} was ALREADY USED on another order — $${applied} was taken off this one. Check Stripe.`);
       if (spent && remaining > 0) {
-        const change = await issueVoucher(remaining, `${pi.id}-change`, { source: 'change', order: pi.id });
+        const change = await issueVoucher(remaining, `${pi.id}-change`, { source: 'change', order: pi.id, noExpiry: meta.voucher_no_expiry === '1' });
         await sendEmail({ to: email, subject: `Your $${remaining} Prime Piece voucher balance`,
           html: voucherEmailHtml(firstName, [change], `here's the $${remaining} left on your voucher.`) });
         voucherRows.push(`Change issued: ${change.code} ($${remaining}) — emailed to customer`);

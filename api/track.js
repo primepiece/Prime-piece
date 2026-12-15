@@ -19,6 +19,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid email' });
   }
 
+  // Google's Merchant Center crawler (storebot) walks the checkout with fake addresses, and
+  // test addresses do the same: keep both out of Klaviyo so they don't inflate abandoned
+  // checkouts or receive recovery emails.
+  if (/@(storebotmail\.joonix\.net|example\.(com|org|net))$/i.test(email)) {
+    return res.status(200).json({ ok: true, note: 'skipped bot/test address' });
+  }
+
   const klaviyoKey = process.env.KLAVIYO_API_KEY;
   if (!klaviyoKey) {
     // Fail silently in production if not configured — don't break the customer journey
@@ -71,6 +78,9 @@ export default async function handler(req, res) {
             metric: {
               data: { type: 'metric', attributes: { name: event } },
             },
+            // Klaviyo only sums revenue from the event's top-level `value`, so without this every
+            // cart/checkout report shows $0. Both send cart_value (the cart total, as Klaviyo expects).
+            ...(eventValue(properties) !== null ? { value: eventValue(properties) } : {}),
             profile: {
               data: { type: 'profile', id: profileId },
             },
@@ -92,4 +102,9 @@ export default async function handler(req, res) {
     // Never return 5xx — don't let tracking failures break the customer journey
     return res.status(200).json({ ok: false, note: 'server error' });
   }
+}
+
+function eventValue(p) {
+  const v = Number(p.cart_value ?? p.value ?? p.price);
+  return Number.isFinite(v) && v > 0 ? v : null;
 }

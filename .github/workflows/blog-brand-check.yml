@@ -1,0 +1,31 @@
+name: Blog brand & SEO check
+
+# Fails when a journal post (blog-*.html) drifts from the Prime Piece brand and
+# structured-data format. Fix locally with: node scripts/brand-seo.mjs --fix
+on:
+  pull_request:
+    paths:
+      - "blog-*.html"
+      - "sitemap.xml"
+      - "scripts/brand-seo.mjs"
+      - ".github/workflows/blog-brand-check.yml"
+  push:
+    branches: [main]
+    paths:
+      - "blog-*.html"
+      - "sitemap.xml"
+      - "scripts/brand-seo.mjs"
+      - ".github/workflows/blog-brand-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/brand-seo.mjs
