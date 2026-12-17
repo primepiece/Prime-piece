@@ -20,6 +20,12 @@
 | 2026-12-16 | LinkedIn | 4. Designer utility | If a project needs stone early in 2027, the brief needs to land before the break. | draft |
 | 2026-12-17 | LinkedIn | 5. Founder POV | Stone furniture doesn't go in a courier bag. (nationwide freight for 2027) | draft (hold line: needs [JAMES] freight confirmation) |
 | 2026-12-18 | X | 6. Trade proof | One extraordinary slab, two individual pieces, crafted for a space of their own. | draft |
+| 2026-12-21 | X | 2. Maker's process | The saws go quiet for Christmas on [JAMES: close date]. | draft (needs [JAMES] break dates) |
+| 2026-12-22 | LinkedIn | 5. Founder POV | Before the workshop shuts for Christmas, a thank-you. (2026 year in review) | draft |
+| 2026-12-22 | X | 3. In the space | 2026 in stone. (year-in-review, 2-post thread) | draft |
+| 2026-12-23 | LinkedIn | 6. Trade proof | Two jobs this year shaped what I'm planning for 2027. | draft (needs [JAMES] 2027 confirmations) |
+| 2026-12-23 | X | 1. Stone stories | Still one name left on the list? (emailed voucher) | draft (needs [JAMES] voucher amounts + cut-off) |
+| 2026-12-24 | LinkedIn | 4. Designer utility | If there's still one name on your list this morning, here's the easy option. (emailed voucher) | draft (needs [JAMES] voucher amounts + cut-off) |
 
 ## Week of 23 Nov 2026
 
@@ -280,3 +286,103 @@ Before posting: the post doesn't say this job had a render, so don't add that un
 > For trade clients I'll render the piece into the real room before the stone is cut, so everyone agrees on it first.
 >
 > Nature created the detail. We gave it a purpose.
+
+## Week of 21 Dec 2026
+
+Audiences this week: interior designers, architects, hospitality and furniture/showroom partners (thank-you and 2027 planning, trade programme), plus last-minute gift buyers (the 20 `xmas-gifting-2026` corporate accounts and retail). It's Christmas week, so the tone is light: a thank-you, the break, what's coming in 2027, and one easy gift. Nothing is scheduled for Fri 25 Dec. Pillar order: 2 → 5 → 3 → 6 → 1 → 4. Each pillar is used once, none twice in a row, and the batch doesn't start on 6 because last week ended on it.
+
+Sources: the 2026 wins come from James's brief and are described without names (a custom pair of quartzite plinths for a private client, a Carrara basin sold to a design firm, pieces on display in a partner showroom, two new five-star Google reviews, first boards to Australia). Lead times come from `icp.md` (furniture 2–3 weeks, basins 6–8 weeks). Trade benefits come from `trade.html` / `icp.md`. Voucher terms (emailed, valid 3 years, spendable on anything in the collection, online or in the showroom) come from `gift-vouchers.html`. Voucher amounts and the emailed-voucher Christmas cut-off are left as [JAMES] placeholders on purpose. The site currently says "right up to Christmas Eve", so confirm before posting. Printed voucher cards aren't offered in these posts because the 15 Dec posting date has passed. The workshop close and reopen dates are [JAMES] placeholders, and so is the freight partnership. Jade Mist (9 Dec X post) stays on HOLD and isn't repeated here.
+
+### Mon 21 Dec · X · Pillar 2 Maker's process
+Image: `process-2.jpg` (edge finishing in the workshop) · Post: 12:00pm
+Before posting: [JAMES: workshop close date] [JAMES: reopen date] [JAMES: confirm you'll look at messages over the break. If you won't, change the second line to "Send it over the break and I'll reply when we reopen."] Keep it ≤270 characters once the dates are filled in.
+
+> The saws go quiet for Christmas on [JAMES: close date]. The workshop reopens on [JAMES: reopen date].
+>
+> If a 2027 project needs stone, send a phone photo of the space over the break and it'll be first on the bench when we're back.
+
+### Tue 22 Dec · LinkedIn · Pillar 5 Founder POV
+Image: [JAMES: your own photo of the quartzite plinth pair, only if the private client is happy for it to be shown unnamed]. No photo of the pair is in the repo. If you don't have one, use `showroom.jpg` (the Wairau Valley showroom), and don't caption it as the partner showroom. · Post: 7:45am
+Before posting: no client, design firm or partner showroom is named. [JAMES: check the partner showroom is happy to be mentioned, even unnamed.]
+
+> Before the workshop shuts for Christmas, a thank-you.
+>
+> 2026 was the year Prime Piece started turning up in places I'd never been.
+>
+> A private client commissioned a custom pair of quartzite plinths. Quartzite is harder than marble, which makes it slower to cut and polish, and a pair has to read as a pair.
+>
+> A design firm chose one of our Carrara basins for a project.
+>
+> Our pieces went on display in a partner showroom, so more people can see the stone in person.
+>
+> Boards went to Australia for the first time.
+>
+> And two new five-star Google reviews, from people who took the time to write them.
+>
+> None of that happens without the designers who send me phone photos of unfinished rooms, the clients who back a piece of stone they've only seen in a render, and everyone who bought a board for someone else this month.
+>
+> Thank you. Have a good break, and I'll see you in 2027.
+>
+> What was the best piece you specified or bought this year?
+>
+> #MadeInNZ #NaturalStone #Auckland
+
+### Tue 22 Dec · X · Pillar 3 In the space (2-post thread)
+Image: post 1, [JAMES: your photo of the pieces in the partner showroom, only if the showroom is happy for it to be shown unnamed]. If you don't have one, use `basin-carrara-cut.webp` only if it really is the basin the design firm bought. Otherwise post text-only. Post 2: text-only. · Post: 12:00pm
+
+> 1/ 2026 in stone: a custom pair of quartzite plinths for a private client, a Carrara basin for a design firm's project, pieces on the floor of a partner showroom, and our first boards across the Tasman. (1/2)
+
+> 2/ Plus two new five-star Google reviews.
+>
+> Thank you to everyone who made room for a piece of stone this year. Back in 2027. (2/2)
+
+### Wed 23 Dec · LinkedIn · Pillar 6 Trade proof
+Image: `before.jpg` + `after.jpg` (render vs the finished room). Don't caption them as the plinths or the basin from this post. · Post: 7:45am
+Before posting: [JAMES: confirm each 2027 line below, or delete the ones that aren't settled.] Only say "nationwide delivery" as a fact if the freight partner is confirmed. Don't name the freight company.
+
+> Two jobs this year shaped what I'm planning for 2027.
+>
+> A design firm chose one of our Carrara basins for a project. A private client commissioned a custom pair of quartzite plinths. One came off the floor and one was made to order, but both came down to the same thing: the right stone for one specific room.
+>
+> So for 2027:
+>
+> The trade programme. Trade pricing, priority lead times, a render of the piece in your client's space, and physical samples couriered to your studio. [JAMES: anything new or changing in the trade programme for 2027, or delete this line.]
+>
+> Custom commissions. Furniture takes around 2–3 weeks and basins 6–8 weeks. [JAMES: any change to commission capacity or lead times for 2027, or delete this line.]
+>
+> Nationwide delivery. [JAMES: only if the freight partner is confirmed: "From [JAMES: month] 2027, tables, plinths and basins go anywhere in New Zealand with a dedicated freight partner." Fallback: "I'm setting up a simpler way to get furniture and basins anywhere in New Zealand."]
+>
+> If you've got a project starting in the new year, send me a photo of the space. I'll come back to you when the workshop reopens on [JAMES: reopen date].
+>
+> What would make speccing stone easier for you next year?
+>
+> #InteriorDesign #Architecture #NaturalStone
+
+### Wed 23 Dec · X · Pillar 1 Stone stories
+Image: `board-white-haven-web.jpg`, `board-volcanic-ash-web.jpg`, `board-teal-tide-web.jpg` + [JAMES: the emailed voucher image for one of the confirmed amounts, e.g. `gift-voucher-200.jpg`] (4-image post). Don't use the `voucher-card-*` images, because the printed card date has passed. · Post: 12:00pm
+Before posting: [JAMES: voucher amounts] [JAMES: confirm whether emailed vouchers can be bought up to Christmas Day, or only to Christmas Eve as the site says. Fill in the last line to match, or delete it.] Keep it ≤270 characters once filled in.
+
+> Still one name left on the list?
+>
+> Every stone is different, which makes choosing for someone else hard. A voucher lets them choose, any time in the next three years.
+>
+> [JAMES: voucher amounts], emailed. [JAMES: "Buy by [day]."]
+> primepiece.co.nz/gift-vouchers.html
+
+### Thu 24 Dec · LinkedIn · Pillar 4 Designer utility
+Image: [JAMES: the emailed voucher images for the confirmed amounts, e.g. `gift-voucher-100.jpg`, `gift-voucher-200.jpg`, `gift-voucher-500.jpg`] with `board-golden-dune-web.jpg` last. Don't use the `voucher-card-*` images, because the printed card date has passed. · Post: 7:30am (Christmas Eve)
+Before posting: [JAMES: voucher amounts] [JAMES: confirm whether emailed vouchers can be bought up to Christmas Day, or only to Christmas Eve as the site says] [JAMES: reopen date]
+
+> If there's still one name on your list this morning, here's the easy option.
+>
+> A Prime Piece gift voucher is emailed, so there's no courier to wait for. It arrives in your inbox within a minute of paying. Forward it, or print it and tuck it in a card.
+>
+> It comes in [JAMES: voucher amounts], and it's valid for three years, so nobody has to pick a stone between Christmas and New Year. It can go on anything in the collection: a serving board, a side table, a plinth or a basin, online or at the Wairau Valley showroom once we reopen on [JAMES: reopen date].
+>
+> It works for a client, for the trades who got a project over the line, or for the person who already has everything.
+>
+> [JAMES: "You can buy one right up to [Christmas Eve / Christmas Day]."] primepiece.co.nz/gift-vouchers.html
+>
+> Merry Christmas, and thank you for this year.
+>
+> #ClientGifts #MadeInAuckland #NaturalStone
