@@ -339,9 +339,9 @@ export const TRADE_QUOTE_HTML = String.raw`<!DOCTYPE html>
 
   var DEFAULT_TERMS = [
     '1. Prices are in NZD and exclude GST unless stated. This quote is valid until the date above.',
-    '2. A deposit confirms your order and secures the stone. The balance is due before dispatch.',
+    '2. Made-to-order imported pieces: a 50% deposit confirms your order and secures the stone, with the remaining balance due before dispatch. In-stock pieces: payment in full before delivery.',
     '3. Natural stone varies in colour and veining from piece to piece. Before dispatch you get photos of the actual pieces to approve.',
-    '4. Lead times are estimates from the day the deposit is received. Stone basins typically take 6–8 weeks. Prime Piece will keep you updated, but international freight delays and factory holidays (such as Chinese New Year) are outside our control.',
+    '4. Lead times are confirmed in writing before you pay a deposit and run from the day the deposit is received. Prime Piece will keep you updated, but international freight delays and factory holidays (such as Chinese New Year) are outside our control.',
     '5. Please inspect pieces on delivery and report any damage within 48 hours with photos. Pieces damaged in transit are replaced at no cost to you.',
     '6. Basins are supplied without waste or tapware unless listed above. Installation is by your plumber.',
     '7. Pieces are made or ordered for you, so once your order is placed with our workshop the deposit is non-refundable.',

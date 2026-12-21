@@ -1,5 +1,5 @@
 // Basin enquiry handler — separate from /api/enquire (used by stone furniture forms)
-// Accepts the field format used by basins-launch.html enquiry modals.
+// Accepts the field format used by the basin enquiry modals.
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
