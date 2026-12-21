@@ -135,6 +135,7 @@
   .basin-badge { position: absolute; top: 16px; left: 16px; padding: 4px 10px; background: var(--sage); color: white; font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
   .basin-badge.coming { background: var(--gold); color: var(--ink); }
   .basin-badge.stock { background: var(--sage-deep); }
+  .basin-badge.sold { background: #555; color: white; }
   .view-btn { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px; background: rgba(44,42,38,0.82); backdrop-filter: blur(6px); font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: white; text-align: center; font-weight: 500; opacity: 0; transform: translateY(100%); transition: opacity 0.3s, transform 0.3s; }
   .basin-card:hover .view-btn { opacity: 1; transform: translateY(0); }
   .basin-info { padding: 24px 28px 28px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
@@ -338,14 +339,14 @@
   "description": "Natural stone vessel basins made to order, available throughout New Zealand.",
   "url": "https://www.primepiece.co.nz/made-to-order.html",
   "itemListElement": [
-    {"@type":"ListItem","position":1,"item":{"@type":"Product","name":"White Carrara Marble Vessel Basin","description":"Classic Italian Carrara white marble vessel basin with delicate grey veining. 430×430×135mm. In stock, ships from Auckland NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/white-carrara-vessel.jpg","offers":{"@type":"Offer","price":"1350","priceCurrency":"NZD","availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Prime Piece"}}}},
+    {"@type":"ListItem","position":1,"item":{"@type":"Product","name":"White Carrara Marble Vessel Basin","description":"Classic Italian Carrara white marble vessel basin with delicate grey veining. 430×430×135mm. In stock, ships from Auckland NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/white-carrara-vessel.jpg","offers":{"@type":"Offer","price":"1350","priceCurrency":"NZD","availability":"https://schema.org/SoldOut","seller":{"@type":"Organization","name":"Prime Piece"}}}},
     {"@type":"ListItem","position":2,"item":{"@type":"Product","name":"Beige Travertine Vessel Basin","description":"Warm sandy travertine vessel basin with natural texture and movement. 430×430×135mm. In stock, ships from Auckland NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/warm-beige-vessel.jpg","offers":{"@type":"Offer","price":"1100","priceCurrency":"NZD","availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Prime Piece"}}}},
-    {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Nero Marquina Black Marble Vessel Basin","description":"Deep black Nero Marquina marble vessel basin with white veining. 430×430×135mm. Made to order, delivered anywhere in NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/nero-marquina-vessel.jpg","offers":{"@type":"Offer","price":"1200","priceCurrency":"NZD","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
-    {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Emerald Green Marble Vessel Basin","description":"Deep forest green marble vessel basin with sweeping white veins. 430×430×135mm. Made to order, delivered anywhere in NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/emerald-green-basin.jpg","offers":{"@type":"Offer","price":"1220","priceCurrency":"NZD","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
-    {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Ivory Onyx Vessel Basin NZ","description":"Translucent ivory onyx vessel basin with warm amber veins. 430×430×135mm. Made to order, delivered anywhere in NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/white-onyx-vessel.jpg","offers":{"@type":"Offer","price":"1550","priceCurrency":"NZD","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
-    {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Yellow Onyx Vessel Basin NZ","description":"Translucent yellow onyx vessel basin in soft honey-gold tones with delicate ivory veining. 430×430×135mm. Arriving September 2026.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/basin-yellow-onyx-white.jpg","offers":{"@type":"Offer","price":"1450","priceCurrency":"NZD","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
-    {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Pietra Grey Marble Vessel Basin NZ","description":"Deep charcoal Pietra Grey marble vessel basin with mirror-polished finish and subtle ghosted veining. 430×430×135mm. Arriving September 2026.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/basin-pietra-grey-1.jpg","offers":{"@type":"Offer","price":"1500","priceCurrency":"NZD","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
-    {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Pink Onyx Vessel Basin NZ","description":"Rare pink onyx vessel basin with swirling blush tones and white crystal formations. 430×430×135mm. Arriving September 2026.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/basin-pink-purple-onyx-1.jpg","offers":{"@type":"Offer","price":"2300","priceCurrency":"NZD","availability":"https://schema.org/PreOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}}
+    {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"Nero Marquina Black Marble Vessel Basin","description":"Deep black Nero Marquina marble vessel basin with white veining. 430×430×135mm. Made to order, delivered anywhere in NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/nero-marquina-vessel.jpg","offers":{"@type":"Offer","price":"1200","priceCurrency":"NZD","availability":"https://schema.org/MadeToOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
+    {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Emerald Green Marble Vessel Basin","description":"Deep forest green marble vessel basin with sweeping white veins. 430×430×135mm. Made to order, delivered anywhere in NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/emerald-green-basin.jpg","offers":{"@type":"Offer","price":"1220","priceCurrency":"NZD","availability":"https://schema.org/MadeToOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
+    {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Ivory Onyx Vessel Basin NZ","description":"Translucent ivory onyx vessel basin with warm amber veins. 430×430×135mm. Made to order, delivered anywhere in NZ.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/white-onyx-vessel.jpg","offers":{"@type":"Offer","price":"1550","priceCurrency":"NZD","availability":"https://schema.org/MadeToOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
+    {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"Yellow Onyx Vessel Basin NZ","description":"Translucent yellow onyx vessel basin in soft honey-gold tones with delicate ivory veining. 430×430×135mm. Made to order.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/basin-yellow-onyx-white.jpg","offers":{"@type":"Offer","price":"1450","priceCurrency":"NZD","availability":"https://schema.org/MadeToOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
+    {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"Pietra Grey Marble Vessel Basin NZ","description":"Deep charcoal Pietra Grey marble vessel basin with mirror-polished finish and subtle ghosted veining. 430×430×135mm. Made to order.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/basin-pietra-grey-1.jpg","offers":{"@type":"Offer","price":"1500","priceCurrency":"NZD","availability":"https://schema.org/MadeToOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}},
+    {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"Pink Onyx Vessel Basin NZ","description":"Rare pink onyx vessel basin with swirling blush tones and white crystal formations. 430×430×135mm. Made to order.","brand":{"@type":"Brand","name":"Prime Piece"},"image":"https://www.primepiece.co.nz/basin-pink-purple-onyx-1.jpg","offers":{"@type":"Offer","price":"2300","priceCurrency":"NZD","availability":"https://schema.org/MadeToOrder","seller":{"@type":"Organization","name":"Prime Piece"}}}}
   ]
 }
 </script>
@@ -444,17 +445,17 @@
     <div class="step">
       <div class="step-num">02</div>
       <div class="step-title">Send an Enquiry</div>
-      <div class="step-desc">Submit the enquiry form or text directly. You'll get a confirmed price, lead time and freight cost within 24 hours.</div>
+      <div class="step-desc">Submit the enquiry form or text directly. We'll reply within 24 hours, then confirm the price, lead time and freight to your door in writing before you pay a deposit.</div>
     </div>
     <div class="step">
       <div class="step-num">03</div>
       <div class="step-title">We Handle Everything</div>
-      <div class="step-desc">50% deposit to confirm. We source, quality-check and freight your basin direct to your door. Fully insured the whole way.</div>
+      <div class="step-desc">A deposit confirms the order (typically 50%, set out in your written quote). We source, quality-check and freight your basin direct to your door. Fully insured the whole way.</div>
     </div>
     <div class="step">
       <div class="step-num">04</div>
       <div class="step-title">It Arrives at Your Door</div>
-      <div class="step-desc">Your basin arrives packaged and protected, ready to install. Balance due on delivery. That's it.</div>
+      <div class="step-desc">Your basin arrives packaged and protected, ready to install. The remaining balance is due before dispatch. That's it.</div>
     </div>
   </div>
 </section>
@@ -467,7 +468,7 @@
       <h2>Natural stone<br><em>basins</em>.</h2>
     </div>
     <div class="products-header-right">
-      <p>Every basin is made to order. Lead time 6–8 weeks. Price includes DDP freight to your door anywhere in New Zealand.</p>
+      <p>Beige Travertine is Prime Piece’s only natural stone basin currently in stock and ready for immediate purchase. White Carrara has sold, and we can make another to order. Every other basin is made to order: we confirm the price, lead time and delivery to your door in writing before you pay a deposit.</p>
       <p style="margin-top:10px;"><a href="pedestal-basins.html" style="color:var(--sage-deep);text-decoration:underline;">Looking for a freestanding pedestal? See Pedestal Basins →</a></p>
     </div>
   </div>
@@ -481,7 +482,7 @@
     <!-- VESSEL: Carrara White -->
     <div class="basin-card" data-type="vessel" onclick="openBasinModal('carrara-vessel')">
       <div class="basin-img-wrap">
-        <span class="basin-badge stock">In Stock</span>
+        <span class="basin-badge sold">Sold</span>
         <img src="white-carrara-vessel.webp" alt="White Carrara Marble Vessel Basin" style="width:100%;height:100%;object-fit:cover;display:block;">
         <div class="view-btn">View Details →</div>
       </div>
@@ -576,7 +577,7 @@
     <!-- VESSEL: Yellow Onyx -->
     <div class="basin-card" data-type="vessel" onclick="openBasinModal('yellow-onyx-vessel')">
       <div class="basin-img-wrap">
-        <span class="basin-badge coming">Arriving Soon</span>
+        <span class="basin-badge coming">Made to Order</span>
         <img src="basin-yellow-onyx-white.webp" alt="Yellow Onyx Vessel Basin NZ" style="width:100%;height:100%;object-fit:cover;display:block;">
         <div class="view-btn">View Details →</div>
       </div>
@@ -595,7 +596,7 @@
     <!-- VESSEL: Pietra Grey -->
     <div class="basin-card" data-type="vessel" onclick="openBasinModal('pietra-grey-vessel')">
       <div class="basin-img-wrap">
-        <span class="basin-badge coming">Arriving Soon</span>
+        <span class="basin-badge coming">Made to Order</span>
         <img src="basin-pietra-grey-1.webp" alt="Pietra Grey Marble Vessel Basin" style="width:100%;height:100%;object-fit:cover;display:block;">
         <div class="view-btn">View Details →</div>
       </div>
@@ -614,7 +615,7 @@
     <!-- VESSEL: Pink Onyx -->
     <div class="basin-card" data-type="vessel" onclick="openBasinModal('pink-purple-onyx-vessel')">
       <div class="basin-img-wrap">
-        <span class="basin-badge coming">Arriving Soon</span>
+        <span class="basin-badge coming">Made to Order</span>
         <img src="basin-pink-purple-onyx-1.webp" alt="Pink Onyx Vessel Basin" style="width:100%;height:100%;object-fit:cover;display:block;">
         <div class="view-btn">View Details →</div>
       </div>
@@ -775,7 +776,7 @@
       <p class="modal-note">Natural stone colour and veining varies. Every basin is completely unique — no two are identical.</p>
       <div class="modal-mto-box">
         <strong>Made to Order — How It Works</strong>
-        Enquire below for a confirmed price and lead time. 50% deposit to confirm your order, balance on delivery.
+        Enquire below for a confirmed price and lead time. Payment terms are set out in your written quote: typically a 50% deposit to confirm the order, with the balance due before dispatch.
       </div>
       <div class="modal-actions">
         <button class="modal-btn-primary" id="modal-enq-btn">Enquire About This Basin →</button>
@@ -791,7 +792,7 @@
     <button class="enq-close" onclick="closeEnquiry()">✕</button>
     <div class="enq-eyebrow">Made to Order</div>
     <div class="enq-title">Enquire Now</div>
-    <p class="enq-sub">We'll get back to you within 24 hours with pricing, lead time and freight cost to your door.</p>
+    <p class="enq-sub">We'll get back to you within 24 hours. Price, lead time and freight to your door are confirmed in writing before any deposit.</p>
     <div class="enq-product-tag" id="enq-product-tag">Natural Stone Basin</div>
     <div id="enq-form-wrap">
       <form class="enq-form" onsubmit="submitEnquiry(event)">
@@ -842,42 +843,42 @@
     'carrara-vessel': {
       name: 'White Carrara', stone: 'Carrara Marble · Vessel Basin',
       desc: 'Classic Italian Carrara white with delicate grey veining. The benchmark of natural stone — timeless, versatile and endlessly beautiful in any bathroom.',
-      dims: 'Ø 430mm × H 135mm', material: 'Carrara Marble', lead: 'In stock — ships within 1 week', badge: 'In Stock', price: 'From NZD $1,350', img: 'white-carrara-vessel.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Carrara Marble', lead: 'Sold. Another can be made to order; lead time confirmed before deposit', badge: 'Sold', price: 'From NZD $1,350', img: 'white-carrara-vessel.jpg'
     },
     'beige-vessel': {
       name: 'Beige Travertine', stone: 'Beige Travertine · Vessel Basin',
       desc: 'Warm sandy travertine with natural texture and subtle movement. Pairs beautifully with timber vanities, warm neutrals and earthy interior palettes.',
-      dims: 'Ø 430mm × H 135mm', material: 'Beige Travertine', lead: 'In stock — ships within 1 week', badge: 'In Stock', price: 'From NZD $1,100', img: 'warm-beige-vessel.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Beige Travertine', lead: 'In stock in Auckland, ready to deliver', badge: 'In Stock', price: 'From NZD $1,100', img: 'warm-beige-vessel.jpg'
     },
     'nero-vessel': {
       name: 'Nero Marquina', stone: 'Black Marble · Vessel Basin',
       desc: 'Deep jet black with fine white veining running across the surface. Bold, dramatic and unforgettable. The statement piece your bathroom has been waiting for.',
-      dims: 'Ø 430mm × H 135mm', material: 'Nero Marquina Marble', lead: '6–8 weeks from order', badge: 'Made to Order', price: 'From NZD $1,200', img: 'nero-marquina-vessel.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Nero Marquina Marble', lead: 'Lead time confirmed before deposit', badge: 'Made to Order', price: 'From NZD $1,200', img: 'nero-marquina-vessel.jpg'
     },
     'onyx-vessel': {
       name: 'Emerald Green', stone: 'Emerald Green Marble · Vessel Basin',
       desc: 'Deep forest green with sweeping white veins. Bold and dramatic — makes a statement in any bathroom.',
-      dims: 'Ø 430mm × H 135mm', material: 'Emerald Green Marble', lead: '6–8 weeks from order', badge: 'Made to Order', price: 'From NZD $1,220', img: 'emerald-green-basin.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Emerald Green Marble', lead: 'Lead time confirmed before deposit', badge: 'Made to Order', price: 'From NZD $1,220', img: 'emerald-green-basin.jpg'
     },
     'white-onyx-vessel': {
       name: 'Ivory Onyx', stone: 'Ivory Onyx · Vessel Basin',
       desc: 'Translucent ivory with warm amber veins. When backlit it glows like no other stone. Incredibly rare, incredibly beautiful.',
-      dims: 'Ø 430mm × H 135mm', material: 'Ivory Onyx', lead: '6–8 weeks from order', badge: 'Made to Order', price: 'From NZD $1,550', img: 'white-onyx-vessel.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Ivory Onyx', lead: 'Lead time confirmed before deposit', badge: 'Made to Order', price: 'From NZD $1,550', img: 'white-onyx-vessel.jpg'
     },
     'yellow-onyx-vessel': {
       name: 'Yellow Onyx', stone: 'Yellow Onyx · Vessel Basin',
       desc: 'Soft honey-gold tones blend with delicate ivory veining, creating a warm, luminous finish. Naturally translucent and rich in character, each Yellow Onyx basin reveals unique patterns formed over time — a timeless statement of understated luxury.',
-      dims: 'Ø 430mm × H 135mm', material: 'Yellow Onyx', lead: 'Arriving September 2026 — enquire to secure your piece', badge: 'Arriving Soon', price: 'From NZD $1,450', img: 'basin-yellow-onyx-white.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Yellow Onyx', lead: 'Lead time confirmed before deposit', badge: 'Made to Order', price: 'From NZD $1,450', img: 'basin-yellow-onyx-white.jpg'
     },
     'pietra-grey-vessel': {
       name: 'Pietra Grey', stone: 'Pietra Grey Marble · Vessel Basin',
       desc: 'Deep charcoal with a mirror-polished finish and subtle ghosted veining — Pietra Grey is the stone of choice for dark, dramatic bathrooms. Understated, powerful and completely refined.',
-      dims: 'Ø 430mm × H 135mm', material: 'Pietra Grey Marble', lead: 'Arriving September 2026 — enquire to secure your piece', badge: 'Arriving Soon', price: 'From NZD $1,500', img: 'basin-pietra-grey-1.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Pietra Grey Marble', lead: 'Lead time confirmed before deposit', badge: 'Made to Order', price: 'From NZD $1,500', img: 'basin-pietra-grey-1.jpg'
     },
     'pink-purple-onyx-vessel': {
       name: 'Pink Onyx', stone: 'Pink Onyx · Vessel Basin',
       desc: 'Soft blush and rose tones with swirling white crystal formations — Pink Onyx is one of the rarest and most striking stones in the world. A bathroom centrepiece unlike anything else available in New Zealand.',
-      dims: 'Ø 430mm × H 135mm', material: 'Pink Onyx', lead: 'Arriving September 2026 — enquire to secure your piece', badge: 'Arriving Soon', price: 'From NZD $2,300', img: 'basin-pink-purple-onyx-1.jpg'
+      dims: 'Ø 430mm × H 135mm', material: 'Pink Onyx', lead: 'Lead time confirmed before deposit', badge: 'Made to Order', price: 'From NZD $2,300', img: 'basin-pink-purple-onyx-1.jpg'
     }
   };
 
@@ -979,7 +980,7 @@
           How long does a made-to-order basin take?
           <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Typically 6–8 weeks from order confirmation. We source directly from stone quarries and work with our suppliers to cut and finish your basin to order. We'll keep you updated throughout the process.</p>
+        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Lead time is confirmed before deposit, once our supplier has quoted your piece. It depends on the stone, the factory's schedule and shipping, including any supplier holiday such as Chinese New Year. We source directly from stone quarries and work with our suppliers to cut and finish your basin to order. We'll keep you updated throughout the process.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
@@ -987,7 +988,7 @@
           What stone types are available for basins?
           <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">We currently offer White Carrara marble, Beige Travertine, Nero Marquina, Emerald Green and Ivory Onyx, with Yellow Onyx, Pietra Grey and Pink Onyx arriving September 2026. We also have access to a wide catalog of stones — enquire if you have something specific in mind.</p>
+        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Beige Travertine is in stock now. White Carrara, Nero Marquina, Emerald Green, Ivory Onyx, Yellow Onyx, Pietra Grey and Pink Onyx are available made to order. We also have access to a wide catalog of stones — enquire if you have something specific in mind.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
@@ -1022,8 +1023,8 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {"@type":"Question","name":"How long does a made-to-order stone basin take?","acceptedAnswer":{"@type":"Answer","text":"Typically 6–8 weeks from order confirmation. We source directly from stone quarries and work with our suppliers to cut and finish your basin to order."}},
-    {"@type":"Question","name":"What stone types are available for basins in NZ?","acceptedAnswer":{"@type":"Answer","text":"We offer White Carrara marble, Beige Travertine, Nero Marquina, Emerald Green and Ivory Onyx, with Yellow Onyx, Pietra Grey and Pink Onyx arriving September 2026. We also have access to a wide catalog of stones — enquire if you have something specific in mind."}},
+    {"@type":"Question","name":"How long does a made-to-order stone basin take?","acceptedAnswer":{"@type":"Answer","text":"Lead time is confirmed before deposit, once our supplier has quoted your piece. It depends on the stone, the factory's schedule and shipping, including any supplier holiday such as Chinese New Year. We source directly from stone quarries and work with our suppliers to cut and finish your basin to order."}},
+    {"@type":"Question","name":"What stone types are available for basins in NZ?","acceptedAnswer":{"@type":"Answer","text":"Beige Travertine is in stock now. White Carrara, Nero Marquina, Emerald Green, Ivory Onyx, Yellow Onyx, Pietra Grey and Pink Onyx are available made to order. We also have access to a wide catalog of stones — enquire if you have something specific in mind."}},
     {"@type":"Question","name":"Does a drain come included with stone basins?","acceptedAnswer":{"@type":"Answer","text":"Yes — all vessel basins include a drain. Installation requires a standard basin waste fitting. We recommend using a licensed plumber for installation."}},
     {"@type":"Question","name":"Do you ship stone basins across New Zealand?","acceptedAnswer":{"@type":"Answer","text":"Yes. We ship nationwide and carefully pack all stone basins to prevent damage in transit. Auckland customers can also collect from our Wairau Valley showroom."}},
     {"@type":"Question","name":"How do I clean a natural stone basin?","acceptedAnswer":{"@type":"Answer","text":"Use a pH-neutral cleaner or mild soap with warm water. Avoid bleach, vinegar or abrasive cleaners. Seal the stone every 12 months with a penetrating stone sealer."}}
