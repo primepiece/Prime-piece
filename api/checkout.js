@@ -47,6 +47,9 @@ export const CATALOG = {
   'board-jade-mist':     { name: 'Jade Mist — LITE Collection (Porcelain)', price: 99 },
   'board-rosso-levanto': { name: 'Rosso Levanto', price: 99 },
   'board-rosso-levanto-2': { name: 'Rosso Levanto II', price: 99 },
+  'board-crystal-mist':  { name: 'Crystal Mist', price: 99 },
+  'board-emerald-origin': { name: 'Emerald Origin', price: 99 },
+  'board-emerald-veil':  { name: 'Emerald Veil — LITE Collection (Porcelain)', price: 99 },
   // Entertaining platters
   'platter-rosa-cloud':  { name: 'Rosa Cloud — Entertaining Platter', price: 189 },
   'platter-teal-tide':   { name: 'Teal Tide — Entertaining Platter', price: 189 },
