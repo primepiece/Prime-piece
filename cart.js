@@ -268,7 +268,7 @@
             <span id="cart-pair-saving">−$0</span>
           </div>
           <div class="cart-subtotal-row">
-            <span class="cart-subtotal-label">Total (NZD incl. GST)</span>
+            <span class="cart-subtotal-label">Total (NZD)</span>
             <span class="cart-subtotal-val" id="cart-total">$0</span>
           </div>
           <a href="checkout.html" class="cart-checkout-btn" id="cart-checkout-btn" onclick="Cart.beginCheckout()">
