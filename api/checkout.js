@@ -541,11 +541,11 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
     }
   }
 
-  const row = (k, v) => `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;vertical-align:top;">${k}</td><td>${v}</td></tr>`;
+  const row = (k, v) => `<tr><td style="color:#141311;font-weight:600;padding-right:16px;white-space:nowrap;vertical-align:top;">${k}</td><td>${v}</td></tr>`;
   await sendEmail({
     to: 'james@primepiece.co.nz',
     subject: `🎁 Order paid by voucher — ${customer.name || customer.email}`,
-    html: `<div style="font-family:sans-serif;max-width:520px;color:#2c2a26;"><h2 style="font-weight:400;">Order paid in full by gift voucher</h2>
+    html: `<div style="font-family:sans-serif;max-width:520px;color:#141311;"><h2 style="font-weight:400;">Order paid in full by gift voucher</h2>
       <table style="font-size:14px;line-height:2;color:#444;">
         ${row('Customer', customer.name || '—')}${row('Email', `<a href="mailto:${customer.email}">${customer.email}</a>`)}
         ${row('Phone', customer.phone || '—')}${row('Items', itemsLabel)}${row('Delivery', deliveryMode)}
@@ -553,12 +553,12 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
         ${row('Voucher', `${voucher.code} — $${voucherApplied} used of $${voucher.balance}`)}
         ${change ? row('Change issued', `${change.code} ($${remaining})`) : ''}
         ${discount > 0 ? row('Promo', code) : ''}${customer.notes ? row('Notes', customer.notes) : ''}
-      </table><p style="font-size:12px;color:#999;">No card payment was taken. Reply to the customer to arrange delivery or pickup.</p></div>`,
+      </table><p style="font-size:12px;color:#6A6358;">No card payment was taken. Reply to the customer to arrange delivery or pickup.</p></div>`,
   });
   await sendEmail({
     to: customer.email,
     subject: 'Your Prime Piece order',
-    html: `<div style="font-family:Georgia,serif;max-width:520px;margin:0 auto;color:#2C2A26;background:#F5F1EA;padding:36px 28px;">
+    html: `<div style="font-family:Georgia,serif;max-width:520px;margin:0 auto;color:#141311;background:#F5F1EA;padding:36px 28px;">
       <h1 style="font-size:26px;font-weight:400;margin:0 0 12px;">Thank you, ${firstName || 'there'}.</h1>
       <p style="font-size:15px;color:#554F45;line-height:1.7;">Your order is confirmed and paid with gift voucher ${voucher.code}. James will be in touch within 24 hours to arrange ${deliveryMode === 'delivery' ? 'delivery' : 'pickup from the Wairau Valley showroom'}.</p>
       <p style="font-size:14px;color:#554F45;line-height:1.7;">${itemsLabel}</p></div>`,

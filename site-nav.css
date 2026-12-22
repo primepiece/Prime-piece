@@ -31,14 +31,14 @@ nav.site-nav.site-nav--inflow { position: sticky; }
 nav.site-nav.scrolled,
 nav.site-nav.site-nav--solid,
 body.site-nav-open nav.site-nav {
-  background: rgba(245, 241, 234, 0.96); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
+  background: #F5F1EA;
   border-bottom-color: var(--line, rgba(44,42,38,0.12)); padding: 18px 56px;
 }
 
 /* Logo */
 nav.site-nav .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; flex-shrink: 0; }
 nav.site-nav .logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; letter-spacing: 0.35em; color: #fff; margin: 0; text-transform: none; line-height: 1; transition: color 0.5s; }
-nav.site-nav .logo-sub { font-family: 'Dancing Script', cursive; font-size: 12px; color: rgba(255,255,255,0.65); margin: 3px 0 0; letter-spacing: 0; text-transform: none; font-weight: 400; line-height: 1; transition: color 0.5s; }
+nav.site-nav .logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 13px; color: rgba(255,255,255,0.65); margin: 3px 0 0; letter-spacing: 0; text-transform: none; font-weight: 400; line-height: 1; transition: color 0.5s; }
 
 /* Links */
 nav.site-nav .nav-links { display: flex; align-items: center; gap: 44px; list-style: none; margin: 0; padding: 0; }
@@ -46,8 +46,8 @@ nav.site-nav .nav-links > li { position: relative; margin: 0; padding: 0; list-s
 nav.site-nav .nav-links a,
 nav.site-nav .nav-dd-toggle {
   display: inline-flex; align-items: center; gap: 7px; padding: 0; margin: 0; border: none; background: none; cursor: pointer;
-  font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0.28em; line-height: 1.5;
-  text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.72); transition: color 0.3s;
+  font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; line-height: 1.5;
+  text-transform: uppercase; text-decoration: none; color: rgba(255,255,255,0.95); transition: color 0.3s;
 }
 nav.site-nav .nav-links a:hover, nav.site-nav .nav-dd-toggle:hover, nav.site-nav .nav-dd.is-open .nav-dd-toggle { color: #fff; }
 nav.site-nav .nav-dd-toggle svg { width: 8px; height: 8px; transition: transform 0.25s; }
@@ -115,15 +115,15 @@ div.site-mobile-menu > a:hover { color: var(--sage, #141311); }
 div.site-mobile-menu .mm-group { display: flex; flex-direction: column; align-items: center; gap: 12px; }
 div.site-mobile-menu .mm-sub { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; max-width: 300px; }
 div.site-mobile-menu .mm-sub a {
-  font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase;
+  font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
   color: var(--ink-soft, #554F45); text-decoration: none; padding: 4px 0; border-bottom: 1px solid transparent;
 }
 div.site-mobile-menu .mm-sub a:hover, div.site-mobile-menu .mm-sub a.is-current { color: var(--sage, #141311); border-bottom-color: var(--sage, #141311); }
 div.site-mobile-menu > a.mobile-shop-btn {
   margin-top: 8px; padding: 14px 32px; border: 1px solid var(--sage, #141311); border-radius: 1px; color: var(--sage, #141311);
-  font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase;
 }
-div.site-mobile-menu > a.mm-phone { font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 14px; letter-spacing: 0.1em; color: var(--stone, #8A8275); }
+div.site-mobile-menu > a.mm-phone { font-family: 'Inter Tight', -apple-system, sans-serif; font-size: 15px; letter-spacing: 0.1em; color: var(--stone, #6A6358); }
 
 /* Tablet: tighten spacing so the full row fits */
 @media (max-width: 1100px) {
@@ -132,7 +132,7 @@ div.site-mobile-menu > a.mm-phone { font-family: 'Inter Tight', -apple-system, s
 }
 @media (max-width: 900px) {
   nav.site-nav .nav-links { gap: 22px; }
-  nav.site-nav .nav-links a, nav.site-nav .nav-dd-toggle { letter-spacing: 0.2em; }
+  nav.site-nav .nav-links a, nav.site-nav .nav-dd-toggle { letter-spacing: 0.12em; }
 }
 
 /* Mobile: hamburger, plus the bag (only on pages with a cart) */
@@ -166,6 +166,6 @@ body.has-promo.promo-inflow { padding-top: 0; }
    if its class sets a display value. */
 [data-xmas][hidden] { display: none !important; }
 @media (max-width: 480px) {
-  .pp-promo { padding: 0 36px 0 12px; font-size: 11px; letter-spacing: 0.02em; }
+  .pp-promo { padding: 0 36px 0 12px; font-size: 12px; letter-spacing: 0.02em; }
   .pp-promo a span { display: none; }
 }

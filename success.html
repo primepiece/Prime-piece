@@ -71,11 +71,9 @@
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','722124784327437');fbq('track','PageView');(function(){var o=window.__ppOrder;if(!o||!o.fresh)return;fbq('track','Purchase',{currency:'NZD',value:o.total,content_type:'product',content_ids:o.items.map(function(i){return i.item_id;}),num_items:o.items.length},{eventID:o.id});})();</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=722124784327437&ev=PageView&noscript=1"/></noscript>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -84,14 +82,14 @@
     --sage-deep: #5D8588;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
+    --stone: #6A6358;
     --line: rgba(44,42,38,0.12);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 300; min-height: 100vh; display: flex; flex-direction: column; }
+  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 400; min-height: 100vh; display: flex; flex-direction: column; }
 
   nav { display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 64px; border-bottom: 1px solid var(--line); background: var(--cream); }
-  .nav-logo { font-size: 11px; letter-spacing: 0.32em; text-transform: uppercase; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .nav-logo { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--ink); text-decoration: none; }
 
   .success-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 60px 24px; }
   .success-card { max-width: 540px; width: 100%; text-align: center; }
@@ -99,29 +97,29 @@
   .success-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; margin: 0 auto 32px; }
   .success-icon svg { width: 30px; height: 24px; }
 
-  .success-label { font-size: 9px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 16px; display: block; }
+  .success-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 16px; display: block; }
   .success-h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 6vw, 3.6rem); font-weight: 300; color: var(--ink); line-height: 1.1; margin-bottom: 20px; }
   .success-h1 em { font-style: italic; color: var(--sage); }
-  .success-script { font-family: 'Dancing Script', cursive; font-size: 1.4rem; color: var(--sage); margin-bottom: 24px; display: block; }
-  .success-p { font-size: 14px; color: var(--ink-soft); line-height: 1.85; max-width: 420px; margin: 0 auto 40px; }
+  .success-script { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; color: var(--sage); margin-bottom: 24px; display: block; }
+  .success-p { font-size: 15px; color: var(--ink-soft); line-height: 1.85; max-width: 420px; margin: 0 auto 40px; }
 
   .success-details { background: var(--cream-soft); border: 1px solid var(--line); border-radius: 3px; padding: 24px; margin-bottom: 40px; text-align: left; }
-  .success-details-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .success-details-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .success-details-row:last-child { border-bottom: none; }
-  .success-details-label { color: var(--stone); font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; }
+  .success-details-label { color: var(--stone); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
   .success-details-val { color: var(--ink); font-weight: 400; }
 
   .success-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 40px; }
-  .btn { display: flex; align-items: center; justify-content: center; padding: 14px 20px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; text-decoration: none; border-radius: 1px; transition: background 0.2s, color 0.2s; border: none; cursor: pointer; }
+  .btn { display: flex; align-items: center; justify-content: center; padding: 14px 20px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; text-decoration: none; border-radius: 1px; transition: background 0.2s, color 0.2s; border: none; cursor: pointer; }
   .btn-primary { background: var(--sage); color: var(--cream); }
   .btn-primary:hover { background: var(--sage-deep); }
   .btn-outline { background: transparent; color: var(--ink); border: 1px solid var(--line); }
   .btn-outline:hover { border-color: var(--sage); color: var(--sage); }
 
-  .success-note { font-size: 11px; color: var(--stone); line-height: 1.7; }
+  .success-note { font-size: 12px; color: var(--stone); line-height: 1.7; }
   .success-note a { color: var(--sage); text-decoration: none; }
 
-  footer { border-top: 1px solid var(--line); padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--stone); }
+  footer { border-top: 1px solid var(--line); padding: 24px 40px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--stone); }
   footer a { color: var(--stone); text-decoration: none; }
 
   @media (max-width: 600px) {
@@ -140,7 +138,6 @@
 <nav id="nav" class="site-nav site-nav--solid site-nav--inflow" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
@@ -193,7 +190,6 @@
 
     <span class="success-label">Order Confirmed</span>
     <h1 class="success-h1">Thank you for your<br><em>Prime Piece</em>.</h1>
-    <span class="success-script">one of one.</span>
 
     <p class="success-p">Your order has been received and payment confirmed. James will be in touch within 24 hours to arrange delivery and answer any questions. Every piece leaves our Auckland workshop wrapped and protected.</p>
 

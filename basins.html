@@ -75,11 +75,9 @@
 <meta property="og:image" content="https://www.primepiece.co.nz/white-carrara-vessel.jpg">
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','722124784327437');fbq('track','PageView');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=722124784327437&ev=PageView&noscript=1"/></noscript>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -90,21 +88,21 @@
     --sage-soft: #A8C3C5;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
-    --gold: #C9A96E;
+    --stone: #6A6358;
+    --gold: #EBE5DA;
     --line: rgba(44,42,38,0.12);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 300; line-height: 1.5; overflow-x: hidden; }
+  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 400; line-height: 1.5; overflow-x: hidden; }
 
   /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(245,241,234,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+  nav { position: fixed; top: 0; left: 0; right: 0; padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(245,241,234,0.96); border-bottom: 1px solid var(--line); }
   .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
   .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.35em; color: var(--sage); }
-  .logo-sub { font-family: 'Dancing Script', cursive; font-size: 11px; color: var(--sage); margin-top: 2px; }
+  .logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--sage); margin-top: 2px; }
   .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
-  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover, .nav-links .nav-active { color: var(--sage); }
   .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 200; }
   .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
@@ -115,7 +113,7 @@
   .mobile-menu.open { display: flex; }
   .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; transition: color 0.2s; }
   .mobile-menu a:hover { color: var(--sage); }
-  .mobile-menu .mobile-shop-btn { font-size: 14px; font-family: 'Inter Tight', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
+  .mobile-menu .mobile-shop-btn { font-size: 15px; font-family: 'Inter Tight', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
 
   /* HERO */
   .page-hero { border-bottom: 1px solid var(--line); background: var(--ink); position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
@@ -131,42 +129,42 @@
   .swatch::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0) 55%); }
   .swatch-statuario::after { background: linear-gradient(to top, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0) 55%); }
   .swatch-content { position: relative; z-index: 1; }
-  .swatch-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; color: #fff; line-height: 1; margin-bottom: 3px; }
-  .swatch-type { font-size: 8px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(255,255,255,0.5); font-weight: 500; }
-  .swatch-price { font-size: 11px; color: rgba(255,255,255,0.38); margin-top: 4px; }
+  .swatch-name { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: #fff; line-height: 1; margin-bottom: 3px; }
+  .swatch-type { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.68); font-weight: 500; }
+  .swatch-price { font-size: 12px; color: rgba(255,255,255,0.68); margin-top: 4px; }
   .swatch-statuario { background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 30%, #ebebeb 60%, #f8f8f8 100%); }
   .swatch-pietra { background: linear-gradient(135deg, #1a1a1a 0%, #2e2e2e 30%, #111 55%, #3a3a3a 80%, #0d0d0d 100%); }
   .swatch-pink-onyx { background: linear-gradient(135deg, #f0c8dc 0%, #e0b0cc 30%, #c890b8 55%, #d4a0c0 80%, #e8b4c8 100%); }
   .swatch-yellow { background: linear-gradient(135deg, #F3CF82 0%, #E3A43E 28%, #F7E2B0 52%, #D9962E 74%, #EDBE5E 100%); }
   .swatch-ocean-blue { background: linear-gradient(135deg, #4a6a7a 0%, #3a5565 30%, #2a4555 55%, #3d6070 80%, #506878 100%); }
   .swatch-rosso { background: linear-gradient(135deg, #8B1A1A 0%, #6B1010 25%, #9B2020 50%, #7A1515 70%, #A02525 100%); }
-  .hero-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
   .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage-soft); }
   .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: #fff; margin-bottom: 24px; }
   .page-hero h1 em { font-style: italic; color: var(--sage-soft); }
-  .hero-desc { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 520px; margin-bottom: 40px; }
+  .hero-desc { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.68); max-width: 520px; margin-bottom: 40px; }
   .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-  .hero-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+  .hero-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
   .hero-btn-primary:hover { background: var(--sage-deep); }
-  .hero-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .hero-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
   .hero-btn-ghost:hover { border-color: var(--sage); color: var(--sage-soft); }
   .hero-trust { display: flex; gap: 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
   .hero-trust-item { display: flex; align-items: center; gap: 10px; }
-  .hero-trust-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(123,165,168,0.15); border: 1px solid rgba(123,165,168,0.3); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-  .hero-trust-text { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.4; }
-  .hero-trust-text strong { color: rgba(255,255,255,0.8); display: block; font-weight: 500; font-size: 13px; }
+  .hero-trust-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(123,165,168,0.15); border: 1px solid rgba(123,165,168,0.3); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;  color: var(--sage-soft); }
+  .hero-trust-text { font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.4; }
+  .hero-trust-text strong { color: rgba(255,255,255,0.8); display: block; font-weight: 500; font-size: 14px; }
 
   /* PRODUCT GRID */
   .products-section { padding: 0; }
   /* BESPOKE CTA — made to order */
   .bespoke-cta { padding: 72px 56px; border-bottom: 1px solid var(--line); text-align: center; }
   .bespoke-inner { max-width: 640px; margin: 0 auto; }
-  .bespoke-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 24px; }
+  .bespoke-eyebrow { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 24px; }
   .bespoke-eyebrow::before, .bespoke-eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--sage); }
   .bespoke-cta h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4.6vw, 60px); font-weight: 300; color: var(--ink); line-height: 1.05; margin-bottom: 20px; }
   .bespoke-cta h2 em { font-style: italic; color: var(--sage-deep); }
   .bespoke-cta p { font-size: 15px; color: var(--ink-soft); line-height: 1.85; max-width: 520px; margin: 0 auto 32px; }
-  .bespoke-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 40px; background: var(--sage-deep); border: 1px solid var(--sage-deep); color: #fff; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background 0.3s, border-color 0.3s; }
+  .bespoke-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 18px 40px; background: var(--sage-deep); border: 1px solid var(--sage-deep); color: #fff; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background 0.3s, border-color 0.3s; }
   .bespoke-btn:hover, .bespoke-btn:focus-visible { background: var(--ink); border-color: var(--ink); }
   @media (max-width: 768px) {
     .bespoke-cta { padding: 56px 24px; }
@@ -176,8 +174,8 @@
   .products-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 300; color: var(--ink); line-height: 1; }
   .products-header h2 em { font-style: italic; color: var(--sage); }
   .products-header-right { text-align: right; flex-shrink: 0; }
-  .products-header-right p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 320px; }
-  .section-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .products-header-right p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; max-width: 320px; }
+  .section-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
   .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage); }
 
   .basins-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
@@ -187,49 +185,49 @@
   .basin-img-wrap { position: relative; overflow: hidden; background: var(--cream-soft); aspect-ratio: 1/1; }
   .basin-card:hover .basin-img { transform: scale(1.04); }
   .basin-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s cubic-bezier(0.25,0.46,0.45,0.94); }
-  .basin-badge { position: absolute; top: 16px; left: 16px; padding: 4px 10px; background: var(--sage); color: white; font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
+  .basin-badge { position: absolute; top: 16px; left: 16px; padding: 4px 10px; background: var(--sage); color: white; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
   .basin-badge.coming { background: var(--gold); color: var(--ink); }
   .basin-badge.sold { background: #555; color: white; }
-  .view-btn { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px; background: rgba(44,42,38,0.82); backdrop-filter: blur(6px); font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: white; text-align: center; font-weight: 500; opacity: 0; transform: translateY(100%); transition: opacity 0.3s, transform 0.3s; }
+  .view-btn { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px; background: rgba(44,42,38,0.82); font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: white; text-align: center; font-weight: 500; opacity: 0; transform: translateY(100%); transition: opacity 0.3s, transform 0.3s; }
   .basin-card:hover .view-btn { opacity: 1; transform: translateY(0); }
   .basin-info { padding: 24px 28px 28px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
-  .basin-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .basin-stone { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 8px; }
-  .basin-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 16px; }
-  .basin-dims { font-size: 11px; color: var(--stone); margin-bottom: 20px; }
-  .stock-warn { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #c97a3a; margin-bottom: 14px; }
+  .basin-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .basin-stone { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 8px; }
+  .basin-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 16px; }
+  .basin-dims { font-size: 12px; color: var(--stone); margin-bottom: 20px; }
+  .stock-warn { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8A4A17; margin-bottom: 14px; }
   .basin-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
   .basin-price { font-size: 15px; color: var(--sage-deep); font-weight: 400; }
-  .basin-price small { font-size: 10px; color: var(--stone); display: block; margin-bottom: 2px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .basin-afterpay { font-size: 10px; color: var(--stone); text-align: center; }
-  .basin-add-btn { display: flex; width: 100%; padding: 14px 20px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-family: 'Inter Tight', sans-serif; font-weight: 600; background: var(--ink); color: #fff; border: none; cursor: pointer; transition: background 0.2s; align-items: center; justify-content: center; gap: 8px; }
+  .basin-price small { font-size: 12px; color: var(--stone); display: block; margin-bottom: 2px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .basin-afterpay { font-size: 12px; color: var(--stone); text-align: center; }
+  .basin-add-btn { display: flex; width: 100%; padding: 14px 20px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-family: 'Inter Tight', sans-serif; font-weight: 600; background: var(--ink); color: #fff; border: none; cursor: pointer; transition: background 0.2s; align-items: center; justify-content: center; gap: 8px; }
   .basin-add-btn:hover { background: #3d3a35; }
   .basin-add-btn.preorder { background: var(--sage); }
   .basin-add-btn.preorder:hover { background: #5a8c8f; }
   .basin-add-btn.added { background: #2a6b42; }
-  .enquire-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s; font-family: 'Inter Tight', sans-serif; font-weight: 500; border-radius: 1px; }
+  .enquire-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s; font-family: 'Inter Tight', sans-serif; font-weight: 500; border-radius: 1px; }
   .enquire-btn:hover { background: var(--sage); color: white; }
 
   /* SEO BLURB */
   .seo-blurb { padding: 40px 56px; border-top: 1px solid var(--line); background: var(--cream-soft); }
-  .seo-blurb p { font-size: 12px; color: var(--stone); line-height: 1.9; max-width: 960px; }
+  .seo-blurb p { font-size: 13px; color: var(--stone); line-height: 1.9; max-width: 960px; }
   @media (max-width: 768px) { .seo-blurb { padding: 28px 24px; } }
 
   /* CTA STRIP */
   .cta-strip { background: var(--sage-deep); padding: 72px 56px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
   .cta-strip h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 3vw, 44px); color: white; line-height: 1.1; }
   .cta-strip h2 em { font-style: italic; color: rgba(255,255,255,0.7); }
-  .cta-strip p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 360px; margin-top: 12px; }
-  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border: 1px solid rgba(255,255,255,0.5); color: white; background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
+  .cta-strip p { font-size: 15px; color: rgba(255,255,255,0.68); line-height: 1.7; max-width: 360px; margin-top: 12px; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border: 1px solid rgba(255,255,255,0.5); color: white; background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
   .cta-btn:hover { background: rgba(255,255,255,0.15); }
 
   /* MODAL */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); backdrop-filter: blur(12px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
   .modal-overlay.open { display: flex; }
   .modal { background: var(--cream); max-width: 1120px; width: 100%; border-radius: 2px; overflow: hidden; position: relative; max-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr); }
   .modal-img-col { background: var(--cream-soft); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
   .modal-hero-img { width: 100%; height: 100%; object-fit: contain; display: block; }
-  .modal-badge { position: absolute; top: 22px; left: 22px; padding: 6px 14px; background: var(--gold); color: var(--ink); font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; border-radius: 1px; z-index: 3; }
+  .modal-badge { position: absolute; top: 22px; left: 22px; padding: 6px 14px; background: var(--gold); color: var(--ink); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; border-radius: 1px; z-index: 3; }
   .modal-badge.stock { background: var(--sage); color: white; }
   .modal-badge.sold { background: #555; color: white; }
   .modal-thumbs { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; padding: 16px; background: linear-gradient(to top, rgba(10,9,7,0.55), transparent); z-index: 3; }
@@ -240,85 +238,85 @@
   .modal-info-col { padding: 52px 48px; display: flex; flex-direction: column; overflow-y: auto; min-height: 0; }
   .modal-close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 50%; background: rgba(245,241,234,0.9); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--stone); transition: all 0.2s; z-index: 10; }
   .modal-close:hover { background: white; color: var(--ink); }
-  .modal-eyebrow { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 22px; }
+  .modal-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 22px; }
   .modal-eyebrow em { font-style: normal; color: var(--line); margin: 0 8px; }
   .modal-name { font-family: 'Cormorant Garamond', serif; font-size: 54px; font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -0.02em; margin-bottom: 8px; }
-  .modal-subtitle { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 22px; }
-  .modal-desc-text { font-size: 14.5px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 26px; max-width: 440px; }
+  .modal-subtitle { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 22px; }
+  .modal-desc-text { font-size: 15px; color: var(--ink-soft); line-height: 1.75; margin-bottom: 26px; max-width: 440px; }
   .modal-divider { height: 1px; background: var(--line); margin-bottom: 24px; }
   .detail-row { display: flex; align-items: center; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--line); gap: 16px; }
-  .detail-label { display: flex; align-items: center; gap: 9px; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); font-weight: 500; flex-shrink: 0; }
+  .detail-label { display: flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; flex-shrink: 0; }
   .detail-label svg { flex-shrink: 0; opacity: 0.55; }
   .detail-val { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); text-align: right; }
-  .modal-arriving-box { display: flex; align-items: flex-start; gap: 12px; background: rgba(201,169,110,0.12); border: 1px solid rgba(201,169,110,0.32); border-radius: 3px; padding: 16px 18px; margin: 24px 0 20px; font-size: 12.5px; color: #6d5119; line-height: 1.6; }
+  .modal-arriving-box { display: flex; align-items: flex-start; gap: 12px; background: rgba(20,19,17,0.12); border: 1px solid rgba(20,19,17,0.32); border-radius: 3px; padding: 16px 18px; margin: 24px 0 20px; font-size: 14px; color: #6d5119; line-height: 1.6; }
   .modal-arriving-box svg { flex-shrink: 0; margin-top: 2px; }
-  .modal-arriving-box strong { display: block; font-weight: 600; margin-bottom: 3px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6d5119; }
+  .modal-arriving-box strong { display: block; font-weight: 600; margin-bottom: 3px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #6d5119; }
   .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; }
   .modal-crosssell { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(44,42,38,0.1); }
-  .modal-crosssell-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: 12px; }
+  .modal-crosssell-title { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: 12px; }
   .modal-crosssell-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .modal-crosssell-item { text-decoration: none; display: block; }
   .modal-crosssell-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 2px; display: block; margin-bottom: 6px; transition: opacity 0.2s; }
   .modal-crosssell-item:hover .modal-crosssell-img { opacity: 0.82; }
-  .modal-crosssell-name { font-size: 11.5px; color: var(--ink); font-weight: 500; line-height: 1.3; }
-  .modal-crosssell-price { font-size: 10.5px; color: var(--stone); margin-top: 1px; }
-  .modal-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 18px; background: var(--ink); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; width: 100%; }
+  .modal-crosssell-name { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.3; }
+  .modal-crosssell-price { font-size: 12px; color: var(--stone); margin-top: 1px; }
+  .modal-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 18px; background: var(--ink); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; width: 100%; }
   .modal-btn-primary:hover { background: #000; }
   .modal-btn-primary.added { background: #2a6b42; }
-  .modal-secondary-link { display: block; text-align: center; margin-top: 14px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); text-decoration: none; cursor: pointer; transition: color 0.2s; }
+  .modal-secondary-link { display: block; text-align: center; margin-top: 14px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); text-decoration: none; cursor: pointer; transition: color 0.2s; }
   .modal-secondary-link:hover { color: var(--sage-deep); }
   .modal-trust-row { display: flex; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
   .modal-trust-item { flex: 1; text-align: center; padding: 0 8px; }
   .modal-trust-item + .modal-trust-item { border-left: 1px solid var(--line); }
   .modal-trust-item svg { color: var(--sage); margin-bottom: 8px; }
-  .modal-trust-item div { font-size: 8.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--stone); line-height: 1.6; font-weight: 500; }
+  .modal-trust-item div { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); line-height: 1.6; font-weight: 500; }
   .modal-trust-item strong { display: block; color: var(--ink-soft); font-weight: 600; }
 
   /* ENQUIRY */
-  #enq-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); backdrop-filter: blur(12px); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
+  #enq-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
   #enq-overlay.open { display: flex; }
   .enq-modal { background: var(--cream); max-width: 560px; width: 100%; border-radius: 2px; padding: 48px 44px; position: relative; }
   .enq-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--stone); transition: all 0.2s; }
   .enq-close:hover { background: var(--cream-soft); color: var(--ink); }
-  .enq-eyebrow { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 8px; }
+  .enq-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 8px; }
   .enq-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--ink); line-height: 1; margin-bottom: 6px; }
-  .enq-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; line-height: 1.6; }
-  .enq-product-tag { display: inline-block; padding: 5px 14px; background: rgba(123,165,168,0.1); border: 1px solid rgba(123,165,168,0.3); border-radius: 99px; font-size: 11px; color: var(--sage-deep); letter-spacing: 0.12em; margin-bottom: 24px; font-weight: 500; }
+  .enq-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 28px; line-height: 1.6; }
+  .enq-product-tag { display: inline-block; padding: 5px 14px; background: rgba(123,165,168,0.1); border: 1px solid rgba(123,165,168,0.3); border-radius: 99px; font-size: 12px; color: var(--sage-deep); letter-spacing: 0.12em; margin-bottom: 24px; font-weight: 500; }
   .enq-form { display: flex; flex-direction: column; gap: 14px; }
   .enq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .enq-field { display: flex; flex-direction: column; gap: 6px; }
-  .enq-field label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .enq-field input, .enq-field textarea { padding: 12px 14px; border: 1px solid var(--line); background: white; font-family: 'Inter Tight', sans-serif; font-size: 13px; color: var(--ink); outline: none; border-radius: 1px; transition: border-color 0.2s; }
+  .enq-field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
+  .enq-field input, .enq-field textarea { padding: 12px 14px; border: 1px solid var(--line); background: white; font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--ink); outline: none; border-radius: 1px; transition: border-color 0.2s; }
   .enq-field input:focus, .enq-field textarea:focus { border-color: var(--sage); }
   .enq-field textarea { resize: vertical; min-height: 80px; }
-  .enq-submit { padding: 16px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .enq-submit { padding: 16px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; }
   .enq-submit:hover { background: var(--sage-deep); }
-  .enq-note { font-size: 11px; color: var(--stone); text-align: center; margin-top: 8px; line-height: 1.6; }
+  .enq-note { font-size: 12px; color: var(--stone); text-align: center; margin-top: 8px; line-height: 1.6; }
   .enq-success { display: none; text-align: center; padding: 24px 0; }
   .enq-success-icon { font-size: 48px; margin-bottom: 16px; }
   .enq-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--ink); margin-bottom: 8px; }
-  .enq-success p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+  .enq-success p { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
 
   /* FOOTER */
   footer { padding: 48px 56px 28px; background: var(--cream-soft); border-top: 1px solid var(--line); }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
   .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3em; color: var(--sage); margin-bottom: 4px; }
-  .footer-brand-sub { font-family: 'Dancing Script', cursive; font-size: 13px; color: var(--sage); margin-bottom: 12px; }
+  .footer-brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--sage); margin-bottom: 12px; }
   .footer-brand-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 260px; }
-  .footer-col h4 { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
-  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13px; margin-bottom: 9px; transition: color 0.2s; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
+  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 14px; margin-bottom: 9px; transition: color 0.2s; }
   .footer-col a:hover { color: var(--sage); }
-  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 11px; color: var(--stone); letter-spacing: 0.1em; }
+  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--stone); letter-spacing: 0.1em; }
   .footer-newsletter { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
-  .footer-newsletter-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
+  .footer-newsletter-text { font-size: 15px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
   .footer-newsletter-text strong { color: var(--ink); font-weight: 500; }
   .footer-newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
-  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 13px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
+  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 14px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
   .footer-newsletter-input:focus { border-color: var(--sage); }
-  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
+  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
   .footer-newsletter-btn:hover { background: var(--sage-deep); }
   .footer-newsletter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .footer-newsletter-msg { font-size: 12px; margin-top: 10px; display: none; }
+  .footer-newsletter-msg { font-size: 13px; margin-top: 10px; display: none; }
   @media (max-width: 768px) {
     .footer-newsletter { flex-direction: column; align-items: flex-start; }
     .footer-newsletter-form { width: 100%; }
@@ -348,7 +346,7 @@
     .modal-info-col { border-top: 1px solid var(--line); padding: 28px 20px 40px; overflow-y: visible; }
     .modal-name { font-size: 38px; }
     .modal-desc-text { max-width: none; }
-    .modal-trust-item div { font-size: 8px; }
+    .modal-trust-item div { font-size: 12px; }
     .enq-modal { padding: 32px 20px 40px; }
     .enq-row { grid-template-columns: 1fr; }
     #enq-overlay { align-items: flex-end; padding: 0; }
@@ -370,7 +368,6 @@
 <nav id="nav" class="site-nav site-nav--solid" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
@@ -426,19 +423,15 @@
   </div>
   <div class="hero-trust">
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">🪨</div>
-      <div class="hero-trust-text"><strong>Direct from source</strong>Quarry to your door, no resellers</div>
+      <div class="hero-trust-text"><strong>See it in person</strong>Wairau Valley showroom, weekdays 8am to 5pm</div>
     </div>
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">🚚</div>
       <div class="hero-trust-text"><strong>NZ-wide delivery</strong>Fully insured, door to door</div>
     </div>
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">✦</div>
       <div class="hero-trust-text"><strong>Every piece unique</strong>Natural variation, never repeated</div>
     </div>
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">💬</div>
       <div class="hero-trust-text"><strong>Talk to James direct</strong>021 146 6990 — real person, fast reply</div>
     </div>
   </div>
@@ -551,7 +544,7 @@
         <div class="basin-stone">Beige Travertine · Vessel Basin</div>
         <div class="basin-desc">Warm sandy tones with natural texture and movement. Pairs beautifully with timber vanities and warm interiors.</div>
         <div class="basin-dims">Ø 430mm × H 135mm</div>
-        <div class="stock-warn">⚡ Only 1 available</div>
+        <div class="stock-warn">Only 1 available</div>
         <div class="basin-foot">
           <div class="basin-price"><small>From</small>NZD $1,100</div>
           <button class="basin-add-btn" onclick="event.stopPropagation(); basinAdd(this,'basin-beige','Beige Travertine Basin','warm-beige-vessel.jpg',1100)">Add to Cart →</button>
@@ -769,8 +762,8 @@
     <div class="basin-card" onclick="openEnquiry('Pedestal Basin — custom stone')">
       <div class="basin-img-wrap" style="display:flex;align-items:center;justify-content:center;background:var(--ink);">
         <div style="padding:32px;text-align:center;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--cream);line-height:1.15;">Your stone.<br><em style="color:var(--sage-soft);">Your shape.</em></div>
-          <div style="margin-top:18px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,241,234,0.6);line-height:2;">Nero Marquina · Calacatta Viola<br>Arabescato · Green Onyx<br>Rosa Norwegian · Travertine<br>and more</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:400;color:var(--cream);line-height:1.15;">Your stone.<br><em style="color:var(--sage-soft);">Your shape.</em></div>
+          <div style="margin-top:18px;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(245,241,234,0.6);line-height:2;">Nero Marquina · Calacatta Viola<br>Arabescato · Green Onyx<br>Rosa Norwegian · Travertine<br>and more</div>
         </div>
       </div>
       <div class="basin-info">
@@ -799,33 +792,33 @@
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Will this basin fit my existing vanity and plumbing?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Vessel basins sit on top of your vanity rather than being recessed into it, and pair with a vessel-height (tall) tap mounted on the counter or wall. Most standard vanities and waste fittings work fine, but tap height and clearance vary — send James your vanity dimensions and current tap setup before you order and he'll confirm it's a fit.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Vessel basins sit on top of your vanity rather than being recessed into it, and pair with a vessel-height (tall) tap mounted on the counter or wall. Most standard vanities and waste fittings work fine, but tap height and clearance vary — send James your vanity dimensions and current tap setup before you order and he'll confirm it's a fit.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Do I need a plumber to install it?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Yes — we recommend a licensed plumber connect the waste and tap. The basin itself simply sits on your vanity surface, bedded with a marine-grade silicone sealant; no cutting or drilling of the stone is required.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Yes — we recommend a licensed plumber connect the waste and tap. The basin itself simply sits on your vanity surface, bedded with a marine-grade silicone sealant; no cutting or drilling of the stone is required.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Does the basin come with a tap hole or overflow?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">No — like most vessel basins, ours are supplied without a pre-drilled tap hole or overflow, designed to pair with a tall vessel-mounted tap rather than a deck-mounted one. If you need a specific configuration, ask James before ordering.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">No — like most vessel basins, ours are supplied without a pre-drilled tap hole or overflow, designed to pair with a tall vessel-mounted tap rather than a deck-mounted one. If you need a specific configuration, ask James before ordering.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Do I need to seal or care for the stone?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Yes. Like our tables and boards, vessel basins are natural stone and should be sealed before first use and re-sealed periodically to protect against staining and water absorption — the same care as a stone benchtop. Full care instructions come with every basin.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Yes. Like our tables and boards, vessel basins are natural stone and should be sealed before first use and re-sealed periodically to protect against staining and water absorption — the same care as a stone benchtop. Full care instructions come with every basin.</p>
       </details>
 
     </div>
@@ -858,29 +851,28 @@
 </div>
 
 <!-- BASIN ADVICE MODAL -->
-<div id="basin-advice-overlay" style="position:fixed;inset:0;background:rgba(44,42,38,0.85);backdrop-filter:blur(12px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;" onclick="closeBasinAdviceOutside(event)">
+<div id="basin-advice-overlay" style="position:fixed;inset:0;background:rgba(44,42,38,0.85);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;" onclick="closeBasinAdviceOutside(event)">
   <div style="background:var(--cream);max-width:520px;width:100%;border-radius:2px;padding:48px 44px;position:relative;max-height:92vh;overflow-y:auto;">
     <button onclick="closeBasinAdvice()" style="position:absolute;top:16px;right:16px;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--stone);font-family:inherit;">✕</button>
 
     <div id="basin-advice-form-wrap">
-      <div style="font-size:10px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:8px;">Prime Piece</div>
+      <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:8px;">Prime Piece</div>
       <div style="font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--ink);line-height:1.05;margin-bottom:10px;">Find Your<br>Perfect Basin.</div>
-      <p style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-bottom:28px;">Tell James about your space and he'll point you to the right stone. No obligation — just honest advice from someone who knows the material.</p>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;margin-bottom:28px;">Tell James about your space and he'll point you to the right stone. No obligation — just honest advice from someone who knows the material.</p>
 
       <form class="enq-form" onsubmit="submitBasinAdvice(event)">
         <div class="enq-row">
           <div class="enq-field"><label>Name *</label><input type="text" name="name" required placeholder="Your name"></div>
           <div class="enq-field"><label>Email *</label><input type="email" name="email" required placeholder="your@email.com"></div>
         </div>
-        <div class="enq-field"><label>Phone <span style="font-size:9px;letter-spacing:0.1em;text-transform:none;font-weight:400;color:var(--stone)">(optional)</span></label><input type="tel" name="phone" placeholder="021 000 0000"></div>
+        <div class="enq-field"><label>Phone <span style="font-size:12px;letter-spacing:0.1em;text-transform:none;font-weight:400;color:var(--stone)">(optional)</span></label><input type="tel" name="phone" placeholder="021 000 0000"></div>
         <div class="enq-field">
           <label>Tell James about your bathroom</label>
           <textarea name="message" style="min-height:100px;" placeholder="Vanity size, current colours, stone you're drawn to, budget — anything helps..."></textarea>
         </div>
         <div class="enq-field">
-          <label>Photo of your vanity <span style="font-size:9px;letter-spacing:0.1em;text-transform:none;font-weight:400;color:var(--stone)">(optional)</span></label>
-          <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--line);background:white;cursor:pointer;font-size:12px;color:var(--stone);border-radius:1px;">
-            <span style="font-size:18px;">📎</span>
+          <label>Photo of your vanity <span style="font-size:12px;letter-spacing:0.1em;text-transform:none;font-weight:400;color:var(--stone)">(optional)</span></label>
+          <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;border:1px dashed var(--line);background:white;cursor:pointer;font-size:13px;color:var(--stone);border-radius:1px;">
             <span id="basin-advice-filename">Attach a photo of your space</span>
             <input type="file" name="photo" accept="image/*" style="display:none;" onchange="basinAdvicePhoto(this)">
           </label>
@@ -893,8 +885,8 @@
 
     <div id="basin-advice-success" style="display:none;text-align:center;padding:32px 0;">
       <div style="font-size:40px;margin-bottom:20px;">✓</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--ink);margin-bottom:10px;">Message sent.</div>
-      <p style="font-size:13px;color:var(--ink-soft);line-height:1.7;">James will be in touch within a few hours. If it's urgent, text him directly on <a href="sms:+64211466990" style="color:var(--sage);">021 146 6990</a>.</p>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--ink);margin-bottom:10px;">Message sent.</div>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;">James will be in touch within a few hours. If it's urgent, text him directly on <a href="sms:+64211466990" style="color:var(--sage);">021 146 6990</a>.</p>
     </div>
   </div>
 </div>
@@ -913,7 +905,6 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand">PRIME PIECE</div>
-      <div class="footer-brand-sub">one of one</div>
       <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
     <div class="footer-col"><h4>Shop</h4><a href="plinths.html">Plinths</a><a href="tables.html">Tables</a><a href="boards.html">Boards</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="basins.html">Stone Basins</a></div>

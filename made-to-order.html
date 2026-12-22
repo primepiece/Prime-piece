@@ -35,11 +35,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -50,21 +48,21 @@
     --sage-soft: #A8C3C5;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
-    --gold: #C9A96E;
+    --stone: #6A6358;
+    --gold: #EBE5DA;
     --line: rgba(44,42,38,0.12);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 300; line-height: 1.5; overflow-x: hidden; }
+  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 400; line-height: 1.5; overflow-x: hidden; }
 
   /* NAV */
-  nav { position: fixed; top: 0; left: 0; right: 0; padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(245,241,234,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+  nav { position: fixed; top: 0; left: 0; right: 0; padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(245,241,234,0.96); border-bottom: 1px solid var(--line); }
   .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
   .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.35em; color: var(--sage); }
-  .logo-sub { font-family: 'Dancing Script', cursive; font-size: 11px; color: var(--sage); margin-top: 2px; }
+  .logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--sage); margin-top: 2px; }
   .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
-  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover, .nav-links .nav-active { color: var(--sage); }
   .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 200; }
   .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--ink); transition: all 0.3s; }
@@ -75,30 +73,30 @@
   .mobile-menu.open { display: flex; }
   .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; transition: color 0.2s; }
   .mobile-menu a:hover { color: var(--sage); }
-  .mobile-menu .mobile-shop-btn { font-size: 14px; font-family: 'Inter Tight', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
+  .mobile-menu .mobile-shop-btn { font-size: 15px; font-family: 'Inter Tight', sans-serif; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
 
   /* HERO */
   .page-hero { padding: 120px 56px 72px; border-bottom: 1px solid var(--line); background: var(--ink); position: relative; overflow: hidden; }
   .page-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 50%, rgba(123,165,168,0.12) 0%, transparent 70%); pointer-events: none; }
-  .hero-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
   .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage-soft); }
   .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: #fff; margin-bottom: 24px; }
   .page-hero h1 em { font-style: italic; color: var(--sage-soft); }
-  .hero-desc { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 520px; margin-bottom: 40px; }
+  .hero-desc { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.68); max-width: 520px; margin-bottom: 40px; }
   .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-  .hero-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+  .hero-btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
   .hero-btn-primary:hover { background: var(--sage-deep); }
-  .hero-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .hero-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; background: transparent; color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.2); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
   .hero-btn-ghost:hover { border-color: var(--sage); color: var(--sage-soft); }
   .hero-trust { display: flex; gap: 32px; margin-top: 48px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
   .hero-trust-item { display: flex; align-items: center; gap: 10px; }
-  .hero-trust-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(123,165,168,0.15); border: 1px solid rgba(123,165,168,0.3); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
-  .hero-trust-text { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.4; }
-  .hero-trust-text strong { color: rgba(255,255,255,0.8); display: block; font-weight: 500; font-size: 13px; }
+  .hero-trust-icon { width: 32px; height: 32px; border-radius: 50%; background: rgba(123,165,168,0.15); border: 1px solid rgba(123,165,168,0.3); display: flex; align-items: center; justify-content: center; font-size: 15px; flex-shrink: 0;  color: var(--sage-soft); }
+  .hero-trust-text { font-size: 13px; color: rgba(255,255,255,0.68); line-height: 1.4; }
+  .hero-trust-text strong { color: rgba(255,255,255,0.8); display: block; font-weight: 500; font-size: 14px; }
 
   /* HOW IT WORKS */
   .how-section { padding: 80px 56px; border-bottom: 1px solid var(--line); }
-  .section-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
+  .section-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
   .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage); }
   .how-section h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 54px); font-weight: 300; color: var(--ink); margin-bottom: 56px; line-height: 1; }
   .how-section h2 em { font-style: italic; color: var(--sage); }
@@ -106,8 +104,8 @@
   .step { padding: 40px 32px; border-right: 1px solid var(--line); position: relative; }
   .step:last-child { border-right: none; }
   .step-num { font-family: 'Cormorant Garamond', serif; font-size: 72px; font-weight: 300; color: var(--sage); opacity: 0.18; line-height: 1; margin-bottom: 16px; }
-  .step-title { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); font-weight: 500; margin-bottom: 12px; }
-  .step-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.75; }
+  .step-title { font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); font-weight: 500; margin-bottom: 12px; }
+  .step-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
 
   /* PRODUCT GRID */
   .products-section { padding: 0; }
@@ -115,10 +113,10 @@
   .products-header h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 4vw, 52px); font-weight: 300; color: var(--ink); line-height: 1; }
   .products-header h2 em { font-style: italic; color: var(--sage); }
   .products-header-right { text-align: right; flex-shrink: 0; }
-  .products-header-right p { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 320px; }
+  .products-header-right p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; max-width: 320px; }
   .filter-tabs { border-bottom: 1px solid var(--line); background: var(--cream-soft); display: flex; overflow-x: auto; scrollbar-width: none; }
   .filter-tabs::-webkit-scrollbar { display: none; }
-  .filter-tab { padding: 20px 40px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--stone); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; }
+  .filter-tab { padding: 20px 40px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; color: var(--stone); background: transparent; border: none; border-bottom: 2px solid transparent; cursor: pointer; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; }
   .filter-tab:hover { color: var(--sage); }
   .filter-tab.active { color: var(--sage); border-bottom-color: var(--sage); background: var(--cream); }
 
@@ -131,22 +129,22 @@
   .basin-card:hover .basin-img { transform: scale(1.04); }
   .basin-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: var(--cream-deep); }
   .basin-placeholder-icon { font-size: 36px; opacity: 0.35; }
-  .basin-placeholder-text { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .basin-badge { position: absolute; top: 16px; left: 16px; padding: 4px 10px; background: var(--sage); color: white; font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
+  .basin-placeholder-text { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
+  .basin-badge { position: absolute; top: 16px; left: 16px; padding: 4px 10px; background: var(--sage); color: white; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
   .basin-badge.coming { background: var(--gold); color: var(--ink); }
   .basin-badge.stock { background: var(--sage-deep); }
   .basin-badge.sold { background: #555; color: white; }
-  .view-btn { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px; background: rgba(44,42,38,0.82); backdrop-filter: blur(6px); font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: white; text-align: center; font-weight: 500; opacity: 0; transform: translateY(100%); transition: opacity 0.3s, transform 0.3s; }
+  .view-btn { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px; background: rgba(44,42,38,0.82); font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: white; text-align: center; font-weight: 500; opacity: 0; transform: translateY(100%); transition: opacity 0.3s, transform 0.3s; }
   .basin-card:hover .view-btn { opacity: 1; transform: translateY(0); }
   .basin-info { padding: 24px 28px 28px; border-top: 1px solid var(--line); flex: 1; display: flex; flex-direction: column; }
-  .basin-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .basin-stone { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 8px; }
-  .basin-desc { font-size: 12px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 16px; }
-  .basin-dims { font-size: 11px; color: var(--stone); margin-bottom: 20px; }
+  .basin-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--ink); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .basin-stone { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-bottom: 8px; }
+  .basin-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.65; margin-bottom: 16px; }
+  .basin-dims { font-size: 12px; color: var(--stone); margin-bottom: 20px; }
   .basin-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
   .basin-price { font-size: 15px; color: var(--sage-deep); font-weight: 400; }
-  .basin-price small { font-size: 10px; color: var(--stone); display: block; margin-bottom: 2px; letter-spacing: 0.1em; text-transform: uppercase; }
-  .enquire-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s; font-family: 'Inter Tight', sans-serif; font-weight: 500; border-radius: 1px; }
+  .basin-price small { font-size: 12px; color: var(--stone); display: block; margin-bottom: 2px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .enquire-btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s; font-family: 'Inter Tight', sans-serif; font-weight: 500; border-radius: 1px; }
   .enquire-btn:hover { background: var(--sage); color: white; }
 
   /* WHY PRIME PIECE */
@@ -159,8 +157,8 @@
   .why-item { padding: 40px 36px; border-right: 1px solid rgba(255,255,255,0.08); }
   .why-item:last-child { border-right: none; }
   .why-icon { font-size: 28px; margin-bottom: 16px; }
-  .why-title { font-size: 13px; letter-spacing: 0.18em; text-transform: uppercase; color: #fff; font-weight: 500; margin-bottom: 12px; }
-  .why-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.8; }
+  .why-title { font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: #fff; font-weight: 500; margin-bottom: 12px; }
+  .why-desc { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.8; }
 
   /* THE PRIME PIECE DIFFERENCE */
   .difference-section { padding: 96px 56px; border-bottom: 1px solid var(--line); }
@@ -171,14 +169,14 @@
   .difference-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); }
   .difference-item { padding: 40px 32px 8px; border-left: 1px solid var(--line); }
   .difference-item:first-child { border-left: none; padding-left: 0; }
-  .difference-num { display: block; font-size: 10px; letter-spacing: 0.3em; color: var(--sage); font-weight: 500; margin-bottom: 20px; }
+  .difference-num { display: block; font-size: 12px; letter-spacing: 0.12em; color: var(--sage); font-weight: 500; margin-bottom: 20px; }
   .difference-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 14px; }
-  .difference-item p { font-size: 13.5px; color: var(--ink-soft); line-height: 1.8; }
+  .difference-item p { font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
   .difference-cta { margin-top: 72px; padding-top: 64px; border-top: 1px solid var(--line); text-align: center; }
   .difference-cta h3 { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 3vw, 40px); font-weight: 300; color: var(--ink); line-height: 1.1; margin-bottom: 14px; }
-  .difference-cta p { font-size: 14px; color: var(--ink-soft); line-height: 1.8; max-width: 460px; margin: 0 auto 32px; }
+  .difference-cta p { font-size: 15px; color: var(--ink-soft); line-height: 1.8; max-width: 460px; margin: 0 auto 32px; }
   .difference-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-  .difference-btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; border: 1px solid var(--sage-deep); font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background 0.3s, color 0.3s, border-color 0.3s; }
+  .difference-btn { display: inline-flex; align-items: center; justify-content: center; padding: 16px 32px; border: 1px solid var(--sage-deep); font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; text-decoration: none; transition: background 0.3s, color 0.3s, border-color 0.3s; }
   .difference-btn.primary { background: var(--sage-deep); color: #fff; }
   .difference-btn.primary:hover { background: var(--ink); border-color: var(--ink); }
   .difference-btn.secondary { background: transparent; color: var(--sage-deep); }
@@ -191,90 +189,90 @@
   }
 
   /* ENQUIRY MODAL */
-  .modal-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); backdrop-filter: blur(12px); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); z-index: 200; display: none; align-items: center; justify-content: center; padding: 20px; }
   .modal-overlay.open { display: flex; }
   .modal { background: var(--cream); max-width: 860px; width: 100%; border-radius: 2px; overflow: hidden; position: relative; max-height: 92vh; display: grid; grid-template-columns: 1fr 1fr; }
   .modal-img-col { background: var(--cream-soft); position: relative; overflow: hidden; }
   .modal-img-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .modal-img-placeholder { width: 100%; height: 100%; min-height: 400px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: var(--cream-deep); }
   .modal-img-placeholder-icon { font-size: 56px; opacity: 0.25; }
-  .modal-img-placeholder-text { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); }
-  .modal-badge { position: absolute; top: 20px; left: 20px; padding: 5px 12px; background: var(--sage); color: white; font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
+  .modal-img-placeholder-text { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); }
+  .modal-badge { position: absolute; top: 20px; left: 20px; padding: 5px 12px; background: var(--sage); color: white; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
   .modal-info-col { padding: 40px 36px; display: flex; flex-direction: column; overflow-y: auto; border-left: 1px solid var(--line); }
   .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: rgba(245,241,234,0.9); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--stone); transition: all 0.2s; z-index: 10; }
   .modal-close:hover { background: white; color: var(--ink); }
-  .modal-eyebrow { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 10px; }
+  .modal-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 10px; }
   .modal-name { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .modal-stone-text { font-size: 12px; color: var(--ink-soft); margin-bottom: 16px; }
-  .modal-reviews { font-size: 13px; color: #b8800a; margin-bottom: 16px; }
-  .modal-reviews span { font-size: 11px; color: var(--stone); font-weight: 400; }
-  .modal-desc-text { font-size: 13px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
+  .modal-stone-text { font-size: 13px; color: var(--ink-soft); margin-bottom: 16px; }
+  .modal-reviews { font-size: 14px; color: #b8800a; margin-bottom: 16px; }
+  .modal-reviews span { font-size: 12px; color: var(--stone); font-weight: 400; }
+  .modal-desc-text { font-size: 14px; color: var(--ink-soft); line-height: 1.8; margin-bottom: 24px; font-style: italic; }
   .modal-divider { height: 1px; background: var(--line); margin-bottom: 24px; }
   .detail-row { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); gap: 16px; }
-  .detail-label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); font-weight: 500; flex-shrink: 0; }
+  .detail-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; flex-shrink: 0; }
   .detail-val { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--ink-soft); text-align: right; }
-  .modal-note { font-size: 12px; color: var(--stone); line-height: 1.7; margin: 20px 0; font-style: italic; }
-  .modal-mto-box { background: rgba(123,165,168,0.08); border: 1px solid rgba(123,165,168,0.25); border-radius: 2px; padding: 12px 16px; margin-bottom: 16px; font-size: 12px; color: var(--sage-deep); line-height: 1.6; }
-  .modal-mto-box strong { display: block; font-weight: 600; margin-bottom: 2px; font-size: 13px; }
+  .modal-note { font-size: 13px; color: var(--stone); line-height: 1.7; margin: 20px 0; font-style: italic; }
+  .modal-mto-box { background: rgba(123,165,168,0.08); border: 1px solid rgba(123,165,168,0.25); border-radius: 2px; padding: 12px 16px; margin-bottom: 16px; font-size: 13px; color: var(--sage-deep); line-height: 1.6; }
+  .modal-mto-box strong { display: block; font-weight: 600; margin-bottom: 2px; font-size: 14px; }
   .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 16px; }
-  .modal-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
+  .modal-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; text-decoration: none; }
   .modal-btn-primary:hover { background: var(--sage-deep); }
-  .modal-btn-ghost { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: transparent; color: var(--sage); border: 1px solid var(--sage); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+  .modal-btn-ghost { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px; background: transparent; color: var(--sage); border: 1px solid var(--sage); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
   .modal-btn-ghost:hover { background: var(--sage); color: white; }
 
   /* ENQUIRY FORM OVERLAY */
-  #enq-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); backdrop-filter: blur(12px); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
+  #enq-overlay { position: fixed; inset: 0; background: rgba(44,42,38,0.85); z-index: 300; display: none; align-items: center; justify-content: center; padding: 20px; }
   #enq-overlay.open { display: flex; }
   .enq-modal { background: var(--cream); max-width: 560px; width: 100%; border-radius: 2px; padding: 48px 44px; position: relative; }
   .enq-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--stone); transition: all 0.2s; }
   .enq-close:hover { background: var(--cream-soft); color: var(--ink); }
-  .enq-eyebrow { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 8px; }
+  .enq-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 8px; }
   .enq-title { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--ink); line-height: 1; margin-bottom: 6px; }
-  .enq-sub { font-size: 13px; color: var(--ink-soft); margin-bottom: 28px; line-height: 1.6; }
-  .enq-product-tag { display: inline-block; padding: 5px 14px; background: rgba(123,165,168,0.1); border: 1px solid rgba(123,165,168,0.3); border-radius: 99px; font-size: 11px; color: var(--sage-deep); letter-spacing: 0.12em; margin-bottom: 24px; font-weight: 500; }
+  .enq-sub { font-size: 14px; color: var(--ink-soft); margin-bottom: 28px; line-height: 1.6; }
+  .enq-product-tag { display: inline-block; padding: 5px 14px; background: rgba(123,165,168,0.1); border: 1px solid rgba(123,165,168,0.3); border-radius: 99px; font-size: 12px; color: var(--sage-deep); letter-spacing: 0.12em; margin-bottom: 24px; font-weight: 500; }
   .enq-form { display: flex; flex-direction: column; gap: 14px; }
   .enq-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .enq-field { display: flex; flex-direction: column; gap: 6px; }
-  .enq-field label { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .enq-field input, .enq-field select, .enq-field textarea { padding: 12px 14px; border: 1px solid var(--line); background: white; font-family: 'Inter Tight', sans-serif; font-size: 13px; color: var(--ink); outline: none; border-radius: 1px; transition: border-color 0.2s; -webkit-appearance: none; }
+  .enq-field label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
+  .enq-field input, .enq-field select, .enq-field textarea { padding: 12px 14px; border: 1px solid var(--line); background: white; font-family: 'Inter Tight', sans-serif; font-size: 14px; color: var(--ink); outline: none; border-radius: 1px; transition: border-color 0.2s; -webkit-appearance: none; }
   .enq-field input:focus, .enq-field select:focus, .enq-field textarea:focus { border-color: var(--sage); }
   .enq-field textarea { resize: vertical; min-height: 80px; }
-  .enq-submit { padding: 16px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+  .enq-submit { padding: 16px; background: var(--sage); color: white; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; }
   .enq-submit:hover { background: var(--sage-deep); }
-  .enq-note { font-size: 11px; color: var(--stone); text-align: center; margin-top: 8px; line-height: 1.6; }
+  .enq-note { font-size: 12px; color: var(--stone); text-align: center; margin-top: 8px; line-height: 1.6; }
   .enq-success { display: none; text-align: center; padding: 24px 0; }
   .enq-success-icon { font-size: 48px; margin-bottom: 16px; }
   .enq-success h3 { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--ink); margin-bottom: 8px; }
-  .enq-success p { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+  .enq-success p { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
 
   /* CTA STRIP */
   .cta-strip { background: var(--sage-deep); padding: 72px 56px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
   .cta-strip h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 3vw, 44px); color: white; line-height: 1.1; }
   .cta-strip h2 em { font-style: italic; color: rgba(255,255,255,0.7); }
-  .cta-strip p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 360px; margin-top: 12px; }
-  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border: 1px solid rgba(255,255,255,0.5); color: white; background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
+  .cta-strip p { font-size: 15px; color: rgba(255,255,255,0.68); line-height: 1.7; max-width: 360px; margin-top: 12px; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 16px 32px; border: 1px solid rgba(255,255,255,0.5); color: white; background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
   .cta-btn:hover { background: rgba(255,255,255,0.15); }
 
   /* FOOTER */
   footer { padding: 48px 56px 28px; background: var(--cream-soft); border-top: 1px solid var(--line); }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
   .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3em; color: var(--sage); margin-bottom: 4px; }
-  .footer-brand-sub { font-family: 'Dancing Script', cursive; font-size: 13px; color: var(--sage); margin-bottom: 12px; }
+  .footer-brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--sage); margin-bottom: 12px; }
   .footer-brand-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 260px; }
-  .footer-col h4 { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
-  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13px; margin-bottom: 9px; transition: color 0.2s; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
+  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 14px; margin-bottom: 9px; transition: color 0.2s; }
   .footer-col a:hover { color: var(--sage); }
-  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 11px; color: var(--stone); letter-spacing: 0.1em; }
+  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--stone); letter-spacing: 0.1em; }
   .footer-newsletter { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
-  .footer-newsletter-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
+  .footer-newsletter-text { font-size: 15px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
   .footer-newsletter-text strong { color: var(--ink); font-weight: 500; }
   .footer-newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
-  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 13px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
+  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 14px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
   .footer-newsletter-input:focus { border-color: var(--sage); }
-  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
+  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
   .footer-newsletter-btn:hover { background: var(--sage-deep); }
   .footer-newsletter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .footer-newsletter-msg { font-size: 12px; margin-top: 10px; display: none; }
+  .footer-newsletter-msg { font-size: 13px; margin-top: 10px; display: none; }
   @media (max-width: 768px) {
     .footer-newsletter { flex-direction: column; align-items: flex-start; }
     .footer-newsletter-form { width: 100%; }
@@ -360,7 +358,6 @@
 <nav id="nav" class="site-nav site-nav--solid" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
@@ -414,19 +411,15 @@
   </div>
   <div class="hero-trust">
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">🪨</div>
-      <div class="hero-trust-text"><strong>Direct from source</strong>Quarry to your door, no resellers</div>
+      <div class="hero-trust-text"><strong>See it in person</strong>Wairau Valley showroom, weekdays 8am to 5pm</div>
     </div>
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">🚚</div>
       <div class="hero-trust-text"><strong>NZ-wide delivery</strong>Fully insured, door to door</div>
     </div>
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">✦</div>
       <div class="hero-trust-text"><strong>Every piece unique</strong>Natural variation, never repeated</div>
     </div>
     <div class="hero-trust-item">
-      <div class="hero-trust-icon">💬</div>
       <div class="hero-trust-text"><strong>Talk to James direct</strong>021 146 6990 — real person, fast reply</div>
     </div>
   </div>
@@ -640,34 +633,28 @@
   <h2>The difference is<br><em>where we start</em>.</h2>
   <div class="why-grid reveal">
     <div class="why-item">
-      <div class="why-icon">🪨</div>
       <div class="why-title">Direct from the quarry</div>
-      <div class="why-desc">We source stone directly from the same quarries that supply five-star hotels and boutique interior studios worldwide. No NZ wholesaler markup. You get the stone at the real price.</div>
+      <div class="why-desc">We source stone directly from the same quarries that supply five-star hotels and boutique interior studios worldwide.</div>
     </div>
     <div class="why-item">
-      <div class="why-icon">🔍</div>
       <div class="why-title">Quality checked before it ships</div>
       <div class="why-desc">Every piece is photographed and inspected before it leaves the factory. If it doesn't meet standard, we reject it and start again. You only receive perfection.</div>
     </div>
     <div class="why-item">
-      <div class="why-icon">💬</div>
       <div class="why-title">You talk to James, not a call centre</div>
       <div class="why-desc">Text 021 146 6990 and James answers. He's been working in stone for years — he'll tell you which basin works for your bathroom, your vanity, your budget. Real advice, fast.</div>
     </div>
     <div class="why-item">
-      <div class="why-icon">📦</div>
       <div class="why-title">Fully insured door to door</div>
       <div class="why-desc">Your basin is packaged professionally in foam and timber crating, shipped freight-insured from factory to your front door. If anything goes wrong in transit, we fix it.</div>
     </div>
     <div class="why-item">
-      <div class="why-icon">✦</div>
       <div class="why-title">No two pieces are identical</div>
       <div class="why-desc">Natural stone means every basin has its own veining, its own character. You're not buying a SKU — you're buying a piece of the earth. That's something a ceramic basin can never be.</div>
     </div>
     <div class="why-item">
-      <div class="why-icon">💰</div>
-      <div class="why-title">Half the price of retail</div>
-      <div class="why-desc">Competitors charge $1,500–$3,000 for the same stone basins. We charge $650–$2,200. The difference is our model — direct source, no showroom, no fluff. All stone, no margin.</div>
+      <div class="why-title">See the stone in person</div>
+      <div class="why-desc">Visit our Wairau Valley showroom, Monday to Friday, 8am to 5pm. See and touch natural stone, talk through your bathroom with James, and decide in your own time.</div>
     </div>
   </div>
 </section>
@@ -734,7 +721,6 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand">PRIME PIECE</div>
-      <div class="footer-brand-sub">one of one</div>
       <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
     <div class="footer-col"><h4>Shop</h4><a href="plinths.html">Plinths</a><a href="tables.html">Tables</a><a href="boards.html">Boards</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="made-to-order.html">Stone Basins</a><a href="pedestal-basins.html">Pedestal Basins</a></div>
@@ -755,7 +741,7 @@
     <div class="modal-img-col">
       <span class="modal-badge" id="modal-badge">Made to Order</span>
       <div class="modal-img-placeholder" id="modal-img-placeholder">
-        <div class="modal-img-placeholder-icon">🪨</div>
+        
         <div class="modal-img-placeholder-text">Photos arriving soon</div>
       </div>
       <img id="modal-img" src="" alt="" style="display:none; width:100%; height:100%; object-fit:cover;">
@@ -978,41 +964,41 @@
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           How long does a made-to-order basin take?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Lead time is confirmed before deposit, once our supplier has quoted your piece. It depends on the stone, the factory's schedule and shipping, including any supplier holiday such as Chinese New Year. We source directly from stone quarries and work with our suppliers to cut and finish your basin to order. We'll keep you updated throughout the process.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Lead time is confirmed before deposit, once our supplier has quoted your piece. It depends on the stone, the factory's schedule and shipping, including any supplier holiday such as Chinese New Year. We source directly from stone quarries and work with our suppliers to cut and finish your basin to order. We'll keep you updated throughout the process.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           What stone types are available for basins?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Beige Travertine is in stock now. White Carrara, Nero Marquina, Emerald Green, Ivory Onyx, Yellow Onyx, Pietra Grey and Pink Onyx are available made to order. We also have access to a wide catalog of stones — enquire if you have something specific in mind.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Beige Travertine is in stock now. White Carrara, Nero Marquina, Emerald Green, Ivory Onyx, Yellow Onyx, Pietra Grey and Pink Onyx are available made to order. We also have access to a wide catalog of stones — enquire if you have something specific in mind.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Does a drain come included?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">No — a drain fitting is not included and needs to be purchased separately. You'll need a standard 40mm pop-up waste fitting, available from any bathroom supplier. We recommend using a licensed plumber for installation.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">No — a drain fitting is not included and needs to be purchased separately. You'll need a standard 40mm pop-up waste fitting, available from any bathroom supplier. We recommend using a licensed plumber for installation.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Do you ship stone basins across New Zealand?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Yes. We ship nationwide and carefully pack all stone basins to prevent damage in transit. Auckland customers can also collect from our Wairau Valley showroom.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Yes. We ship nationwide and carefully pack all stone basins to prevent damage in transit. Auckland customers can also collect from our Wairau Valley showroom.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           How do I clean a natural stone basin?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Use a pH-neutral cleaner or mild soap with warm water. Avoid bleach, vinegar or abrasive cleaners. Seal the stone every 12 months with a penetrating stone sealer to maintain water resistance and prevent staining.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Use a pH-neutral cleaner or mild soap with warm water. Avoid bleach, vinegar or abrasive cleaners. Seal the stone every 12 months with a penetrating stone sealer to maintain water resistance and prevent staining.</p>
       </details>
 
     </div>

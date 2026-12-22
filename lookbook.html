@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Prime Piece — Natural Stone Vessel Basin Collection 2026</title>
 <meta name="description" content="Ten natural stone vessel basins. Supplied and sold by Prime Piece, Auckland. From NZD $990.">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -14,11 +16,11 @@
   --paper: #F6F3EE;
   --ink: #1B1916;
   --ink-mid: #5C5852;
-  --stone: #9A9590;
+  --stone: #6A655E;
   --rule: #D8D2CA;
   --cover: #131210;
-  --sage: #7BA5A8;
-  --gold: #B08A4A;
+  --sage: #6A6358;
+  --gold: #6A6358;
 }
 
 html { scroll-behavior: smooth; }
@@ -27,8 +29,7 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: 'Inter Tight', sans-serif;
-  font-weight: 300;
-  -webkit-font-smoothing: antialiased;
+  font-weight: 400;
   text-rendering: optimizeLegibility;
 }
 
@@ -50,7 +51,7 @@ body {
   bottom: 0; right: 0;
   width: 46%;
   height: 100%;
-  background: linear-gradient(135deg, transparent 40%, rgba(123,165,168,0.035) 100%);
+  background: linear-gradient(135deg, transparent 40%, rgba(106,99,88,0.035) 100%);
   pointer-events: none;
 }
 
@@ -67,7 +68,7 @@ body {
   font-weight: 500;
   letter-spacing: 0.4em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.68);
 }
 
 .cover-meta {
@@ -76,20 +77,20 @@ body {
 
 .cover-year {
   display: block;
-  font-size: 11px;
-  font-weight: 300;
-  letter-spacing: 0.18em;
-  color: rgba(255,255,255,0.22);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.68);
   margin-bottom: 4px;
 }
 
 .cover-location {
   display: block;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.18);
+  color: rgba(255,255,255,0.68);
 }
 
 .cover-body {
@@ -97,11 +98,11 @@ body {
 }
 
 .cover-eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.38em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: #CFC8BB;
   margin-bottom: 36px;
   display: flex;
   align-items: center;
@@ -129,7 +130,7 @@ body {
 
 .cover-title em {
   font-style: italic;
-  color: rgba(255,255,255,0.38);
+  color: rgba(255,255,255,0.68);
 }
 
 .cover-divider {
@@ -160,26 +161,26 @@ body {
 }
 
 .cover-d-label {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.22);
+  color: rgba(255,255,255,0.68);
   margin-bottom: 6px;
 }
 
 .cover-d-value {
-  font-size: 13px;
-  font-weight: 300;
-  color: rgba(255,255,255,0.55);
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.68);
   letter-spacing: 0.02em;
 }
 
 .cover-sub {
-  font-size: 13px;
-  font-weight: 300;
+  font-size: 14px;
+  font-weight: 400;
   letter-spacing: 0.03em;
-  color: rgba(255,255,255,0.28);
+  color: rgba(255,255,255,0.68);
   line-height: 1.8;
   max-width: 460px;
 }
@@ -193,9 +194,9 @@ body {
 }
 
 .index-eyebrow {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.36em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stone);
   margin-bottom: 40px;
@@ -224,9 +225,9 @@ body {
 .index-item:nth-child(even) { padding-left: 48px; }
 
 .index-num {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.12em;
   color: var(--stone);
   width: 28px;
   flex-shrink: 0;
@@ -235,13 +236,13 @@ body {
 .index-name {
   font-family: 'Cormorant Garamond', serif;
   font-size: 22px;
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   flex: 1;
 }
 
 .index-price {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--stone);
   letter-spacing: 0.04em;
@@ -297,9 +298,9 @@ body {
 }
 
 .col-num {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.38em;
+  letter-spacing: 0.12em;
   color: var(--stone);
   text-transform: uppercase;
   display: flex;
@@ -328,9 +329,9 @@ body {
 }
 
 .stone-type {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.34em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stone);
   margin-bottom: 32px;
@@ -344,8 +345,8 @@ body {
 }
 
 .stone-desc {
-  font-size: 14px;
-  font-weight: 300;
+  font-size: 15px;
+  font-weight: 400;
   line-height: 1.82;
   color: var(--ink-mid);
   max-width: 340px;
@@ -367,9 +368,9 @@ body {
 .spec-row:first-child { border-top: 1px solid var(--rule); }
 
 .spec-label {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--stone);
   width: 118px;
@@ -377,7 +378,7 @@ body {
 }
 
 .spec-value {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
   color: var(--ink);
   letter-spacing: 0.01em;
@@ -399,7 +400,7 @@ body {
 }
 
 .basin-price-note {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.12em;
   color: var(--stone);
@@ -410,24 +411,24 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 8px 14px;
   border-radius: 2px;
 }
 
 .avail-badge.in-stock {
-  background: rgba(123,165,168,0.09);
-  color: var(--sage);
-  border: 1px solid rgba(123,165,168,0.28);
+  background: rgba(106,99,88,0.09);
+  color: var(--ink);
+  border: 1px solid rgba(106,99,88,0.28);
 }
 
 .avail-badge.pre-order {
-  background: rgba(176,138,74,0.07);
-  color: var(--gold);
-  border: 1px solid rgba(176,138,74,0.22);
+  background: rgba(106,99,88,0.07);
+  color: var(--ink);
+  border: 1px solid rgba(106,99,88,0.22);
 }
 
 .avail-dot {
@@ -451,11 +452,11 @@ body {
 }
 
 .closing-eyebrow {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.38em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--sage);
+  color: #CFC8BB;
   margin-bottom: 36px;
   display: flex;
   align-items: center;
@@ -496,18 +497,18 @@ body {
 }
 
 .contact-label {
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.32em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.22);
+  color: rgba(255,255,255,0.68);
   margin-bottom: 10px;
 }
 
 .contact-value {
   font-size: 15px;
-  font-weight: 300;
-  color: rgba(255,255,255,0.58);
+  font-weight: 400;
+  color: rgba(255,255,255,0.68);
   line-height: 1.65;
 }
 
@@ -522,18 +523,18 @@ body {
 .closing-cta {
   display: inline-block;
   padding: 15px 32px;
-  background: var(--sage);
-  color: white;
-  font-size: 10px;
+  background: #F5F1EA;
+  color: #141311;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
   border-radius: 2px;
   transition: background 0.2s;
 }
 
-.closing-cta:hover { background: #5e8e91; }
+.closing-cta:hover { background: #fff; }
 
 .closing-footer {
   position: absolute;
@@ -548,17 +549,17 @@ body {
 }
 
 .closing-footer-logo {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.16);
+  color: rgba(255,255,255,0.68);
 }
 
 .closing-footer-copy {
-  font-size: 10px;
-  font-weight: 300;
-  color: rgba(255,255,255,0.16);
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.68);
   letter-spacing: 0.06em;
 }
 
@@ -617,9 +618,9 @@ body {
   background: var(--ink);
   color: #fff;
   font-family: 'Inter Tight', sans-serif;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   border: none;
   border-radius: 2px;

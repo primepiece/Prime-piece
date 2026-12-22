@@ -100,11 +100,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -114,29 +112,29 @@
     --sage-deep: #5D8588;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
+    --stone: #6A6358;
     --line: rgba(44,42,38,0.12);
-    --gold: #C9A96E;
+    --gold: #141311;
     --display: 'Cormorant Garamond', serif;
     --body: 'Inter Tight', -apple-system, sans-serif;
   }
   * { margin:0; padding:0; box-sizing:border-box; }
   html { scroll-behavior:smooth; }
-  body { background:var(--cream); color:var(--ink); font-family:var(--body); font-weight:300; line-height:1.6; overflow-x:hidden; }
+  body { background:var(--cream); color:var(--ink); font-family:var(--body); font-weight:400; line-height:1.6; overflow-x:hidden; }
 
   nav { background:var(--cream); border-bottom:1px solid var(--line); padding:18px 56px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; }
   .logo-wrap { text-decoration:none; }
   .logo { font-family:var(--display); font-size:18px; font-weight:400; letter-spacing:0.35em; color:var(--sage); }
   .nav-links { display:flex; gap:32px; list-style:none; }
-  .nav-links a { color:var(--ink-soft); text-decoration:none; font-size:10px; letter-spacing:0.25em; text-transform:uppercase; font-weight:500; transition:color 0.2s; }
+  .nav-links a { color:var(--ink-soft); text-decoration:none; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; transition:color 0.2s; }
   .nav-links a:hover { color:var(--sage); }
 
   .blog-hero { background:var(--ink); padding:80px 56px 64px; }
   .blog-hero-inner { max-width:780px; margin:0 auto; }
-  .blog-eyebrow { font-size:10px; letter-spacing:0.32em; text-transform:uppercase; color:var(--sage-soft); font-weight:500; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
+  .blog-eyebrow { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage-soft); font-weight:500; margin-bottom:20px; display:flex; align-items:center; gap:12px; }
   .blog-eyebrow::before { content:''; width:24px; height:1px; background:var(--sage-soft); }
   .blog-hero h1 { font-family:var(--display); font-size:clamp(38px,5vw,64px); font-weight:300; line-height:1.05; letter-spacing:-0.02em; color:#fff; margin-bottom:20px; text-wrap:balance; }
-  .blog-meta { font-size:12px; color:rgba(255,255,255,0.4); letter-spacing:0.12em; }
+  .blog-meta { font-size:13px; color:rgba(255,255,255,0.68); letter-spacing:0.12em; }
 
   .blog-body { max-width:780px; margin:0 auto; padding:64px 56px 80px; }
   .blog-body h2 { font-family:var(--display); font-size:clamp(28px,3.5vw,42px); font-weight:300; color:var(--ink); margin:52px 0 18px; letter-spacing:-0.01em; line-height:1.1; text-wrap:balance; }
@@ -155,46 +153,46 @@
   .stone-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line); border:1px solid var(--line); margin:32px 0; border-radius:2px; overflow:hidden; }
   .stone-cell { background:var(--cream); padding:22px 24px; }
   .stone-cell-name { font-family:var(--display); font-size:18px; font-weight:400; color:var(--ink); margin-bottom:4px; }
-  .stone-cell-vibe { font-size:12px; color:var(--sage); letter-spacing:0.1em; text-transform:uppercase; font-weight:500; margin-bottom:8px; }
-  .stone-cell-desc { font-size:13px; color:var(--ink-soft); line-height:1.6; }
-  .stone-cell-price { font-size:12px; color:var(--stone); margin-top:8px; }
+  .stone-cell-vibe { font-size:13px; color:var(--sage); letter-spacing:0.1em; text-transform:uppercase; font-weight:500; margin-bottom:8px; }
+  .stone-cell-desc { font-size:14px; color:var(--ink-soft); line-height:1.6; }
+  .stone-cell-price { font-size:13px; color:var(--stone); margin-top:8px; }
 
-  .sizing-table { width:100%; border-collapse:collapse; margin:28px 0; font-size:14px; }
-  .sizing-table th { background:var(--ink); color:#fff; padding:12px 16px; text-align:left; font-size:10px; letter-spacing:0.2em; text-transform:uppercase; font-weight:500; }
+  .sizing-table { width:100%; border-collapse:collapse; margin:28px 0; font-size:15px; }
+  .sizing-table th { background:var(--ink); color:#fff; padding:12px 16px; text-align:left; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; font-weight:500; }
   .sizing-table td { padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink-soft); vertical-align:top; }
   .sizing-table tr:last-child td { border-bottom:none; }
   .sizing-table td:first-child { color:var(--ink); font-weight:500; }
 
   .tip-box { background:var(--cream-soft); border-left:3px solid var(--gold); padding:20px 24px; margin:28px 0; border-radius:0 2px 2px 0; }
-  .tip-box p { font-size:14px; color:var(--ink-soft); line-height:1.7; margin:0; }
+  .tip-box p { font-size:15px; color:var(--ink-soft); line-height:1.7; margin:0; }
   .tip-box strong { color:var(--gold); }
 
   .cta-band { background:var(--ink); padding:52px 56px; text-align:center; margin:0; }
   .cta-band h2 { font-family:var(--display); font-size:clamp(28px,3.5vw,44px); font-weight:300; color:#fff; margin-bottom:12px; }
-  .cta-band p { font-size:15px; color:rgba(255,255,255,0.5); margin-bottom:32px; }
-  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 28px; font-size:10px; letter-spacing:0.28em; text-transform:uppercase; text-decoration:none; border:1px solid var(--sage); color:var(--sage); background:transparent; cursor:pointer; transition:all 0.3s; font-family:var(--body); font-weight:500; border-radius:1px; }
+  .cta-band p { font-size:15px; color:rgba(255,255,255,0.68); margin-bottom:32px; }
+  .btn { display:inline-flex; align-items:center; gap:10px; padding:14px 28px; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; text-decoration:none; border:1px solid var(--sage); color:var(--sage); background:transparent; cursor:pointer; transition:all 0.3s; font-family:var(--body); font-weight:500; border-radius:1px; }
   .btn:hover { background:var(--sage); color:var(--cream); }
   .btn-primary { background:var(--sage); color:var(--cream); border-color:var(--sage); }
   .btn-primary:hover { background:var(--sage-deep); border-color:var(--sage-deep); }
 
   .related-section { background:var(--cream-soft); border-top:1px solid var(--line); padding:64px 56px; }
-  .related-section h3 { font-family:var(--display); font-size:28px; font-weight:300; color:var(--ink); margin-bottom:32px; }
+  .related-section h3 { font-family:var(--display); font-size:28px; font-weight:400; color:var(--ink); margin-bottom:32px; }
   .related-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
   .related-card { background:var(--cream); border:1px solid var(--line); padding:24px; text-decoration:none; display:block; transition:border-color 0.2s; }
   .related-card:hover { border-color:var(--sage); }
-  .related-card-label { font-size:10px; letter-spacing:0.25em; text-transform:uppercase; color:var(--sage); font-weight:500; margin-bottom:10px; }
-  .related-card h4 { font-family:var(--display); font-size:19px; font-weight:300; color:var(--ink); margin-bottom:8px; line-height:1.2; }
-  .related-card p { font-size:13px; color:var(--stone); line-height:1.6; }
+  .related-card-label { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage); font-weight:500; margin-bottom:10px; }
+  .related-card h4 { font-family:var(--display); font-size:19px; font-weight:400; color:var(--ink); margin-bottom:8px; line-height:1.2; }
+  .related-card p { font-size:14px; color:var(--stone); line-height:1.6; }
 
   footer { background:var(--cream-soft); border-top:1px solid var(--line); padding:48px 56px 28px; }
   .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr 1fr 1fr; gap:48px; margin-bottom:40px; }
   .footer-brand { font-family:var(--display); font-size:20px; font-weight:400; letter-spacing:0.3em; color:var(--sage); margin-bottom:4px; }
-  .footer-brand-sub { font-family:'Dancing Script',cursive; font-size:13px; color:var(--sage); margin-bottom:12px; }
+  .footer-brand-sub { font-family:'Cormorant Garamond',serif; font-size:14px; color:var(--sage); margin-bottom:12px; }
   .footer-brand-desc { font-size:13px; color:var(--ink-soft); line-height:1.7; max-width:260px; }
-  .footer-col h4 { font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:var(--sage); margin-bottom:14px; font-weight:600; }
-  .footer-col a { display:block; color:var(--ink-soft); text-decoration:none; font-size:13px; margin-bottom:9px; transition:color 0.2s; border:none; }
+  .footer-col h4 { font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--sage); margin-bottom:14px; font-weight:600; }
+  .footer-col a { display:block; color:var(--ink-soft); text-decoration:none; font-size:14px; margin-bottom:9px; transition:color 0.2s; border:none; }
   .footer-col a:hover { color:var(--sage); }
-  .footer-bottom { padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; font-size:11px; color:var(--stone); letter-spacing:0.1em; }
+  .footer-bottom { padding-top:20px; border-top:1px solid var(--line); display:flex; justify-content:space-between; font-size:12px; color:var(--stone); letter-spacing:0.1em; }
 
   @media (max-width:768px) {
     nav { padding:16px 20px; }
@@ -202,7 +200,7 @@
     .blog-hero { padding:48px 20px 40px; }
     .blog-body { padding:40px 20px 56px; }
     .stone-grid { grid-template-columns:1fr; }
-    .sizing-table { font-size:13px; }
+    .sizing-table { font-size:14px; }
     .sizing-table th, .sizing-table td { padding:10px 12px; }
     .cta-band { padding:40px 20px; }
     .related-section { padding:40px 20px; }
@@ -225,7 +223,6 @@
 <nav id="nav" class="site-nav site-nav--solid site-nav--inflow" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
@@ -446,7 +443,6 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand">PRIME PIECE</div>
-      <div class="footer-brand-sub">one of one</div>
       <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
     <div class="footer-col">

@@ -11,11 +11,9 @@
 <!-- Meta Pixel -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','722124784327437');fbq('track','PageView');fbq('track','InitiateCheckout');</script>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=722124784327437&ev=PageView&noscript=1"/></noscript>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <script src="https://js.stripe.com/v3/"></script>
 <style>
   :root {
@@ -26,15 +24,15 @@
     --sage-deep: #3A3630;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
+    --stone: #6A6358;
     --line: rgba(44, 42, 38, 0.12);
-    --gold: #C9A96E;
+    --gold: #141311;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
     background: var(--cream); color: var(--ink);
-    font-family: 'Inter Tight', sans-serif; font-weight: 300;
+    font-family: 'Inter Tight', sans-serif; font-weight: 400;
     line-height: 1.5; min-height: 100vh;
   }
 
@@ -46,10 +44,10 @@
   }
   .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
   .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.35em; color: var(--sage); }
-  .logo-sub { font-family: 'Dancing Script', cursive; font-size: 11px; color: var(--sage); margin-top: 2px; }
+  .logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--sage); margin-top: 2px; }
   .nav-back {
     display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
-    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; color: var(--ink-soft); transition: color 0.2s;
   }
   .nav-back:hover { color: var(--sage); }
@@ -63,7 +61,7 @@
   /* ── Left: Form ── */
   .form-section { }
   .form-eyebrow {
-    font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--sage); font-weight: 500; margin-bottom: 12px;
     display: flex; align-items: center; gap: 12px;
   }
@@ -79,12 +77,12 @@
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
   .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
   label {
-    font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; color: var(--stone);
   }
   input, textarea, select {
     padding: 13px 14px; border: 1px solid var(--line); border-radius: 1px;
-    font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 300;
+    font-family: 'Inter Tight', sans-serif; font-size: 15px; font-weight: 400;
     color: var(--ink); background: white; transition: border-color 0.2s;
     appearance: none; -webkit-appearance: none;
   }
@@ -103,7 +101,7 @@
     height: 1px; background: var(--line); margin: 32px 0;
   }
   .section-label-sm {
-    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--sage); font-weight: 500; margin-bottom: 18px; display: block;
   }
 
@@ -124,17 +122,17 @@
   }
   .delivery-opt-icon svg { width: 16px; height: 16px; }
   .delivery-opt-title {
-    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300;
+    font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400;
     color: var(--ink); margin-bottom: 2px;
   }
-  .delivery-opt-desc { font-size: 11px; color: var(--stone); line-height: 1.5; }
-  .xmas-delivery-note { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); background: rgba(20,19,17,0.08); border-left: 2px solid var(--sage); padding: 10px 14px; margin: -4px 0 16px; }
+  .delivery-opt-desc { font-size: 12px; color: var(--stone); line-height: 1.5; }
+  .xmas-delivery-note { font-size: 14px; line-height: 1.6; color: var(--ink-soft); background: rgba(20,19,17,0.08); border-left: 2px solid var(--sage); padding: 10px 14px; margin: -4px 0 16px; }
   .xmas-delivery-note strong { font-weight: 500; color: var(--ink); }
-  .xmas-delivery-note--late { background: rgba(201,169,110,0.12); border-left-color: #C9A96E; }
+  .xmas-delivery-note--late { background: rgba(20,19,17,0.12); border-left-color: #141311; }
   .xmas-delivery-note[hidden] { display: none; }
   #high-value-note { margin: 4px 0 16px; }
   #high-value-note a { color: inherit; }
-  .payment-hint { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 12px; }
+  .payment-hint { font-size: 14px; line-height: 1.6; color: var(--ink-soft); margin: 0 0 12px; }
   .payment-hint[hidden] { display: none; }
 
   /* Printed gift card add-on */
@@ -147,9 +145,9 @@
   .gc-toggle.selected { border-color: var(--sage); background: rgba(20,19,17,0.04); }
   .gc-toggle { text-transform: none; letter-spacing: normal; }
   .gc-toggle input { -webkit-appearance: checkbox; appearance: auto; width: 18px; height: 18px; padding: 0; margin: 3px 0 0; accent-color: var(--sage); flex-shrink: 0; }
-  .gc-toggle-title { display: block; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink); margin-bottom: 4px; }
-  .gc-toggle-desc { display: block; font-size: 13px; color: var(--stone); line-height: 1.6; }
-  .gc-toggle-date { display: block; margin-top: 8px; font-size: 13px; color: var(--sage-deep); }
+  .gc-toggle-title { display: block; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--ink); margin-bottom: 4px; }
+  .gc-toggle-desc { display: block; font-size: 14px; color: var(--stone); line-height: 1.6; }
+  .gc-toggle-date { display: block; margin-top: 8px; font-size: 14px; color: var(--sage-deep); }
 
   /* Stripe element */
   #payment-element {
@@ -160,7 +158,7 @@
   .pay-btn {
     width: 100%; padding: 17px; margin-top: 24px;
     background: var(--sage); color: white; border: none; border-radius: 1px;
-    font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.3em;
+    font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em;
     text-transform: uppercase; font-weight: 500; cursor: pointer;
     transition: background 0.2s; display: flex; align-items: center;
     justify-content: center; gap: 10px;
@@ -171,7 +169,7 @@
   #pay-error {
     margin-top: 12px; padding: 12px 14px; border-radius: 1px;
     background: rgba(180,60,40,0.06); border: 1px solid rgba(180,60,40,0.2);
-    font-size: 13px; color: #7a3020; display: none; line-height: 1.5;
+    font-size: 14px; color: #7a3020; display: none; line-height: 1.5;
   }
 
   .trust-strip {
@@ -180,7 +178,7 @@
   }
   .trust-item {
     display: flex; align-items: center; gap: 6px;
-    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--stone); font-weight: 500;
   }
   .trust-item svg { width: 13px; height: 13px; color: var(--sage); flex-shrink: 0; }
@@ -192,7 +190,7 @@
   }
   .summary-header {
     padding: 20px 24px; border-bottom: 1px solid var(--line);
-    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--sage); font-weight: 500; display: flex;
     justify-content: space-between; align-items: center;
   }
@@ -208,10 +206,10 @@
   .summary-item-body { flex: 1; min-width: 0; }
   .summary-item-name {
     font-family: 'Cormorant Garamond', serif; font-size: 18px;
-    font-weight: 300; color: var(--ink); margin-bottom: 2px;
+    font-weight: 400; color: var(--ink); margin-bottom: 2px;
   }
   .summary-item-meta {
-    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--stone); font-weight: 500; margin-bottom: 4px;
     font-family: 'Inter Tight', sans-serif;
   }
@@ -222,7 +220,7 @@
   .summary-totals { padding: 20px 24px; }
   .summary-row {
     display: flex; justify-content: space-between; align-items: baseline;
-    padding: 6px 0; font-size: 13px;
+    padding: 6px 0; font-size: 14px;
   }
   .summary-row-label { color: var(--stone); }
   .summary-row-val { color: var(--ink-soft); font-family: 'Cormorant Garamond', serif; font-size: 15px; }
@@ -231,25 +229,25 @@
     padding: 14px 0 0; border-top: 1px solid var(--line); margin-top: 8px;
   }
   .summary-total-label {
-    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--ink); font-weight: 500;
   }
   .summary-total-val {
     font-family: 'Cormorant Garamond', serif; font-size: 28px;
-    font-weight: 300; color: var(--ink); letter-spacing: -0.02em;
+    font-weight: 400; color: var(--ink); letter-spacing: -0.02em;
   }
 
   .summary-empty {
     padding: 48px 24px; text-align: center;
   }
   .summary-empty p {
-    font-size: 14px; color: var(--stone); line-height: 1.7;
+    font-size: 15px; color: var(--stone); line-height: 1.7;
   }
   .summary-empty a {
     display: inline-flex; align-items: center; gap: 6px;
     margin-top: 20px; padding: 11px 22px;
     border: 1px solid var(--sage); color: var(--sage); text-decoration: none;
-    font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; transition: all 0.2s; border-radius: 1px;
   }
   .summary-empty a:hover { background: var(--sage); color: white; }
@@ -275,7 +273,6 @@
 <nav>
   <a href="/" class="logo-wrap">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <a href="javascript:history.back()" class="nav-back">← Back to Shopping</a>
 </nav>
@@ -301,7 +298,7 @@
     <div class="field">
       <label for="email">Email Address</label>
       <input type="email" id="email" placeholder="you@example.com" autocomplete="email" required>
-      <p style="margin-top:6px;font-size:11px;color:var(--stone);line-height:1.5;">We may email you about this order or incomplete checkout. You can opt out at any time.</p>
+      <p style="margin-top:6px;font-size:12px;color:var(--stone);line-height:1.5;">We may email you about this order or incomplete checkout. You can opt out at any time.</p>
     </div>
     <div class="field">
       <label for="phone">Phone Number</label>
@@ -368,10 +365,10 @@
     <div class="field" id="address-field" style="display:none">
       <label for="address" id="address-label">Delivery Address</label>
       <input type="text" id="address" placeholder="123 Example St, Auckland" autocomplete="street-address">
-      <p id="rural-note" style="display:none;font-size:12px;color:#7a3020;margin:6px 0 0;">Rural delivery (RD) detected — a $25 rural surcharge has been added below.</p>
+      <p id="rural-note" style="display:none;font-size:13px;color:#7a3020;margin:6px 0 0;">Rural delivery (RD) detected — a $25 rural surcharge has been added below.</p>
     </div>
     </div>
-    <p id="voucher-only-note" style="display:none;font-size:13px;color:var(--ink-soft);line-height:1.6;margin:20px 0 4px;">Gift vouchers are emailed to you straight after payment, ready to forward or print. No delivery needed.</p>
+    <p id="voucher-only-note" style="display:none;font-size:14px;color:var(--ink-soft);line-height:1.6;margin:20px 0 4px;">Gift vouchers are emailed to you straight after payment, ready to forward or print. No delivery needed.</p>
 
     <div id="gift-card-section" style="display:none">
       <div class="section-divider"></div>
@@ -425,18 +422,18 @@
       <div style="flex:1;">
         <input type="text" id="promo-code" placeholder="Enter code" style="text-transform:uppercase;" autocomplete="off">
       </div>
-      <button type="button" id="promo-btn" onclick="applyPromo()" style="padding:13px 20px;background:var(--sage);color:white;border:none;font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.24em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;white-space:nowrap;">Apply</button>
+      <button type="button" id="promo-btn" onclick="applyPromo()" style="padding:13px 20px;background:var(--sage);color:white;border:none;font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;white-space:nowrap;">Apply</button>
     </div>
-    <div id="promo-msg" style="font-size:12px;margin-top:-8px;margin-bottom:12px;display:none;"></div>
+    <div id="promo-msg" style="font-size:13px;margin-top:-8px;margin-bottom:12px;display:none;"></div>
 
     <span class="section-label-sm">Gift Voucher</span>
     <div class="field" style="flex-direction:row;gap:8px;align-items:flex-end;">
       <div style="flex:1;">
         <input type="text" id="voucher-code" placeholder="PP-XXXX-XXXX" style="text-transform:uppercase;" autocomplete="off">
       </div>
-      <button type="button" id="voucher-btn" onclick="applyVoucher()" style="padding:13px 20px;background:var(--sage);color:white;border:none;font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.24em;text-transform:uppercase;cursor:pointer;">Apply</button>
+      <button type="button" id="voucher-btn" onclick="applyVoucher()" style="padding:13px 20px;background:var(--sage);color:white;border:none;font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;">Apply</button>
     </div>
-    <div id="voucher-msg" style="font-size:12px;margin-top:-8px;margin-bottom:12px;display:none;"></div>
+    <div id="voucher-msg" style="font-size:13px;margin-top:-8px;margin-bottom:12px;display:none;"></div>
 
     <div class="section-divider"></div>
     <span class="section-label-sm">Payment</span>

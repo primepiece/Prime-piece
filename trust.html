@@ -12,9 +12,9 @@
 <title>Why Prime Piece — Trust, Quality & Delivery</title>
 <meta name="description" content="Zero returns since day one. Custom sizing, Auckland delivery, NZ-wide shipping. Everything you need to know before ordering a Prime Piece.">
 <link rel="canonical" href="https://www.primepiece.co.nz/trust.html">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -25,17 +25,17 @@
     --sage-soft: #A8C3C5;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
-    --gold: #C9A96E;
+    --stone: #6A6358;
+    --gold: #141311;
     --line: rgba(44, 42, 38, 0.12);
     --line-inv: rgba(255,255,255,0.08);
     --display: 'Cormorant Garamond', serif;
-    --script: 'Dancing Script', cursive;
+    --script: 'Cormorant Garamond', serif;
     --body: 'Inter Tight', -apple-system, sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font-family: var(--body); font-weight: 300; line-height: 1.5; overflow-x: hidden; letter-spacing: 0.01em; }
+  body { background: var(--cream); color: var(--ink); font-family: var(--body); font-weight: 400; line-height: 1.5; overflow-x: hidden; letter-spacing: 0.01em; }
 
   /* NAV */
   nav {
@@ -44,15 +44,14 @@
     display: flex; justify-content: space-between; align-items: center;
     z-index: 100;
     background: rgba(245,241,234,0.96);
-    backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--line);
   }
   .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
   .logo { font-family: var(--display); font-size: 18px; font-weight: 400; letter-spacing: 0.35em; color: var(--sage); }
-  .logo-sub { font-family: var(--script); font-size: 12px; color: var(--sage); margin-top: 3px; }
-  .nav-back { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color 0.3s; display: flex; align-items: center; gap: 8px; }
+  .logo-sub { font-family: var(--script); font-size: 13px; color: var(--sage); margin-top: 3px; }
+  .nav-back { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); text-decoration: none; font-weight: 500; transition: color 0.3s; display: flex; align-items: center; gap: 8px; }
   .nav-back:hover { color: var(--sage); }
-  .nav-back::before { content: '←'; font-size: 13px; }
+  .nav-back::before { content: '←'; font-size: 14px; }
 
   /* HERO */
   .trust-hero {
@@ -68,11 +67,11 @@
     background: radial-gradient(ellipse at 80% 50%, rgba(123,165,168,0.08) 0%, transparent 60%);
   }
   .trust-hero-inner { position: relative; z-index: 1; max-width: 700px; }
-  .trust-hero-tag { font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 24px; display: flex; align-items: center; gap: 14px; }
+  .trust-hero-tag { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 24px; display: flex; align-items: center; gap: 14px; }
   .trust-hero-tag::before { content: ''; width: 28px; height: 1px; background: var(--sage-soft); opacity: 0.6; }
   .trust-hero h1 { font-family: var(--display); font-size: clamp(48px, 7vw, 96px); font-weight: 300; letter-spacing: -0.025em; line-height: 0.95; color: #fff; margin-bottom: 24px; }
   .trust-hero h1 em { font-style: italic; color: var(--sage-soft); }
-  .trust-hero p { font-size: 16px; color: rgba(255,255,255,0.45); line-height: 1.9; max-width: 480px; }
+  .trust-hero p { font-size: 16px; color: rgba(255,255,255,0.68); line-height: 1.9; max-width: 480px; }
 
   /* STATS ROW */
   .stats-row {
@@ -87,8 +86,8 @@
   .stat:last-child { border-right: none; }
   .stat-num { font-family: var(--display); font-size: 52px; font-weight: 300; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
   .stat-num span { color: var(--sage); }
-  .stat-label { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .stat-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.6; margin-top: 4px; }
+  .stat-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
+  .stat-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.6; margin-top: 4px; }
 
   /* SECTIONS */
   .trust-section { border-bottom: 1px solid var(--line); }
@@ -103,7 +102,7 @@
     background: var(--cream-soft);
   }
   .trust-section-num { font-family: var(--script); font-size: 48px; color: var(--sage); opacity: 0.5; line-height: 1; }
-  .trust-section-title { font-family: var(--display); font-size: 28px; font-weight: 300; color: var(--ink); letter-spacing: -0.01em; line-height: 1.1; }
+  .trust-section-title { font-family: var(--display); font-size: 28px; font-weight: 400; color: var(--ink); letter-spacing: -0.01em; line-height: 1.1; }
   .trust-section-content { padding: 64px 56px; }
   .trust-section-content p { font-size: 15px; color: var(--ink-soft); line-height: 1.9; max-width: 560px; margin-bottom: 16px; }
   .trust-section-content p:last-of-type { margin-bottom: 0; }
@@ -117,7 +116,7 @@
   }
   .trust-list-icon { width: 20px; height: 20px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
   .trust-list-icon svg { width: 9px; height: 9px; stroke: #fff; stroke-width: 2.5; }
-  .trust-list-text { font-size: 14px; color: var(--ink-soft); line-height: 1.7; }
+  .trust-list-text { font-size: 15px; color: var(--ink-soft); line-height: 1.7; }
   .trust-list-text strong { color: var(--ink); font-weight: 500; }
 
   /* Zero returns callout */
@@ -129,8 +128,8 @@
     display: flex; align-items: center; gap: 24px;
   }
   .zero-returns-num { font-family: var(--display); font-size: 56px; font-weight: 300; color: var(--sage-soft); letter-spacing: -0.03em; line-height: 1; flex-shrink: 0; }
-  .zero-returns-text h4 { font-family: var(--display); font-size: 22px; font-weight: 300; color: #fff; margin-bottom: 6px; }
-  .zero-returns-text p { font-size: 13px; color: rgba(255,255,255,0.4); line-height: 1.7; }
+  .zero-returns-text h4 { font-family: var(--display); font-size: 22px; font-weight: 400; color: #fff; margin-bottom: 6px; }
+  .zero-returns-text p { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.7; }
 
   /* CTA */
   .trust-cta {
@@ -142,7 +141,7 @@
   .trust-cta h2 em { font-style: italic; color: var(--sage); }
   .trust-cta p { font-size: 15px; color: var(--ink-soft); max-width: 380px; margin: 0 auto 40px; line-height: 1.8; }
   .btn-group { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s ease; font-family: var(--body); font-weight: 500; border-radius: 1px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s ease; font-family: var(--body); font-weight: 500; border-radius: 1px; }
   .btn:hover { background: var(--sage); color: var(--cream); }
   .btn-primary { background: var(--sage); color: var(--cream); }
   .btn-primary:hover { background: var(--sage-deep); border-color: var(--sage-deep); }
@@ -152,7 +151,7 @@
   /* FOOTER */
   .trust-footer { padding: 40px 56px; border-top: 1px solid var(--line); background: var(--cream-soft); display: flex; justify-content: space-between; align-items: center; }
   .trust-footer-brand { font-family: var(--display); font-size: 16px; letter-spacing: 0.3em; color: var(--sage); }
-  .trust-footer a { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); text-decoration: none; transition: color 0.2s; }
+  .trust-footer a { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--stone); text-decoration: none; transition: color 0.2s; }
   .trust-footer a:hover { color: var(--sage); }
 
   .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
@@ -193,7 +192,6 @@
 <nav id="nav" class="site-nav site-nav--solid" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
@@ -437,7 +435,7 @@
 
 <!-- CTA -->
 <section class="trust-cta reveal">
-  <span style="font-size:10px;letter-spacing:0.32em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:16px;">Ready to order</span>
+  <span style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:16px;">Ready to order</span>
   <h2>Start a<br><em>conversation</em>.</h2>
   <p>Tell us what you're after. We'll come back with a quote within 24 hours.</p>
   <div class="btn-group">

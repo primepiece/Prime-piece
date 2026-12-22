@@ -40,17 +40,17 @@ export default async function handler(req, res) {
   };
 
   const html = `
-    <h2 style="font-family:sans-serif;color:#2c2a26;">New Enquiry</h2>
+    <h2 style="font-family:sans-serif;color:#141311;">New Enquiry</h2>
     <table style="font-family:sans-serif;font-size:14px;line-height:2;color:#444;">
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Name</td><td>${e.name}</td></tr>
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Email</td><td><a href="mailto:${e.email}">${e.email}</a></td></tr>
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Phone</td><td>${e.phone ? `<a href="tel:${e.phone.replace(/[^\d+]/g, '')}">${e.phone}</a>` : 'Not given'}</td></tr>
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Piece</td><td>${e.piece}</td></tr>
-      ${stone ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Stone</td><td>${e.stone}</td></tr>` : ''}
-      ${notes ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Notes</td><td>${e.notes}</td></tr>` : ''}
-      <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;">Photo</td><td>${photoStatus}</td></tr>
+      <tr><td style="padding-right:16px;color:#141311;font-weight:600;">Name</td><td>${e.name}</td></tr>
+      <tr><td style="padding-right:16px;color:#141311;font-weight:600;">Email</td><td><a href="mailto:${e.email}">${e.email}</a></td></tr>
+      <tr><td style="padding-right:16px;color:#141311;font-weight:600;">Phone</td><td>${e.phone ? `<a href="tel:${e.phone.replace(/[^\d+]/g, '')}">${e.phone}</a>` : 'Not given'}</td></tr>
+      <tr><td style="padding-right:16px;color:#141311;font-weight:600;">Piece</td><td>${e.piece}</td></tr>
+      ${stone ? `<tr><td style="padding-right:16px;color:#141311;font-weight:600;">Stone</td><td>${e.stone}</td></tr>` : ''}
+      ${notes ? `<tr><td style="padding-right:16px;color:#141311;font-weight:600;">Notes</td><td>${e.notes}</td></tr>` : ''}
+      <tr><td style="padding-right:16px;color:#141311;font-weight:600;">Photo</td><td>${photoStatus}</td></tr>
     </table>
-    <p style="font-family:sans-serif;font-size:12px;color:#999;margin-top:24px;">Reply directly to this email to respond to ${e.name}.</p>
+    <p style="font-family:sans-serif;font-size:12px;color:#6A6358;margin-top:24px;">Reply directly to this email to respond to ${e.name}.</p>
   `;
 
   try {
@@ -78,17 +78,17 @@ export default async function handler(req, res) {
 
     // Auto-reply to customer
     const replyHtml = `
-      <div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#2c2a26;">
-        <div style="background:#2c2a26;padding:28px 32px;margin-bottom:24px;">
-          <div style="color:#C9A96E;font-size:11px;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:4px;">Prime Piece</div>
+      <div style="font-family:sans-serif;max-width:520px;margin:0 auto;color:#141311;">
+        <div style="background:#141311;padding:28px 32px;margin-bottom:24px;">
+          <div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:0.32em;color:#F5F1EA;margin-bottom:12px;">PRIME PIECE</div>
           <div style="color:#fff;font-size:22px;font-weight:300;letter-spacing:0.04em;">Thanks, ${e.name}.</div>
         </div>
         <div style="padding:0 32px 32px;">
           <p style="font-size:14px;line-height:1.75;color:#444;margin-bottom:18px;">Your message has come through — James will be in touch personally within 24 hours.</p>
           <p style="font-size:14px;line-height:1.75;color:#444;margin-bottom:18px;">In the meantime, take a look at the full gallery to see more of the collection:</p>
-          <a href="https://www.primepiece.co.nz/gallery.html" style="display:inline-block;padding:12px 24px;background:#7BA5A8;color:#fff;text-decoration:none;font-size:11px;letter-spacing:0.22em;text-transform:uppercase;border-radius:1px;margin-bottom:28px;">View the Gallery →</a>
-          <p style="font-size:13px;color:#888;line-height:1.6;border-top:1px solid #eee;padding-top:20px;margin-top:8px;">For anything urgent, text James directly: <a href="tel:0211466990" style="color:#7BA5A8;">021 146 6990</a><br>Or reply to this email — it goes straight to him.</p>
-          <p style="font-size:12px;color:#bbb;margin-top:16px;">Prime Piece · Wairau Valley, Auckland NZ · <a href="https://www.primepiece.co.nz" style="color:#bbb;">primepiece.co.nz</a></p>
+          <a href="https://www.primepiece.co.nz/gallery.html" style="display:inline-block;padding:12px 24px;background:#141311;color:#fff;text-decoration:none;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;border-radius:1px;margin-bottom:28px;">View the Gallery →</a>
+          <p style="font-size:13px;color:#6A6358;line-height:1.6;border-top:1px solid #eee;padding-top:20px;margin-top:8px;">For anything urgent, text James directly: <a href="tel:0211466990" style="color:#141311;">021 146 6990</a><br>Or reply to this email — it goes straight to him.</p>
+          <p style="font-size:12px;color:#6A6358;margin-top:16px;">Prime Piece · Wairau Valley, Auckland NZ · <a href="https://www.primepiece.co.nz" style="color:#6A6358;">primepiece.co.nz</a></p>
         </div>
       </div>
     `;

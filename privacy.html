@@ -11,30 +11,27 @@
 <meta name="robots" content="noindex">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-S14SLX5T16"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-S14SLX5T16');</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter+Tight:wght@300;400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter+Tight:wght@300;400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter+Tight:wght@300;400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-  :root { --cream:#F5F1EA; --cream-soft:#EBE5DA; --ink:#2C2A26; --ink-soft:#554F45; --sage:#7BA5A8; --stone:#8A8275; --line:rgba(44,42,38,0.12); --gold:#C9A96E; }
+  :root { --cream:#F5F1EA; --cream-soft:#EBE5DA; --ink:#2C2A26; --ink-soft:#554F45; --sage:#7BA5A8; --stone:#6A6358; --line:rgba(44,42,38,0.12); --gold:#141311; }
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--cream); color:var(--ink); font-family:'Inter Tight',sans-serif; font-weight:300; line-height:1.7; }
+  body { background:var(--cream); color:var(--ink); font-family:'Inter Tight',sans-serif; font-weight:400; line-height:1.7; }
   nav { display:flex; align-items:center; justify-content:space-between; padding:20px 40px; border-bottom:1px solid var(--line); background:var(--cream); }
   .nav-brand { font-family:'Cormorant Garamond',serif; font-size:18px; letter-spacing:0.3em; color:var(--sage); text-decoration:none; }
-  .nav-back { font-size:12px; letter-spacing:0.15em; text-transform:uppercase; color:var(--stone); text-decoration:none; }
+  .nav-back { font-size:13px; letter-spacing:0.1em; text-transform:uppercase; color:var(--stone); text-decoration:none; }
   .nav-back:hover { color:var(--sage); }
   main { max-width:720px; margin:0 auto; padding:64px 32px 96px; }
   h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(28px,4vw,42px); font-weight:300; color:var(--ink); margin-bottom:8px; }
-  .updated { font-size:12px; color:var(--stone); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:48px; }
-  h2 { font-size:13px; letter-spacing:0.2em; text-transform:uppercase; color:var(--sage); font-weight:500; margin:40px 0 14px; }
-  p { font-size:14px; color:var(--ink-soft); margin-bottom:14px; }
+  .updated { font-size:13px; color:var(--stone); letter-spacing:0.1em; text-transform:uppercase; margin-bottom:48px; }
+  h2 { font-size:14px; letter-spacing:0.1em; text-transform:uppercase; color:var(--sage); font-weight:500; margin:40px 0 14px; }
+  p { font-size:15px; color:var(--ink-soft); margin-bottom:14px; }
   ul { padding-left:20px; margin-bottom:14px; }
-  ul li { font-size:14px; color:var(--ink-soft); margin-bottom:6px; }
+  ul li { font-size:15px; color:var(--ink-soft); margin-bottom:6px; }
   a { color:var(--sage); }
-  footer { padding:40px; border-top:1px solid var(--line); text-align:center; font-size:12px; color:var(--stone); }
+  footer { padding:40px; border-top:1px solid var(--line); text-align:center; font-size:13px; color:var(--stone); }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Dancing+Script:wght@400&family=Inter+Tight:wght@400;500&display=swap">
 <link rel="stylesheet" href="site-nav.css">
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -45,7 +42,6 @@
 <nav id="nav" class="site-nav site-nav--solid site-nav--inflow" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>

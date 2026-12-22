@@ -1,12 +1,17 @@
+import { escapeHtml } from '../lib/vouchers.js';
+import { handleUnsubscribe, unsubscribeHeaders, unsubscribeUrl } from '../lib/unsubscribe.js';
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
   if (req.method === 'OPTIONS') return res.status(200).end();
+  // /api/subscribe?unsubscribe=… — the link in our marketing emails (lib/unsubscribe.js).
+  if (req.query && req.query.unsubscribe !== undefined) return handleUnsubscribe(req, res);
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const { email, name, source, ref } = req.body;
-  if (!email) return res.status(400).json({ error: 'Email required' });
+  if (typeof email !== 'string' || !/^[^\s@<>"]+@[^\s@<>"]+$/.test(email.trim())) return res.status(400).json({ error: 'Email required' });
 
   // Every real signup form on the site passes an explicit source (see the
   // fetch('/api/subscribe') calls across index.html, boards.html, cart.js,
@@ -27,7 +32,7 @@ export default async function handler(req, res) {
   const klaviyoKey = process.env.KLAVIYO_API_KEY;
   const listId = process.env.KLAVIYO_LIST_ID;
   const resendKey = process.env.RESEND_API_KEY;
-  const firstName = (name || '').split(' ')[0] || 'there';
+  const firstName = escapeHtml(String(name || '').split(' ')[0]) || 'there';
   const isBasinWaitlist = source === 'basin-collection-teaser';
   const isReleaseWaitlist = source === 'christmas-release';
   const isCartDrawer = source === 'Cart Drawer';
@@ -100,15 +105,15 @@ export default async function handler(req, res) {
           subject: `New subscriber — ${email}${isBasinWaitlist ? ' · Basin Waitlist' : ''}${isReleaseWaitlist ? ' · Christmas Release first look' : ''}`,
           html: `
             <div style="font-family:sans-serif;font-size:14px;line-height:2;color:#444;max-width:480px;">
-              <div style="background:#2c2a26;padding:20px 28px;margin-bottom:24px;">
-                <div style="color:#C9A96E;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:4px;">Prime Piece — New Subscriber</div>
-                <div style="color:#fff;font-size:18px;font-weight:300;">${email}</div>
+              <div style="background:#141311;padding:20px 28px;margin-bottom:24px;">
+                <div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:0.32em;color:#F5F1EA;margin-bottom:12px;">PRIME PIECE</div><div style="color:#CFC8BB;font-size:13px;">New Subscriber</div>
+                <div style="color:#fff;font-size:18px;font-weight:300;">${escapeHtml(email)}</div>
               </div>
               <table style="font-size:14px;line-height:2;color:#444;width:100%;">
-                <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;white-space:nowrap;">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
-                ${name ? `<tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;white-space:nowrap;">Name</td><td>${name}</td></tr>` : ''}
-                <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;white-space:nowrap;">Source</td><td>${source}</td></tr>
-                <tr><td style="padding-right:16px;color:#7BA5A8;font-weight:600;white-space:nowrap;">Klaviyo</td><td>${klaviyoOk ? 'Added ✓' : 'Not added — check KLAVIYO_API_KEY / KLAVIYO_LIST_ID'}</td></tr>
+                <tr><td style="padding-right:16px;color:#141311;font-weight:600;white-space:nowrap;">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
+                ${name ? `<tr><td style="padding-right:16px;color:#141311;font-weight:600;white-space:nowrap;">Name</td><td>${escapeHtml(name)}</td></tr>` : ''}
+                <tr><td style="padding-right:16px;color:#141311;font-weight:600;white-space:nowrap;">Source</td><td>${source}</td></tr>
+                <tr><td style="padding-right:16px;color:#141311;font-weight:600;white-space:nowrap;">Klaviyo</td><td>${klaviyoOk ? 'Added ✓' : 'Not added — check KLAVIYO_API_KEY / KLAVIYO_LIST_ID'}</td></tr>
               </table>
             </div>`,
         }),
@@ -126,15 +131,14 @@ export default async function handler(req, res) {
     const emailHeader = `
       <tr>
         <td style="padding-bottom:40px;border-bottom:1px solid rgba(44,42,38,0.12);">
-          <p style="margin:0;font-size:11px;letter-spacing:0.32em;text-transform:uppercase;font-weight:500;color:#2C2A26;">PRIME PIECE</p>
-          <p style="margin:4px 0 0;font-size:10px;letter-spacing:0.15em;color:#8A8275;font-style:italic;">one of one.</p>
+          <p style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:0.32em;color:#141311;">PRIME PIECE</p>
         </td>
       </tr>`;
     const emailFooter = `
       <tr>
         <td style="padding-top:32px;">
-          <p style="margin:0 0 4px;font-size:11px;color:#8A8275;line-height:1.7;">Prime Piece, Auckland</p>
-          <p style="margin:0;font-size:11px;color:#8A8275;line-height:1.7;"><a href="https://primepiece.co.nz" style="color:#8A8275;text-decoration:none;">primepiece.co.nz</a></p>
+          <p style="margin:0 0 4px;font-size:12px;color:#6A6358;line-height:1.7;">Prime Piece, Auckland</p>
+          <p style="margin:0;font-size:12px;color:#6A6358;line-height:1.7;"><a href="https://primepiece.co.nz" style="color:#6A6358;">primepiece.co.nz</a> &middot; <a href="${unsubscribeUrl(email)}" style="color:#6A6358;">Unsubscribe</a></p>
         </td>
       </tr>`;
 
@@ -149,13 +153,13 @@ export default async function handler(req, res) {
 <table border="0" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;" width="560">
 ${emailHeader}
 <tr><td style="padding:40px 0 24px;">
-  <p style="margin:0 0 12px;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:#7BA5A8;font-weight:500;">Christmas Release 2026</p>
-  <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:400;color:#2C2A26;line-height:1.2;">You're on the list, ${firstName}.</h1>
+  <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:#141311;font-weight:500;">Christmas Release 2026</p>
+  <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:400;color:#141311;line-height:1.2;">You're on the list, ${firstName}.</h1>
   <p style="margin:16px 0 0;font-size:14px;line-height:1.8;color:#554F45;">Three natural stone grazing boards — burgundy red, deep green, and white with grey veining. One of each, never repeated.</p>
   <p style="margin:16px 0 0;font-size:14px;line-height:1.8;color:#554F45;">They go on sale <strong>Sunday 15 November at 7pm</strong>. You'll get the link on <strong>Saturday 14 November at 7pm</strong>, 24 hours before anyone else.</p>
 </td></tr>
 <tr><td style="padding-bottom:40px;border-bottom:1px solid rgba(44,42,38,0.12);">
-  <p style="margin:0;font-size:13px;line-height:1.9;color:#554F45;">Each board is cut and finished by hand in our Wairau Valley workshop. Questions? Reply to this email or call James on <a href="tel:0211466990" style="color:#7BA5A8;text-decoration:none;">021 146 6990</a>.</p>
+  <p style="margin:0;font-size:13px;line-height:1.9;color:#554F45;">Each board is cut and finished by hand in our Wairau Valley workshop. Questions? Reply to this email or call James on <a href="tel:0211466990" style="color:#141311;text-decoration:none;">021 146 6990</a>.</p>
 </td></tr>
 ${emailFooter}
 </table>
@@ -172,12 +176,12 @@ ${emailFooter}
 <table border="0" cellpadding="0" cellspacing="0" style="max-width:560px;width:100%;" width="560">
 ${emailHeader}
 <tr><td style="padding:40px 0 24px;">
-  <p style="margin:0 0 12px;font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:#7BA5A8;font-weight:500;">Basin waitlist</p>
-  <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:400;color:#2C2A26;line-height:1.2;">You're on the list, ${firstName}.</h1>
+  <p style="margin:0 0 12px;font-size:12px;letter-spacing:0.32em;text-transform:uppercase;color:#141311;font-weight:500;">Basin waitlist</p>
+  <h1 style="margin:0;font-family:Georgia,'Times New Roman',serif;font-size:32px;font-weight:400;color:#141311;line-height:1.2;">You're on the list, ${firstName}.</h1>
   <p style="margin:16px 0 0;font-size:14px;line-height:1.8;color:#554F45;">Our natural stone vessel basin collection launches on <strong>14 September 2026</strong>. You'll hear from us first — before anyone else gets access.</p>
 </td></tr>
 <tr><td style="padding-bottom:40px;border-bottom:1px solid rgba(44,42,38,0.12);">
-  <p style="margin:0;font-size:13px;line-height:1.9;color:#554F45;">Each basin is handcrafted in Auckland from a unique piece of natural stone — marble, onyx and travertine. Made to order, 6–8 week lead time. Questions before launch? Reply to this email or call James directly on <a href="tel:0211466990" style="color:#7BA5A8;text-decoration:none;">021 146 6990</a>.</p>
+  <p style="margin:0;font-size:13px;line-height:1.9;color:#554F45;">Each basin is natural stone, internationally sourced: marble, onyx and travertine. Made to order, 6–8 week lead time. Questions before launch? Reply to this email or call James directly on <a href="tel:0211466990" style="color:#141311;text-decoration:none;">021 146 6990</a>.</p>
 </td></tr>
 ${emailFooter}
 </table>
@@ -189,7 +193,7 @@ ${emailFooter}
       bcc: ['james@primepiece.co.nz'],
       reply_to: 'james@primepiece.co.nz',
       subject: 'You\u2019re on the list',
-      html: welcomeEmailHtml(),
+      html: welcomeEmailHtml(unsubscribeUrl(email)),
     };
 
     // Awaited, not fire-and-forget: on Vercel the function can be frozen as
@@ -201,7 +205,7 @@ ${emailFooter}
         const confirmRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${resendKey}` },
-          body: JSON.stringify(emailPayload),
+          body: JSON.stringify({ ...emailPayload, headers: unsubscribeHeaders(email) }),
         });
         if (!confirmRes.ok) console.error('Confirmation email error:', JSON.stringify(await confirmRes.json().catch(() => ({}))));
       } catch (err) {
@@ -221,27 +225,27 @@ ${emailFooter}
 }
 
 // The welcome email: early access to new work, no discount. Nothing the visitor typed goes into it.
-export function welcomeEmailHtml() {
+export function welcomeEmailHtml(unsubscribe) {
   const site = 'https://www.primepiece.co.nz';
   const sans = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
   const text = `${sans}font-size:16px;line-height:1.65;color:#4B463E;`;
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You&rsquo;re on the list</title></head>
 <body style="margin:0;padding:0;background:#F5F1EA;">
-<div style="display:none;max-height:0;overflow:hidden;">New collections and one-of-one pieces, before they&rsquo;re announced.</div>
+<div style="display:none;max-height:0;overflow:hidden;">New pieces and collections, before they&rsquo;re announced.</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F1EA;"><tr><td align="center" style="padding:36px 20px 44px;">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
   <tr><td style="padding-bottom:28px;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:0.32em;color:#141311;">PRIME PIECE</td></tr>
   <tr><td style="line-height:0;"><img src="${site}/home/email-lunar.jpg" width="560" alt="Lunar River, a solid marble bedside table" style="display:block;width:100%;height:auto;border:0;"></td></tr>
   <tr><td style="padding:34px 0 0;">
     <h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:36px;line-height:1.12;font-weight:400;color:#141311;">You&rsquo;ll see it first.</h1>
-    <p style="margin:0 0 16px;${text}">Thank you for joining us. When we finish a new piece or open a new collection, you&rsquo;ll hear about it before it&rsquo;s announced.</p>
-    <p style="margin:0 0 28px;${text}">Most of what we make exists once. Each piece begins with a single slab, chosen for its movement, and when it&rsquo;s gone it isn&rsquo;t repeated.</p>
+    <p style="margin:0 0 16px;${text}">Thank you for joining us. When there&rsquo;s a new piece or a new collection, you&rsquo;ll hear about it before it&rsquo;s announced.</p>
+    <p style="margin:0 0 28px;${text}">Our tables, plinths and boards are made in Auckland. Our basins are natural stone, sourced from overseas. No two pieces of stone carry the same veining, so no two pieces are identical.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#141311;"><a href="${site}/gallery.html" style="display:inline-block;padding:17px 30px;${sans}font-size:15px;color:#F5F1EA;text-decoration:none;">Explore the collection</a></td></tr></table>
     <p style="margin:30px 0 0;${text}">If you have a room in mind already, reply to this email. It comes straight to me.</p>
     <p style="margin:18px 0 0;${text}">James Hopwood<br>Founder, Prime Piece</p>
   </td></tr>
-  <tr><td style="padding-top:36px;"><div style="border-top:1px solid #D5CEC1;padding-top:18px;${sans}font-size:13px;line-height:1.7;color:#6A6358;">Prime Piece, 209B Archers Road, Wairau Valley, Auckland<br>You&rsquo;re receiving this because you signed up at primepiece.co.nz. To stop, reply with &ldquo;unsubscribe&rdquo;.</div></td></tr>
+  <tr><td style="padding-top:36px;"><div style="border-top:1px solid #D5CEC1;padding-top:18px;${sans}font-size:13px;line-height:1.7;color:#6A6358;">Prime Piece, 209B Archers Road, Wairau Valley, Auckland<br>You&rsquo;re receiving this because you signed up at primepiece.co.nz. <a href="${unsubscribe}" style="color:#6A6358;">Unsubscribe</a></div></td></tr>
 </table></td></tr></table>
 </body></html>`;
 }

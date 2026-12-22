@@ -109,11 +109,9 @@
   ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -124,7 +122,7 @@
     --sage-soft: #A8C3C5;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
+    --stone: #6A6358;
     --line: rgba(44,42,38,0.12);
     --line-inv: rgba(255,255,255,0.08);
   }
@@ -135,7 +133,7 @@
     background: var(--cream);
     color: var(--ink);
     font-family: 'Inter Tight', sans-serif;
-    font-weight: 300;
+    font-weight: 400;
     line-height: 1.5;
     overflow-x: hidden;
   }
@@ -146,19 +144,18 @@
     display: flex; justify-content: space-between; align-items: center;
     z-index: 100;
     background: rgba(245,241,234,0.96);
-    backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--line);
   }
   .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
   .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.35em; color: var(--sage); }
-  .logo-sub { font-family: 'Dancing Script', cursive; font-size: 11px; color: var(--sage); margin-top: 2px; }
+  .logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--sage); margin-top: 2px; }
   .nav-links { display: flex; gap: 36px; list-style: none; align-items: center; }
-  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover, .nav-links .nav-active { color: var(--sage); }
   .nav-ig { display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); color: var(--ink-soft); text-decoration: none; transition: all 0.2s; flex-shrink: 0; }
   .nav-ig:hover { border-color: var(--sage); color: var(--sage); }
   .nav-ig svg { width: 15px; height: 15px; }
-  .stock-warn { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; color: #c97a3a; margin-top: 5px; }
+  .stock-warn { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: #8A4A17; margin-top: 5px; }
 
   .page-hero {
     padding: 140px 56px 80px;
@@ -170,7 +167,7 @@
   }
   .hero-left { max-width: 560px; }
   .eyebrow {
-    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--sage); font-weight: 500; margin-bottom: 18px;
     display: flex; align-items: center; gap: 12px;
   }
@@ -184,7 +181,7 @@
   .hero-desc { font-size: 15px; line-height: 1.8; color: var(--ink-soft); max-width: 420px; }
   .hero-right { text-align: right; flex-shrink: 0; }
   .hero-stat { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; color: var(--sage); line-height: 1; }
-  .hero-stat-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-top: 4px; }
+  .hero-stat-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-top: 4px; }
 
   .filter-bar {
     padding: 20px 56px;
@@ -192,10 +189,10 @@
     display: flex; align-items: center; gap: 8px;
     background: var(--cream-soft); flex-wrap: wrap;
   }
-  .filter-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-right: 8px; }
+  .filter-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-right: 8px; }
   .filter-btn {
     padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px;
-    font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.1em;
+    font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.1em;
     color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s; font-weight: 400;
   }
   .filter-btn:hover { border-color: var(--sage); color: var(--sage); }
@@ -236,7 +233,7 @@
   .board-badge {
     position: absolute; top: 16px; left: 16px;
     padding: 4px 10px; background: var(--sage); color: white;
-    font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; border-radius: 1px;
   }
 
@@ -244,9 +241,8 @@
     position: absolute; bottom: 0; left: 0; right: 0;
     padding: 14px;
     background: rgba(44,42,38,0.82);
-    backdrop-filter: blur(6px);
     font-family: 'Inter Tight', sans-serif;
-    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: white; text-align: center; font-weight: 500;
     opacity: 0; transform: translateY(100%);
     transition: opacity 0.3s, transform 0.3s;
@@ -260,33 +256,33 @@
   }
   .board-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 26px; font-weight: 300; color: var(--ink);
+    font-size: 26px; font-weight: 400; color: var(--ink);
     margin-bottom: 4px; letter-spacing: -0.01em;
   }
   .board-stone {
-    font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--stone); font-weight: 500; margin-bottom: 10px;
   }
-  .board-dims { font-size: 12px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.6; }
+  .board-dims { font-size: 13px; color: var(--ink-soft); margin-bottom: 12px; line-height: 1.6; }
   .pair-offer { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 14px 56px 0; padding: 14px 18px; background: var(--cream-soft, #EBE5DA); border: 1px solid var(--line); border-radius: 1px; }
-  .pair-offer-tag { font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: white; background: var(--sage); padding: 4px 10px; border-radius: 99px; }
-  .pair-offer-text { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .pair-offer-tag { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: white; background: var(--sage); padding: 4px 10px; border-radius: 99px; }
+  .pair-offer-text { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
   .pair-offer-text strong { color: var(--ink); font-weight: 600; }
   @media (max-width: 768px) { .pair-offer { margin: 12px 16px 0; } }
   .custom-cta-banner { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 10px 56px 0; padding: 14px 18px; background: var(--cream-soft, #EBE5DA); border: 1px solid var(--line); border-radius: 1px; }
-  .custom-cta-tag { font-size: 9px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 600; color: white; background: var(--sage); padding: 4px 10px; border-radius: 99px; }
-  .custom-cta-text { font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .custom-cta-tag { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; color: white; background: var(--sage); padding: 4px 10px; border-radius: 99px; }
+  .custom-cta-text { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
   .custom-cta-text a { color: var(--ink); font-weight: 600; }
   @media (max-width: 768px) { .custom-cta-banner { margin: 10px 16px 0; } }
   .board-price { font-size: 15px; color: var(--sage-deep); font-weight: 400; margin-bottom: 16px; }
-  .board-price s { color: var(--stone); font-size: 12px; margin-right: 6px; }
-  .board-price .save-pill { display: inline-block; background: #fff3d6; color: #b8800a; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
-  .sale-tag { position: absolute; top: 16px; right: 16px; background: #b8800a; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 2px; font-family: 'Inter Tight', sans-serif; }
+  .board-price s { color: var(--stone); font-size: 13px; margin-right: 6px; }
+  .board-price .save-pill { display: inline-block; background: #fff3d6; color: #141311; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: middle; }
+  .sale-tag { position: absolute; top: 16px; right: 16px; background: #141311; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; padding: 4px 8px; border-radius: 2px; font-family: 'Inter Tight', sans-serif; }
   .board-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .board-type { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--stone); }
+  .board-type { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
   .enquire-btn {
     display: inline-flex; align-items: center; gap: 8px;
-    padding: 10px 20px; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase;
+    padding: 10px 20px; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     text-decoration: none; border: 1px solid var(--sage); color: var(--sage);
     background: transparent; cursor: pointer; transition: all 0.3s;
     font-family: 'Inter Tight', sans-serif; font-weight: 500; border-radius: 1px;
@@ -299,7 +295,6 @@
   .modal-overlay {
     position: fixed; inset: 0;
     background: rgba(44,42,38,0.85);
-    backdrop-filter: blur(12px);
     z-index: 200; display: none;
     align-items: center; justify-content: center; padding: 20px;
   }
@@ -330,7 +325,7 @@
   .modal-stone-tag {
     position: absolute; top: 20px; left: 20px;
     padding: 5px 12px; background: var(--sage); color: white;
-    font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; border-radius: 1px;
   }
 
@@ -353,7 +348,7 @@
   .modal-close:hover { background: white; color: var(--ink); }
 
   .modal-eyebrow {
-    font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--sage); font-weight: 500; margin-bottom: 10px;
   }
 
@@ -364,7 +359,7 @@
   }
 
   .modal-stone {
-    font-size: 12px; color: var(--ink-soft); margin-bottom: 32px;
+    font-size: 13px; color: var(--ink-soft); margin-bottom: 32px;
   }
 
   .modal-divider { height: 1px; background: var(--line); margin-bottom: 24px; }
@@ -375,7 +370,7 @@
     gap: 16px;
   }
   .detail-label {
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     color: var(--stone); font-weight: 500; flex-shrink: 0;
   }
   .detail-val {
@@ -384,26 +379,26 @@
   }
 
   .modal-note {
-    font-size: 12px; color: var(--stone); line-height: 1.7;
+    font-size: 13px; color: var(--stone); line-height: 1.7;
     margin: 24px 0; font-style: italic;
   }
 
   .modal-actions { display: flex; flex-direction: column; gap: 10px; margin-top: auto; padding-top: 24px; }
   .modal-crosssell { margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(44,42,38,0.1); }
-  .modal-crosssell-title { font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: 12px; }
+  .modal-crosssell-title { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 600; margin-bottom: 12px; }
   .modal-crosssell-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .modal-crosssell-item { text-decoration: none; display: block; }
   .modal-crosssell-img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 2px; display: block; margin-bottom: 6px; transition: opacity 0.2s; }
   .modal-crosssell-item:hover .modal-crosssell-img { opacity: 0.82; }
-  .modal-crosssell-name { font-size: 11.5px; color: var(--ink); font-weight: 500; line-height: 1.3; }
-  .modal-crosssell-price { font-size: 10.5px; color: var(--stone); margin-top: 1px; }
+  .modal-crosssell-name { font-size: 13px; color: var(--ink); font-weight: 500; line-height: 1.3; }
+  .modal-crosssell-price { font-size: 12px; color: var(--stone); margin-top: 1px; }
 
   .modal-btn-primary {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     padding: 17px; background: var(--ink); color: white;
     border: none; border-radius: 1px;
     font-family: 'Inter Tight', sans-serif;
-    font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
     font-weight: 600; cursor: pointer; transition: background 0.2s; text-decoration: none;
   }
   .modal-btn-primary:hover { background: #1a1814; }
@@ -411,9 +406,9 @@
   /* Mobile sticky cart bar */
   .modal-sticky-bar { display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 400; background: var(--cream); border-top: 1px solid var(--line); padding: 12px 16px; gap: 10px; align-items: center; box-shadow: 0 -4px 20px rgba(44,42,38,0.12); }
   .msb-name { flex: 1; }
-  .msb-name strong { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 300; display: block; line-height: 1.1; }
-  .msb-name span { font-size: 11px; color: var(--stone); }
-  .msb-btn { background: var(--sage); color: white; border: none; border-radius: 1px; padding: 14px 20px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+  .msb-name strong { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; display: block; line-height: 1.1; }
+  .msb-name span { font-size: 12px; color: var(--stone); }
+  .msb-btn { background: var(--sage); color: white; border: none; border-radius: 1px; padding: 14px 20px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
   @media (max-width: 768px) { .modal-sticky-bar { display: flex; } }
 
   .modal-btn-ghost {
@@ -421,7 +416,7 @@
     padding: 14px; background: transparent; color: var(--sage);
     border: 1px solid var(--sage); border-radius: 1px;
     font-family: 'Inter Tight', sans-serif;
-    font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none;
   }
   .modal-btn-ghost:hover { background: var(--sage); color: white; }
@@ -437,13 +432,13 @@
     color: white; line-height: 1.1;
   }
   .cta-strip h2 em { font-style: italic; color: var(--sage-soft); }
-  .cta-strip p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 360px; margin-top: 12px; }
+  .cta-strip p { font-size: 15px; color: rgba(255,255,255,0.68); line-height: 1.7; max-width: 360px; margin-top: 12px; }
   .cta-btn {
     display: inline-flex; align-items: center; gap: 10px;
     padding: 14px 28px; border: 1px solid var(--sage-soft); color: var(--sage-soft);
     background: transparent; text-decoration: none;
     font-family: 'Inter Tight', sans-serif;
-    font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
     font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0;
   }
   .cta-btn:hover { background: var(--sage-soft); color: var(--ink); }
@@ -451,22 +446,22 @@
   footer { padding: 48px 56px 28px; background: var(--cream-soft); border-top: 1px solid var(--line); }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
   .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3em; color: var(--sage); margin-bottom: 4px; }
-  .footer-brand-sub { font-family: 'Dancing Script', cursive; font-size: 13px; color: var(--sage); margin-bottom: 12px; }
+  .footer-brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--sage); margin-bottom: 12px; }
   .footer-brand-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 260px; }
-  .footer-col h4 { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
-  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13px; margin-bottom: 9px; transition: color 0.2s; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
+  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 14px; margin-bottom: 9px; transition: color 0.2s; }
   .footer-col a:hover { color: var(--sage); }
-  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 11px; color: var(--stone); letter-spacing: 0.1em; }
+  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--stone); letter-spacing: 0.1em; }
   .footer-newsletter { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
-  .footer-newsletter-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
+  .footer-newsletter-text { font-size: 15px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
   .footer-newsletter-text strong { color: var(--ink); font-weight: 500; }
   .footer-newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
-  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 13px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
+  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 14px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
   .footer-newsletter-input:focus { border-color: var(--sage); }
-  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
+  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
   .footer-newsletter-btn:hover { background: var(--sage-deep); }
   .footer-newsletter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .footer-newsletter-msg { font-size: 12px; margin-top: 10px; display: none; }
+  .footer-newsletter-msg { font-size: 13px; margin-top: 10px; display: none; }
   @media (max-width: 768px) {
     .footer-newsletter { flex-direction: column; align-items: flex-start; }
     .footer-newsletter-form { width: 100%; }
@@ -477,7 +472,7 @@
   .reveal.in { opacity: 1; transform: translateY(0); }
 
   .seo-blurb { padding: 40px 56px; border-top: 1px solid var(--line); background: var(--cream-soft); }
-  .seo-blurb p { font-size: 12px; color: var(--stone); line-height: 1.9; max-width: 960px; }
+  .seo-blurb p { font-size: 13px; color: var(--stone); line-height: 1.9; max-width: 960px; }
 
   @media (max-width: 900px) {
     .modal { grid-template-columns: 1fr; }
@@ -494,7 +489,7 @@
     .mobile-menu { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 190; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
     .mobile-menu.open { display: flex; }
     .mobile-menu a { font-family: var(--display); font-size: 36px; font-weight: 300; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; }
-    .mobile-menu .mobile-shop-btn { font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
+    .mobile-menu .mobile-shop-btn { font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
     .page-hero { padding: 110px 24px 60px; flex-direction: column; align-items: flex-start; }
     .filter-bar { padding: 16px 24px; }
     .seo-blurb { padding: 28px 24px; }
@@ -520,7 +515,6 @@
 <nav id="nav" class="site-nav site-nav--solid" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html">Shop</a></li>
@@ -570,7 +564,7 @@
   </div>
   <div class="hero-right reveal">
     <div class="hero-stat">22</div>
-    <div class="hero-stat-label">Pieces available</div>
+    <div class="hero-stat-label">Pieces in the collection</div>
   </div>
 </section>
 
@@ -599,7 +593,7 @@
   <span class="custom-cta-text">Don't see the one? We take custom commissions in any stone — your size, your space. <a href="commissions.html">See past work →</a></span>
 </div>
 
-<p style="margin:0;padding:10px 56px 18px;font-size:12px;color:var(--ink-soft);font-style:italic;font-family:var(--body);line-height:1.6;">Every piece is cut from natural stone — colour, veining and character will vary slightly from the photos, making each one entirely unique.</p>
+<p style="margin:0;padding:10px 56px 18px;font-size:13px;color:var(--ink-soft);font-style:italic;font-family:var(--body);line-height:1.6;">Every piece is cut from natural stone — colour, veining and character will vary slightly from the photos, making each one entirely unique.</p>
 
 <div class="boards-grid" id="boards-grid">
 
@@ -794,7 +788,7 @@
       <div class="board-dims">L: 300mm × W: 200mm × D: 20mm<br>With carved handle</div>
       <div class="board-foot">
         <span class="board-type">Serving Board</span>
-        <span style="font-size:12px;color:var(--stone)">NZD $150 — Sold</span>
+        <span style="font-size:13px;color:var(--stone)">NZD $150 — Sold</span>
       </div>
     </div>
   </div>
@@ -811,7 +805,7 @@
       <div class="board-dims">L: 300mm × W: 200mm × D: 20mm<br>With carved handle</div>
       <div class="board-foot">
         <span class="board-type">Serving Board</span>
-        <span style="font-size:12px;color:var(--stone)">NZD $150 — Sold</span>
+        <span style="font-size:13px;color:var(--stone)">NZD $150 — Sold</span>
       </div>
     </div>
   </div>
@@ -1404,28 +1398,28 @@
   <div>
     <h2>Don't see what<br>you're looking <em>for?</em></h2>
     <p>Every board can be made to order in any stone from our collection. Choose your material, sizing, and finish.</p>
-    <a href="trade.html" style="display:inline-block;margin-top:14px;font-size:11px;letter-spacing:0.02em;color:var(--sage-soft);text-decoration:underline;text-underline-offset:3px;">Trade or designer? Get project pricing →</a>
+    <a href="trade.html" style="display:inline-block;margin-top:14px;font-size:12px;letter-spacing:0.02em;color:var(--sage-soft);text-decoration:underline;text-underline-offset:3px;">Trade or designer? Get project pricing →</a>
   </div>
   <button onclick="openEnquireModal('Custom Board Enquiry')" class="cta-btn" style="cursor:pointer;border:none;font-family:inherit;">Commission a Custom Board →</button>
 </div>
 
 <section style="padding:48px 56px;border-top:1px solid var(--line);background:var(--cream);" aria-label="Customer reviews">
   <div style="display:flex;align-items:center;gap:10px;margin-bottom:28px;">
-    <span style="color:#C9A96E;font-size:15px;letter-spacing:3px;">★★★★★</span>
-    <span style="font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--stone);">22 Five-Star Google Reviews</span>
+    <span style="color:#141311;font-size:15px;letter-spacing:3px;">★★★★★</span>
+    <span style="font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--stone);">22 Five-Star Google Reviews</span>
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;">
     <blockquote style="margin:0;padding:20px;background:var(--cream-soft);border-left:2px solid var(--sage);">
-      <p style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-bottom:10px;">"Ordered custom pieces and could not be happier. James hand delivered and put them exactly into place. 15/10."</p>
-      <cite style="font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--stone);font-style:normal;">— Simone P., Auckland</cite>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;margin-bottom:10px;">"Ordered custom pieces and could not be happier. James hand delivered and put them exactly into place. 15/10."</p>
+      <cite style="font-size:12px;letter-spacing:0.10em;text-transform:uppercase;color:var(--stone);font-style:normal;">— Simone P., Auckland</cite>
     </blockquote>
     <blockquote style="margin:0;padding:20px;background:var(--cream-soft);border-left:2px solid var(--sage);">
-      <p style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-bottom:10px;">"Made a custom piece at an insane price, delivered within a very reasonable time frame. Absolutely stunning."</p>
-      <cite style="font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--stone);font-style:normal;">— Rafi H., Auckland</cite>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;margin-bottom:10px;">"Made a custom piece at an insane price, delivered within a very reasonable time frame. Absolutely stunning."</p>
+      <cite style="font-size:12px;letter-spacing:0.10em;text-transform:uppercase;color:var(--stone);font-style:normal;">— Rafi H., Auckland</cite>
     </blockquote>
     <blockquote style="margin:0;padding:20px;background:var(--cream-soft);border-left:2px solid var(--sage);">
-      <p style="font-size:13px;color:var(--ink-soft);line-height:1.7;margin-bottom:10px;">"James exceeded expectations — exactly to order. The quality of stone and craftsmanship is second to none."</p>
-      <cite style="font-size:11px;letter-spacing:0.10em;text-transform:uppercase;color:var(--stone);font-style:normal;">— Clare G., Auckland</cite>
+      <p style="font-size:14px;color:var(--ink-soft);line-height:1.7;margin-bottom:10px;">"James exceeded expectations — exactly to order. The quality of stone and craftsmanship is second to none."</p>
+      <cite style="font-size:12px;letter-spacing:0.10em;text-transform:uppercase;color:var(--stone);font-style:normal;">— Clare G., Auckland</cite>
     </blockquote>
   </div>
 </section>
@@ -1438,38 +1432,38 @@
 <section style="background:#F5F1EA;padding:56px 20px;border-top:1px solid rgba(44,42,38,0.08);">
   <div style="max-width:1100px;margin:0 auto;">
     <div style="text-align:center;margin-bottom:36px;">
-      <div style="font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:#8A8275;margin-bottom:8px;">Customer Reviews</div>
+      <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#6A6358;margin-bottom:8px;">Customer Reviews</div>
       <div style="font-family:Georgia,serif;font-size:22px;font-style:italic;color:#2C2A26;">What our customers say</div>
       <div style="display:flex;align-items:center;justify-content:center;gap:4px;margin-top:8px;">
-        <span style="color:#C9A96E;font-size:16px;">★★★★★</span>
-        <span style="font-size:12px;color:#8A8275;margin-left:6px;">22 Five-Star Google Reviews</span>
+        <span style="color:#141311;font-size:16px;">★★★★★</span>
+        <span style="font-size:13px;color:#6A6358;margin-left:6px;">22 Five-Star Google Reviews</span>
       </div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;">
       <div style="background:#fff;padding:28px;border:1px solid rgba(44,42,38,0.08);">
-        <div style="color:#C9A96E;font-size:14px;margin-bottom:12px;">★★★★★</div>
+        <div style="color:#141311;font-size:15px;margin-bottom:12px;">★★★★★</div>
         <p style="font-family:Georgia,serif;font-style:italic;color:#2C2A26;font-size:15px;line-height:1.65;margin-bottom:16px;">"A gift bought for a dear friend — one of James's beautiful serving boards. My friend loves it, easy to clean and looks beautiful with or without food on it. A lovely gift and lovely craftsmanship, thanks James."</p>
-        <div style="font-size:11px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">ALTHEA T. — Google Review</div>
+        <div style="font-size:12px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">ALTHEA T. — Google Review</div>
       </div>
       <div style="background:#fff;padding:28px;border:1px solid rgba(44,42,38,0.08);">
-        <div style="color:#C9A96E;font-size:14px;margin-bottom:12px;">★★★★★</div>
+        <div style="color:#141311;font-size:15px;margin-bottom:12px;">★★★★★</div>
         <p style="font-family:Georgia,serif;font-style:italic;color:#2C2A26;font-size:15px;line-height:1.65;margin-bottom:16px;">"Absolutely stunning! I'm so happy with my Prime Piece coffee table and charcuterie board. The quality is beautiful — I can't wait to add more pieces to our new home! Thanks James!"</p>
-        <div style="font-size:11px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">EMMA T. — Google Review</div>
+        <div style="font-size:12px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">EMMA T. — Google Review</div>
       </div>
       <div style="background:#fff;padding:28px;border:1px solid rgba(44,42,38,0.08);">
-        <div style="color:#C9A96E;font-size:14px;margin-bottom:12px;">★★★★★</div>
+        <div style="color:#141311;font-size:15px;margin-bottom:12px;">★★★★★</div>
         <p style="font-family:Georgia,serif;font-style:italic;color:#2C2A26;font-size:15px;line-height:1.65;margin-bottom:16px;">"Been using Prime Piece for about a month and it's one of my favourite ways to display my camera gear!! Absolutely amazing for houses that want an artistic touch to their interiors."</p>
-        <div style="font-size:11px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">HANZ L. — Google Review</div>
+        <div style="font-size:12px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">HANZ L. — Google Review</div>
       </div>
       <div style="background:#fff;padding:28px;border:1px solid rgba(44,42,38,0.08);">
-        <div style="color:#C9A96E;font-size:14px;margin-bottom:12px;">★★★★★</div>
+        <div style="color:#141311;font-size:15px;margin-bottom:12px;">★★★★★</div>
         <p style="font-family:Georgia,serif;font-style:italic;color:#2C2A26;font-size:15px;line-height:1.65;margin-bottom:16px;">"Awesome platter — such a gorgeous timeless piece to own. Quality craftsmanship! Love it."</p>
-        <div style="font-size:11px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">THE STYLE INSIDER — Google Review</div>
+        <div style="font-size:12px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">THE STYLE INSIDER — Google Review</div>
       </div>
       <div style="background:#fff;padding:28px;border:1px solid rgba(44,42,38,0.08);">
-        <div style="color:#C9A96E;font-size:14px;margin-bottom:12px;">★★★★★</div>
+        <div style="color:#141311;font-size:15px;margin-bottom:12px;">★★★★★</div>
         <p style="font-family:Georgia,serif;font-style:italic;color:#2C2A26;font-size:15px;line-height:1.65;margin-bottom:16px;">"I bought this beautiful marble board. It is solid, stylish, and perfect for prep. Looks great on the bench and feels premium to use. What a great idea and product. Highly recommend!"</p>
-        <div style="font-size:11px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">CHRISTOPH S. — Google Review</div>
+        <div style="font-size:12px;font-weight:600;color:#2C2A26;letter-spacing:0.06em;">CHRISTOPH S. — Google Review</div>
       </div>
     </div>
   </div>
@@ -1489,7 +1483,6 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand">PRIME PIECE</div>
-      <div class="footer-brand-sub">one of one</div>
       <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
     <div class="footer-col">
@@ -1563,13 +1556,13 @@
         <span class="detail-val">One of one — never repeated</span>
       </div>
       <p class="modal-note" id="modal-note"></p>
-      <div id="modal-afterpay" style="display:none;text-align:center;font-size:11px;color:var(--stone);margin-bottom:2px;">or 4 payments of <strong id="modal-ap-amount" style="color:var(--ink);"></strong> with <strong style="color:var(--ink);">Afterpay</strong> <span style="font-size:10px;opacity:0.6;">ⓘ</span></div>
+      <div id="modal-afterpay" style="display:none;text-align:center;font-size:12px;color:var(--stone);margin-bottom:2px;">or 4 payments of <strong id="modal-ap-amount" style="color:var(--ink);"></strong> with <strong style="color:var(--ink);">Afterpay</strong> <span style="font-size:12px;opacity:0.6;">ⓘ</span></div>
       <div class="modal-actions">
         <button class="modal-btn-primary" id="modal-add-cart" onclick="addModalToCart()">Add to Cart →</button>
         <a class="modal-btn-ghost" href="custom.html#visualise">Visualise It in Your Space →</a>
       </div>
       <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid rgba(44,42,38,0.08);flex-wrap:wrap;gap:8px;">
-        <span style="font-size:11px;color:#8A8275;">🔒 14-day returns · Fully insured delivery</span>
+        <span style="font-size:12px;color:#6A6358;">14-day returns · Fully insured delivery</span>
       </div>
       <div class="modal-crosssell">
         <div class="modal-crosssell-title">Pairs Well With</div>
@@ -1755,7 +1748,7 @@
     var foot = card.querySelector('.board-foot');
     if (!foot) return;
     var ap = document.createElement('div');
-    ap.style.cssText = 'font-size:10px;color:var(--stone);text-align:center;margin-bottom:6px;';
+    ap.style.cssText = 'font-size:12px;color:var(--stone);text-align:center;margin-bottom:6px;';
     ap.innerHTML = 'or 4 \xd7 <strong style="color:var(--ink)">$' + Math.ceil(price/4).toLocaleString('en-NZ') + '</strong> with <strong style="color:var(--ink)">Afterpay</strong>';
     foot.parentNode.insertBefore(ap, foot);
   });
@@ -1803,50 +1796,49 @@
   <div style="background:var(--cream);max-width:460px;width:100%;position:relative;border:1px solid var(--line);box-shadow:0 32px 80px rgba(44,42,38,0.22);">
     <div style="padding:28px 32px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:4px;">Prime Piece</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);" id="enq-title">Get in touch</div>
+        <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:4px;">Prime Piece</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);" id="enq-title">Get in touch</div>
       </div>
       <button onclick="closeEnquireModal()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--stone);padding:4px 8px;line-height:1;">&times;</button>
     </div>
     <div id="enq-form-wrap" style="padding:28px 32px 32px;">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
         <div>
-          <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Name</label>
-          <input id="enq-name" type="text" placeholder="Your name" autocomplete="given-name" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
+          <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Name</label>
+          <input id="enq-name" type="text" placeholder="Your name" autocomplete="given-name" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
         </div>
         <div>
-          <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Email</label>
-          <input id="enq-email" type="email" placeholder="your@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
+          <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Email</label>
+          <input id="enq-email" type="email" placeholder="your@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
         </div>
       </div>
       <div style="margin-bottom:14px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Phone (optional)</label>
-        <input id="enq-phone" type="tel" placeholder="021 000 0000" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
+        <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Phone (optional)</label>
+        <input id="enq-phone" type="tel" placeholder="021 000 0000" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
       </div>
       <div style="margin-bottom:20px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Message</label>
-        <textarea id="enq-message" rows="4" placeholder="Tell us what you're after — stone, size, room, budget…" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;resize:vertical;border-radius:1px;line-height:1.6;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'"></textarea>
+        <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Message</label>
+        <textarea id="enq-message" rows="4" placeholder="Tell us what you're after — stone, size, room, budget…" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;resize:vertical;border-radius:1px;line-height:1.6;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'"></textarea>
       </div>
             <div style="margin-bottom:20px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Photo <span style="opacity:0.5;font-size:8px;">(Optional)</span></label>
+        <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Photo <span style="opacity:0.5;font-size:12px;">(Optional)</span></label>
         <label id="enq-photo-label" for="enq-photo" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border:1px dashed var(--line);background:var(--cream-soft);border-radius:1px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--sage)'" onmouseout="this.style.borderColor='var(--line)'">
-          <span style="font-size:18px;line-height:1;">📎</span>
-          <span id="enq-photo-text" style="font-size:12px;color:var(--stone);font-family:'Inter Tight',sans-serif;">Attach a photo of your room (optional)</span>
+          <span id="enq-photo-text" style="font-size:13px;color:var(--stone);font-family:'Inter Tight',sans-serif;">Attach a photo of your room (optional)</span>
         </label>
         <input id="enq-photo" type="file" accept="image/*" style="display:none;" onchange="enqHandlePhoto(this)">
       </div>
-      <p id="enq-error" style="font-size:12px;color:#c0392b;margin-bottom:12px;display:none;"></p>
-      <button onclick="submitEnquire()" style="width:100%;padding:14px;background:var(--sage);color:#fff;border:none;font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.26em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;transition:background 0.2s;">Send Message →</button>
-      <p style="font-size:11px;color:var(--stone);text-align:center;margin-top:12px;">Or text James directly — <a href="tel:0211466990" style="color:var(--sage);text-decoration:none;">021 146 6990</a></p>
+      <p id="enq-error" style="font-size:13px;color:#c0392b;margin-bottom:12px;display:none;"></p>
+      <button onclick="submitEnquire()" style="width:100%;padding:14px;background:var(--sage);color:#fff;border:none;font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;transition:background 0.2s;">Send Message →</button>
+      <p style="font-size:12px;color:var(--stone);text-align:center;margin-top:12px;">Or text James directly — <a href="tel:0211466990" style="color:var(--sage);text-decoration:none;">021 146 6990</a></p>
     </div>
     <div id="enq-sending" style="display:none;padding:56px 32px;text-align:center;">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);margin-bottom:8px;">Sending…</div>
-      <p style="font-size:13px;color:var(--stone);">Just a moment</p>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:8px;">Sending…</div>
+      <p style="font-size:14px;color:var(--stone);">Just a moment</p>
     </div>
     <div id="enq-success" style="display:none;padding:56px 32px;text-align:center;">
       <div style="font-size:28px;margin-bottom:16px;">✓</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--ink);margin-bottom:10px;">Message sent!</div>
-      <p style="font-size:13px;color:var(--stone);line-height:1.7;">James will be in touch personally within 24 hours.<br>Or text him now — <a href="tel:0211466990" style="color:var(--sage);">021 146 6990</a></p>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--ink);margin-bottom:10px;">Message sent!</div>
+      <p style="font-size:14px;color:var(--stone);line-height:1.7;">James will be in touch personally within 24 hours.<br>Or text him now — <a href="tel:0211466990" style="color:var(--sage);">021 146 6990</a></p>
     </div>
   </div>
 </div>
@@ -1946,33 +1938,33 @@ async function submitEnquire() {
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Can you use a marble board for cutting food?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Our stone boards are designed as serving boards — ideal for presenting cheese, charcuterie, bread, fruit and antipasto. We don't recommend using them as cutting boards as knives will scratch the surface and dull your blades.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Our stone boards are designed as serving boards — ideal for presenting cheese, charcuterie, bread, fruit and antipasto. We don't recommend using them as cutting boards as knives will scratch the surface and dull your blades.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Are the boards food safe?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Yes. Natural stone is non-porous once sealed and completely food safe. We recommend sealing your board with a food-safe stone sealer before first use, and re-sealing annually.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Yes. Natural stone is non-porous once sealed and completely food safe. We recommend sealing your board with a food-safe stone sealer before first use, and re-sealing annually.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           What size are the boards?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">All our standard boards are 300mm × 200mm × 20mm with a carved handle. They're a great size for entertaining — compact enough to style on a table, large enough to host a full cheese spread.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">All our standard boards are 300mm × 200mm × 20mm with a carved handle. They're a great size for entertaining — compact enough to style on a table, large enough to host a full cheese spread.</p>
       </details>
 
       <details style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0;cursor:pointer;">
         <summary style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--ink);">
           Do the boards come in different stones?
-          <span style="font-size:22px;font-weight:300;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
+          <span style="font-size:22px;font-weight:400;color:var(--sage);flex-shrink:0;margin-left:16px;">+</span>
         </summary>
-        <p style="margin-top:14px;font-size:14px;color:var(--ink-soft);line-height:1.8;">Yes — each board is cut from a different slab of natural stone. We carry Teal Marble, Green Onyx, Carrara Marble, Nero Marquina, Emerald Vein and more. Every piece has unique veining, making it entirely one of one.</p>
+        <p style="margin-top:14px;font-size:15px;color:var(--ink-soft);line-height:1.8;">Yes — each board is cut from a different slab of natural stone. We carry Teal Marble, Green Onyx, Carrara Marble, Nero Marquina, Emerald Vein and more. Every piece has unique veining, making it entirely one of one.</p>
       </details>
 
     </div>

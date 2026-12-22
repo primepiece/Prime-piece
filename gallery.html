@@ -21,11 +21,9 @@
 <meta name="twitter:title" content="Gallery | Stone Furniture Auckland — Prime Piece">
 <meta name="twitter:description" content="Handcrafted stone furniture gallery. Marble plinths, tables and boards made in Auckland, NZ.">
 <meta name="twitter:image" content="https://www.primepiece.co.nz/plinth-3.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter+Tight:wght@300;400;500&family=Dancing+Script:wght@400;500&display=swap"></noscript>
+<link rel="preload" href="/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
   :root {
     --cream: #F5F1EA;
@@ -36,47 +34,47 @@
     --sage-soft: #A8C3C5;
     --ink: #2C2A26;
     --ink-soft: #554F45;
-    --stone: #8A8275;
+    --stone: #6A6358;
     --line: rgba(44,42,38,0.12);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 300; line-height: 1.5; overflow-x: hidden; }
+  body { background: var(--cream); color: var(--ink); font-family: 'Inter Tight', sans-serif; font-weight: 400; line-height: 1.5; overflow-x: hidden; }
 
-  nav { position: fixed; top: 0; left: 0; right: 0; padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(245,241,234,0.96); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); }
+  nav { position: fixed; top: 0; left: 0; right: 0; padding: 22px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: rgba(245,241,234,0.96); border-bottom: 1px solid var(--line); }
   .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
   .logo { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; letter-spacing: 0.35em; color: var(--sage); }
-  .logo-sub { font-family: 'Dancing Script', cursive; font-size: 11px; color: var(--sage); margin-top: 2px; }
+  .logo-sub { font-family: 'Cormorant Garamond', serif; font-size: 12px; color: var(--sage); margin-top: 2px; }
   .nav-links { display: flex; gap: 30px; list-style: none; align-items: center; }
-  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a { color: var(--ink-soft); text-decoration: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
   .nav-links a:hover, .nav-links .nav-active { color: var(--sage); }
 
   .page-hero { padding: 140px 56px 72px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
   .hero-left { max-width: 560px; }
-  .eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
   .eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage); }
   h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(42px, 5vw, 72px); line-height: 1.0; letter-spacing: -0.02em; color: var(--ink); margin-bottom: 20px; }
   h1 em { font-style: italic; color: var(--sage); }
   .hero-desc { font-size: 15px; line-height: 1.8; color: var(--ink-soft); max-width: 420px; }
   .hero-right { text-align: right; flex-shrink: 0; }
   .hero-stat { font-family: 'Cormorant Garamond', serif; font-size: 56px; font-weight: 300; color: var(--sage); line-height: 1; }
-  .hero-stat-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-top: 4px; }
+  .hero-stat-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-top: 4px; }
 
   .filter-bar { padding: 20px 56px; border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px; background: var(--cream-soft); flex-wrap: wrap; }
-  .filter-label { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-right: 8px; }
-  .filter-btn { padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; font-family: 'Inter Tight', sans-serif; font-size: 11px; letter-spacing: 0.1em; color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s; font-weight: 400; }
+  .filter-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; margin-right: 8px; }
+  .filter-btn { padding: 6px 16px; border: 1px solid var(--line); border-radius: 20px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.1em; color: var(--ink-soft); background: transparent; cursor: pointer; transition: all 0.2s; font-weight: 400; }
   .filter-btn:hover { border-color: var(--sage); color: var(--sage); }
   .filter-btn.active { background: var(--sage); border-color: var(--sage); color: white; }
 
   /* Collection grid — grouped by category, captions always visible */
-  .filter-bar { position: sticky; top: 71px; z-index: 50; padding: 0 56px; display: block; background: rgba(245,241,234,0.97); backdrop-filter: blur(16px); }
+  .filter-bar { position: sticky; top: 71px; z-index: 50; padding: 0 56px; display: block; background: rgba(245,241,234,0.97); }
   .filter-track { display: flex; gap: 36px; }
-  .filter-bar .filter-btn { position: relative; padding: 20px 0 18px; border: none; border-radius: 0; background: none; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; color: var(--stone); white-space: nowrap; }
+  .filter-bar .filter-btn { position: relative; padding: 20px 0 18px; border: none; border-radius: 0; background: none; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; color: var(--stone); white-space: nowrap; }
   .filter-bar .filter-btn:hover { color: var(--ink); background: none; }
   .filter-bar .filter-btn.active { color: var(--ink); background: none; }
   .filter-bar .filter-btn.active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--ink); }
   .filter-bar .filter-btn-archive { margin-left: auto; }
-  .gal-archive-note { font-size: 12px; color: var(--stone); }
+  .gal-archive-note { font-size: 13px; color: var(--stone); }
   .gal-archive-note a { color: var(--sage); text-decoration: none; border-bottom: 1px solid var(--sage); }
   .gal-group { padding: 72px 56px 8px; }
   .gal-group + .gal-group { border-top: 1px solid var(--line); margin-top: 56px; }
@@ -84,20 +82,20 @@
   .gal-group-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 36px; }
   .gal-group-head h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(30px, 3vw, 44px); line-height: 1; color: var(--ink); letter-spacing: -0.01em; }
   .gal-group-head h2 em { font-style: italic; color: var(--sage); }
-  .gal-group-head p { font-size: 13px; color: var(--stone); margin-top: 10px; }
-  .gal-group-link { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sage); text-decoration: none; font-weight: 500; white-space: nowrap; border-bottom: 1px solid var(--sage); padding-bottom: 2px; }
+  .gal-group-head p { font-size: 14px; color: var(--stone); margin-top: 10px; }
+  .gal-group-link { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); text-decoration: none; font-weight: 500; white-space: nowrap; border-bottom: 1px solid var(--sage); padding-bottom: 2px; }
   .gal-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 44px 28px; }
   .gallery-item { cursor: pointer; outline: none; }
   .gallery-item:focus-visible .gi-img { outline: 1px solid var(--sage); outline-offset: 3px; }
   .gi-img { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--cream-soft); border-radius: 2px; }
   .gi-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94); }
   .gallery-item:hover .gi-img img { transform: scale(1.035); }
-  .gi-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: rgba(245,241,234,0.92); color: var(--ink-soft); font-size: 8px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
+  .gi-tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; background: rgba(245,241,234,0.92); color: var(--ink-soft); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; border-radius: 1px; }
   .gi-info { padding-top: 16px; }
   .gi-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 400; color: var(--ink); line-height: 1.2; margin-bottom: 8px; }
   .gi-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
-  .gi-type { font-size: 9.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
-  .gi-price { font-size: 12px; color: var(--ink-soft); text-align: right; }
+  .gi-type { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); }
+  .gi-price { font-size: 13px; color: var(--ink-soft); text-align: right; }
   .gal-archive .gi-img img { filter: saturate(0.85); }
   @media (max-width: 1100px) { .gal-grid { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 768px) {
@@ -123,19 +121,19 @@
   .lightbox-img-col { background: var(--cream-soft); display: flex; align-items: center; justify-content: center; overflow: hidden; min-height: 500px; }
   .lightbox-img-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .lightbox-info { padding: 40px 32px; display: flex; flex-direction: column; border-left: 1px solid var(--line); overflow-y: auto; }
-  .lightbox-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: rgba(245,241,234,0.95); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--stone); z-index: 10; transition: all 0.2s; }
+  .lightbox-close { position: absolute; top: 14px; right: 14px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: rgba(245,241,234,0.95); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--stone); z-index: 10; transition: all 0.2s; }
   .lightbox-close:hover { background: #fff; color: var(--ink); }
-  .lightbox-eyebrow { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 10px; }
+  .lightbox-eyebrow { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 10px; }
   .lightbox-name { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-weight: 300; color: var(--ink); line-height: 1; letter-spacing: -0.02em; margin-bottom: 6px; }
-  .lightbox-stone { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; }
+  .lightbox-stone { font-size: 13px; color: var(--ink-soft); margin-bottom: 24px; }
   .lightbox-divider { height: 1px; background: var(--line); margin-bottom: 20px; }
   .lb-row { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); gap: 12px; }
-  .lb-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--stone); font-weight: 500; flex-shrink: 0; }
+  .lb-label { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--stone); font-weight: 500; flex-shrink: 0; }
   .lb-val { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--ink-soft); text-align: right; }
   .lightbox-actions { margin-top: auto; padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
-  .lb-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; background: var(--sage); color: #fff; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.2s; }
+  .lb-btn-primary { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; background: var(--sage); color: #fff; border: none; border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; text-decoration: none; transition: background 0.2s; }
   .lb-btn-primary:hover { background: var(--sage-deep); }
-  .lb-btn-ghost { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; background: transparent; color: var(--sage); border: 1px solid var(--sage); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; }
+  .lb-btn-ghost { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 13px; background: transparent; color: var(--sage); border: 1px solid var(--sage); border-radius: 1px; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; cursor: pointer; text-decoration: none; transition: all 0.2s; }
   .lb-btn-ghost:hover { background: var(--sage); color: #fff; }
   .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; background: rgba(245,241,234,0.9); border: 1px solid var(--line); border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 16px; color: var(--ink); z-index: 10; transition: all 0.2s; }
   .lightbox-nav:hover { background: #fff; }
@@ -145,29 +143,29 @@
   .cta-strip { background: var(--ink); padding: 72px 56px; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
   .cta-strip h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 3vw, 44px); color: white; line-height: 1.1; }
   .cta-strip h2 em { font-style: italic; color: var(--sage-soft); }
-  .cta-strip p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 360px; margin-top: 12px; }
-  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid var(--sage-soft); color: var(--sage-soft); background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
+  .cta-strip p { font-size: 15px; color: rgba(255,255,255,0.68); line-height: 1.7; max-width: 360px; margin-top: 12px; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid var(--sage-soft); color: var(--sage-soft); background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
   .cta-btn:hover { background: var(--sage-soft); color: var(--ink); }
 
   footer { padding: 48px 56px 28px; background: var(--cream-soft); border-top: 1px solid var(--line); }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
   .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; letter-spacing: 0.3em; color: var(--sage); margin-bottom: 4px; }
-  .footer-brand-sub { font-family: 'Dancing Script', cursive; font-size: 13px; color: var(--sage); margin-bottom: 12px; }
+  .footer-brand-sub { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--sage); margin-bottom: 12px; }
   .footer-brand-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 260px; }
-  .footer-col h4 { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
-  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13px; margin-bottom: 9px; transition: color 0.2s; }
+  .footer-col h4 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin-bottom: 14px; font-weight: 600; }
+  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 14px; margin-bottom: 9px; transition: color 0.2s; }
   .footer-col a:hover { color: var(--sage); }
-  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 11px; color: var(--stone); letter-spacing: 0.1em; }
+  .footer-bottom { padding-top: 20px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 12px; color: var(--stone); letter-spacing: 0.1em; }
   .footer-newsletter { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
-  .footer-newsletter-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
+  .footer-newsletter-text { font-size: 15px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
   .footer-newsletter-text strong { color: var(--ink); font-weight: 500; }
   .footer-newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
-  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 13px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
+  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 14px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
   .footer-newsletter-input:focus { border-color: var(--sage); }
-  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
+  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
   .footer-newsletter-btn:hover { background: var(--sage-deep); }
   .footer-newsletter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .footer-newsletter-msg { font-size: 12px; margin-top: 10px; display: none; }
+  .footer-newsletter-msg { font-size: 13px; margin-top: 10px; display: none; }
   @media (max-width: 768px) {
     .footer-newsletter { flex-direction: column; align-items: flex-start; }
     .footer-newsletter-form { width: 100%; }
@@ -184,7 +182,7 @@
   .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
   .mobile-menu { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 90; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
   .mobile-menu.open { display: flex; }
-  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; color: var(--ink); text-decoration: none; }
+  .mobile-menu a { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--ink); text-decoration: none; }
   @media (max-width: 900px) { .lightbox-inner { grid-template-columns: 1fr; } .lightbox-img-col { min-height: 300px; } }
   @media (max-width: 768px) {
     nav { padding: 16px 20px; }
@@ -219,7 +217,6 @@
 <nav id="nav" class="site-nav site-nav--solid" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
-    <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
     <li><a href="gallery.html" class="is-current" aria-current="page">Shop</a></li>
@@ -661,7 +658,6 @@
   <div class="footer-grid">
     <div>
       <div class="footer-brand">PRIME PIECE</div>
-      <div class="footer-brand-sub">one of one</div>
       <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
     <div class="footer-col"><h4>Shop</h4><a href="plinths.html">Plinths</a><a href="tables.html">Tables</a><a href="boards.html">Boards</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="basins.html">Basins</a><a href="gallery.html">Full Collection</a><a href="custom.html">Custom Pieces</a></div>
@@ -799,50 +795,49 @@
   <div style="background:var(--cream);max-width:460px;width:100%;position:relative;border:1px solid var(--line);box-shadow:0 32px 80px rgba(44,42,38,0.22);">
     <div style="padding:28px 32px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
       <div>
-        <div style="font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:4px;">Prime Piece</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);" id="enq-title">Get in touch</div>
+        <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:4px;">Prime Piece</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);" id="enq-title">Get in touch</div>
       </div>
       <button onclick="closeEnquireModal()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--stone);padding:4px 8px;line-height:1;">&times;</button>
     </div>
     <div id="enq-form-wrap" style="padding:28px 32px 32px;">
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
         <div>
-          <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Name</label>
-          <input id="enq-name" type="text" placeholder="Your name" autocomplete="given-name" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
+          <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Name</label>
+          <input id="enq-name" type="text" placeholder="Your name" autocomplete="given-name" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
         </div>
         <div>
-          <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Email</label>
-          <input id="enq-email" type="email" placeholder="your@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
+          <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Email</label>
+          <input id="enq-email" type="email" placeholder="your@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
         </div>
       </div>
       <div style="margin-bottom:14px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Phone (optional)</label>
-        <input id="enq-phone" type="tel" placeholder="021 000 0000" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
+        <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Phone (optional)</label>
+        <input id="enq-phone" type="tel" placeholder="021 000 0000" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
       </div>
       <div style="margin-bottom:20px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Message</label>
-        <textarea id="enq-message" rows="4" placeholder="Tell us what you're after — stone, size, room, budget…" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;resize:vertical;border-radius:1px;line-height:1.6;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'"></textarea>
+        <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Message</label>
+        <textarea id="enq-message" rows="4" placeholder="Tell us what you're after — stone, size, room, budget…" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:14px;color:var(--ink);outline:none;resize:vertical;border-radius:1px;line-height:1.6;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'"></textarea>
       </div>
             <div style="margin-bottom:20px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Photo <span style="opacity:0.5;font-size:8px;">(Optional)</span></label>
+        <label style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Photo <span style="opacity:0.5;font-size:12px;">(Optional)</span></label>
         <label id="enq-photo-label" for="enq-photo" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border:1px dashed var(--line);background:var(--cream-soft);border-radius:1px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--sage)'" onmouseout="this.style.borderColor='var(--line)'">
-          <span style="font-size:18px;line-height:1;">📎</span>
-          <span id="enq-photo-text" style="font-size:12px;color:var(--stone);font-family:'Inter Tight',sans-serif;">Attach a photo of your room (optional)</span>
+          <span id="enq-photo-text" style="font-size:13px;color:var(--stone);font-family:'Inter Tight',sans-serif;">Attach a photo of your room (optional)</span>
         </label>
         <input id="enq-photo" type="file" accept="image/*" style="display:none;" onchange="enqHandlePhoto(this)">
       </div>
-      <p id="enq-error" style="font-size:12px;color:#c0392b;margin-bottom:12px;display:none;"></p>
-      <button onclick="submitEnquire()" style="width:100%;padding:14px;background:var(--sage);color:#fff;border:none;font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.26em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;transition:background 0.2s;">Send Message →</button>
-      <p style="font-size:11px;color:var(--stone);text-align:center;margin-top:12px;">Or text James directly — <a href="tel:0211466990" style="color:var(--sage);text-decoration:none;">021 146 6990</a></p>
+      <p id="enq-error" style="font-size:13px;color:#c0392b;margin-bottom:12px;display:none;"></p>
+      <button onclick="submitEnquire()" style="width:100%;padding:14px;background:var(--sage);color:#fff;border:none;font-family:'Inter Tight',sans-serif;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;transition:background 0.2s;">Send Message →</button>
+      <p style="font-size:12px;color:var(--stone);text-align:center;margin-top:12px;">Or text James directly — <a href="tel:0211466990" style="color:var(--sage);text-decoration:none;">021 146 6990</a></p>
     </div>
     <div id="enq-sending" style="display:none;padding:56px 32px;text-align:center;">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);margin-bottom:8px;">Sending…</div>
-      <p style="font-size:13px;color:var(--stone);">Just a moment</p>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:8px;">Sending…</div>
+      <p style="font-size:14px;color:var(--stone);">Just a moment</p>
     </div>
     <div id="enq-success" style="display:none;padding:56px 32px;text-align:center;">
       <div style="font-size:28px;margin-bottom:16px;">✓</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--ink);margin-bottom:10px;">Message sent!</div>
-      <p style="font-size:13px;color:var(--stone);line-height:1.7;">James will be in touch personally within 24 hours.<br>Or text him now — <a href="tel:0211466990" style="color:var(--sage);">021 146 6990</a></p>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--ink);margin-bottom:10px;">Message sent!</div>
+      <p style="font-size:14px;color:var(--stone);line-height:1.7;">James will be in touch personally within 24 hours.<br>Or text him now — <a href="tel:0211466990" style="color:var(--sage);">021 146 6990</a></p>
     </div>
   </div>
 </div>

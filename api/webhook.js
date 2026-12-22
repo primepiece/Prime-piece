@@ -181,10 +181,10 @@ export default async function handler(req, res) {
     const posted = card === 'post';
     const to = escapeHtml(meta.gift_card_to || '');
     const stone = amount => amount >= 500 ? 'Emerald Vein' : amount >= 200 ? 'Teal Tide' : 'White Haven';
-    const row = (k, v) => `<tr><td style="color:#5D8588;font-weight:600;padding:4px 16px 4px 0;white-space:nowrap;vertical-align:top;">${k}</td><td style="padding:4px 0;">${v}</td></tr>`;
+    const row = (k, v) => `<tr><td style="color:#141311;font-weight:600;padding:4px 16px 4px 0;white-space:nowrap;vertical-align:top;">${k}</td><td style="padding:4px 0;">${v}</td></tr>`;
     const cards = issued.length
-      ? issued.map(v => `<div style="border:2px dashed #54ABBB;padding:12px 18px;margin:0 0 10px;">
-          <div style="font-size:12px;color:#8A8275;text-transform:uppercase;letter-spacing:0.2em;">$${v.amount} card · ${stone(v.amount)}</div>
+      ? issued.map(v => `<div style="border:2px dashed #141311;padding:12px 18px;margin:0 0 10px;">
+          <div style="font-size:12px;color:#6A6358;text-transform:uppercase;letter-spacing:0.2em;">$${v.amount} card · ${stone(v.amount)}</div>
           <div style="font-size:26px;letter-spacing:0.14em;font-weight:600;margin:4px 0;">${v.code}</div>
           <div style="font-size:13px;color:#554F45;">Valid until ${formatExpiry(v.expiresAt)}</div></div>`).join('')
       : `<p style="color:#7a3020;font-weight:600;">⚠️ The voucher codes weren't issued automatically ($${bought.join(', $')}). Create them by hand in Stripe first, then print the cards.</p>`;
@@ -192,7 +192,7 @@ export default async function handler(req, res) {
     await sendEmail({
       to: 'james@primepiece.co.nz',
       subject: posted ? `✉️ Print & post: gift card for ${meta.gift_card_to || name || email}` : `🎁 Print for pickup: gift card for ${meta.gift_card_to || name || email}`,
-      html: `<div style="font-family:sans-serif;max-width:520px;color:#2C2A26;">
+      html: `<div style="font-family:sans-serif;max-width:520px;color:#141311;">
         <h2 style="font-weight:400;margin:0 0 6px;">${posted ? 'Print and post' : 'Print for showroom pickup'}: ${bought.length > 1 ? `${bought.length} gift cards` : 'gift card'}</h2>
         <p style="font-size:14px;color:#554F45;margin:0 0 18px;">The voucher${bought.length > 1 ? 's were' : ' was'} already emailed to the buyer. ${posted ? `Post within 2 working days. Orders before ${GIFT_CARD_POST_BY} are promised for Christmas.` : 'Have it ready within 2 working days, then email the buyer that it\'s ready to collect.'}</p>
         ${cards}
@@ -208,7 +208,7 @@ export default async function handler(req, res) {
           <li>On the back, write the message under A note for you, if there is one, and sign it from the buyer.</li>
           <li>Envelope and band${posted ? ', address it, and post it.' : ', then keep it at the counter.'}</li>
         </ol>
-        <p style="font-size:12px;color:#999;">Stripe ID ${pi.id}</p></div>`,
+        <p style="font-size:12px;color:#6A6358;">Stripe ID ${pi.id}</p></div>`,
     });
   }
 
@@ -234,24 +234,24 @@ export default async function handler(req, res) {
         to: ['james@primepiece.co.nz'],
         subject: `💳 Order received — NZD $${amountPaid.toLocaleString('en-NZ')} from ${name || email}`,
         html: `
-          <div style="font-family:sans-serif;max-width:520px;color:#2c2a26;">
-            <div style="background:#2c2a26;padding:20px 28px;margin-bottom:24px;">
-              <div style="color:#C9A96E;font-size:10px;letter-spacing:0.28em;text-transform:uppercase;margin-bottom:4px;">Prime Piece — Order Received</div>
+          <div style="font-family:sans-serif;max-width:520px;color:#141311;">
+            <div style="background:#141311;padding:20px 28px;margin-bottom:24px;">
+              <div style="font-family:Georgia,'Times New Roman',serif;font-size:18px;letter-spacing:0.32em;color:#F5F1EA;margin-bottom:12px;">PRIME PIECE</div><div style="color:#CFC8BB;font-size:13px;">Order Received</div>
               <div style="color:#fff;font-size:20px;font-weight:300;">NZD $${amountPaid.toLocaleString('en-NZ')} · ${name || 'Customer'}</div>
             </div>
             <table style="font-size:14px;line-height:2;color:#444;width:100%;">
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Customer</td><td>${name || '—'}</td></tr>
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Items</td><td>${itemsStr || '—'}</td></tr>
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Total Paid</td><td>NZD $${amountPaid.toLocaleString('en-NZ')}</td></tr>
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;white-space:nowrap;">Delivery</td><td>${delivery}${rural ? ' <strong style="color:#7a3020;">(rural surcharge applied)</strong>' : ''}${delivery === 'international' ? ' <strong style="color:#7a3020;">— quote &amp; invoice shipping by hand before sending</strong>' : ''}</td></tr>
-              ${meta.address ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;vertical-align:top;">Address</td><td>${meta.address}</td></tr>` : ''}
-              ${voucherRows.length ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;vertical-align:top;">Notes for James</td><td>${voucherRows.join('<br>')}</td></tr>` : ''}
-              ${promo ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;">Promo</td><td>${promo}</td></tr>` : ''}
-              ${notes ? `<tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;vertical-align:top;">Notes</td><td>${notes}</td></tr>` : ''}
-              <tr><td style="color:#7BA5A8;font-weight:600;padding-right:16px;">Stripe ID</td><td style="font-size:12px;color:#888;">${pi.id}</td></tr>
+              <tr><td style="color:#141311;font-weight:600;padding-right:16px;white-space:nowrap;">Customer</td><td>${name || '—'}</td></tr>
+              <tr><td style="color:#141311;font-weight:600;padding-right:16px;white-space:nowrap;">Email</td><td><a href="mailto:${email}">${email}</a></td></tr>
+              <tr><td style="color:#141311;font-weight:600;padding-right:16px;white-space:nowrap;">Items</td><td>${itemsStr || '—'}</td></tr>
+              <tr><td style="color:#141311;font-weight:600;padding-right:16px;white-space:nowrap;">Total Paid</td><td>NZD $${amountPaid.toLocaleString('en-NZ')}</td></tr>
+              <tr><td style="color:#141311;font-weight:600;padding-right:16px;white-space:nowrap;">Delivery</td><td>${delivery}${rural ? ' <strong style="color:#7a3020;">(rural surcharge applied)</strong>' : ''}${delivery === 'international' ? ' <strong style="color:#7a3020;">— quote &amp; invoice shipping by hand before sending</strong>' : ''}</td></tr>
+              ${meta.address ? `<tr><td style="color:#141311;font-weight:600;padding-right:16px;vertical-align:top;">Address</td><td>${meta.address}</td></tr>` : ''}
+              ${voucherRows.length ? `<tr><td style="color:#141311;font-weight:600;padding-right:16px;vertical-align:top;">Notes for James</td><td>${voucherRows.join('<br>')}</td></tr>` : ''}
+              ${promo ? `<tr><td style="color:#141311;font-weight:600;padding-right:16px;">Promo</td><td>${promo}</td></tr>` : ''}
+              ${notes ? `<tr><td style="color:#141311;font-weight:600;padding-right:16px;vertical-align:top;">Notes</td><td>${notes}</td></tr>` : ''}
+              <tr><td style="color:#141311;font-weight:600;padding-right:16px;">Stripe ID</td><td style="font-size:12px;color:#6A6358;">${pi.id}</td></tr>
             </table>
-            <p style="font-size:12px;color:#999;margin-top:24px;padding-top:16px;border-top:1px solid #eee;">Reply to <a href="mailto:${email}">${email}</a> to arrange delivery. Check Stripe dashboard for full payment details.</p>
+            <p style="font-size:12px;color:#6A6358;margin-top:24px;padding-top:16px;border-top:1px solid #eee;">Reply to <a href="mailto:${email}">${email}</a> to arrange delivery. Check Stripe dashboard for full payment details.</p>
           </div>`,
       }),
     }).catch(err => console.error('Order notify email error:', err));
