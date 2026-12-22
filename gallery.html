@@ -146,8 +146,8 @@
   .cta-strip h2 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(28px, 3vw, 44px); color: white; line-height: 1.1; }
   .cta-strip h2 em { font-style: italic; color: var(--sage-soft); }
   .cta-strip p { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.7; max-width: 360px; margin-top: 12px; }
-  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid var(--sage); color: var(--sage); background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
-  .cta-btn:hover { background: var(--sage); color: white; }
+  .cta-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; border: 1px solid var(--sage-soft); color: var(--sage-soft); background: transparent; text-decoration: none; font-family: 'Inter Tight', sans-serif; font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; transition: all 0.3s; border-radius: 1px; flex-shrink: 0; }
+  .cta-btn:hover { background: var(--sage-soft); color: var(--ink); }
 
   footer { padding: 48px 56px 28px; background: var(--cream-soft); border-top: 1px solid var(--line); }
   .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 40px; }
@@ -649,7 +649,7 @@
 
 <footer>
   <div class="footer-newsletter">
-    <div class="footer-newsletter-text"><strong>Get 10% off a ready-made piece.</strong> Join the list for new arrivals and studio news.</div>
+    <div class="footer-newsletter-text"><strong>Be the first to discover what&rsquo;s next.</strong> Early access to new collections and exclusive releases.</div>
     <div>
       <form class="footer-newsletter-form" onsubmit="return footerSubscribe(event, this)">
         <input type="email" name="email" placeholder="Your email address" required class="footer-newsletter-input">
@@ -955,7 +955,7 @@ async function footerSubscribe(event, form) {
     if (res.ok && data.success) {
       try { localStorage.setItem('pp_welcome', JSON.stringify({ state: 'subscribed' })); } catch (_) {}
       form.style.display = 'none';
-      msg.textContent = "You're on the list — check your inbox for your 10% code.";
+      msg.textContent = "You're on the list. You'll hear about new pieces first.";
       msg.style.color = 'var(--sage-deep)';
       msg.style.display = 'block';
       if (typeof gtag !== 'undefined') gtag('event', 'sign_up', { method: 'footer', event_category: 'email_list' });

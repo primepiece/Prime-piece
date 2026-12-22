@@ -140,8 +140,8 @@
   .swatch-yellow { background: linear-gradient(135deg, #F3CF82 0%, #E3A43E 28%, #F7E2B0 52%, #D9962E 74%, #EDBE5E 100%); }
   .swatch-ocean-blue { background: linear-gradient(135deg, #4a6a7a 0%, #3a5565 30%, #2a4555 55%, #3d6070 80%, #506878 100%); }
   .swatch-rosso { background: linear-gradient(135deg, #8B1A1A 0%, #6B1010 25%, #9B2020 50%, #7A1515 70%, #A02525 100%); }
-  .hero-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
-  .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage); }
+  .hero-eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--sage-soft); }
   .page-hero h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: clamp(48px, 6vw, 86px); line-height: 1.0; letter-spacing: -0.02em; color: #fff; margin-bottom: 24px; }
   .page-hero h1 em { font-style: italic; color: var(--sage-soft); }
   .hero-desc { font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.55); max-width: 520px; margin-bottom: 40px; }
@@ -769,7 +769,7 @@
     <div class="basin-card" onclick="openEnquiry('Pedestal Basin — custom stone')">
       <div class="basin-img-wrap" style="display:flex;align-items:center;justify-content:center;background:var(--ink);">
         <div style="padding:32px;text-align:center;">
-          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--cream);line-height:1.15;">Your stone.<br><em style="color:var(--sage);">Your shape.</em></div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--cream);line-height:1.15;">Your stone.<br><em style="color:var(--sage-soft);">Your shape.</em></div>
           <div style="margin-top:18px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,241,234,0.6);line-height:2;">Nero Marquina · Calacatta Viola<br>Arabescato · Green Onyx<br>Rosa Norwegian · Travertine<br>and more</div>
         </div>
       </div>
@@ -901,7 +901,7 @@
 
 <footer>
   <div class="footer-newsletter">
-    <div class="footer-newsletter-text"><strong>Get 10% off a ready-made piece.</strong> Join the list for new arrivals and studio news.</div>
+    <div class="footer-newsletter-text"><strong>Be the first to discover what&rsquo;s next.</strong> Early access to new collections and exclusive releases.</div>
     <div>
       <form class="footer-newsletter-form" onsubmit="return footerSubscribe(event, this)">
         <input type="email" name="email" placeholder="Your email address" required class="footer-newsletter-input">
@@ -1334,7 +1334,7 @@ async function footerSubscribe(event, form) {
     if (res.ok && data.success) {
       try { localStorage.setItem('pp_welcome', JSON.stringify({ state: 'subscribed' })); } catch (_) {}
       form.style.display = 'none';
-      msg.textContent = "You're on the list — check your inbox for your 10% code.";
+      msg.textContent = "You're on the list. You'll hear about new pieces first.";
       msg.style.color = 'var(--sage-deep)';
       msg.style.display = 'block';
       if (typeof gtag !== 'undefined') gtag('event', 'sign_up', { method: 'footer', event_category: 'email_list' });

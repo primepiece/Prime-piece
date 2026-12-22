@@ -2,7 +2,6 @@
    with the same payloads the previous homepage used. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- Enquiry dialog ---- */
   var dlg = $('enq'), form = $('enq-form'), err = $('enq-error'), send = $('enq-submit'), fileIn = $('enq-photo'), note = $('enq-photo-text');
@@ -76,7 +75,7 @@
       var data = await res.json().catch(function () { return {}; });
       if (!res.ok || !data.success) throw new Error('failed');
       try { localStorage.setItem('pp_welcome', JSON.stringify({ state: 'subscribed' })); } catch (_) {}
-      this.hidden = true; msg.textContent = 'You\u2019re on the list. Check your inbox for a welcome from us.';
+      this.hidden = true; msg.textContent = 'You\u2019re on the list. You\u2019ll hear about new pieces first.';
       if (typeof fbq !== 'undefined') fbq('track', 'Lead');
       if (typeof gtag !== 'undefined') gtag('event', 'sign_up', { method: 'homepage', event_category: 'email_list' });
     } catch (_) { msg.textContent = 'That didn\u2019t work. Please try again.'; btn.disabled = false; }
@@ -91,33 +90,6 @@
       document.querySelectorAll('.pieces li').forEach(function (li) { li.hidden = f !== 'all' && li.getAttribute('data-state') !== f; });
     });
   });
-
-  /* ---- Stone, in a new light: the slab warms up as it is scrolled into view, and the glow
-     follows the pointer. With reduced motion it is simply lit (see home.css). ---- */
-  var light = $('light');
-  if (light && !calm) {
-    var tick = false;
-    var paint = function () {
-      tick = false;
-      var r = light.getBoundingClientRect(), vh = window.innerHeight;
-      var p = Math.min(1, Math.max(0, (vh * 0.75 - r.top) / (vh * 0.65)));
-      light.style.setProperty('--lit', p.toFixed(3));
-    };
-    var ask = function () { if (!tick) { tick = true; requestAnimationFrame(paint); } };
-    light.style.setProperty('--lit', 0);
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        window[e.isIntersecting ? 'addEventListener' : 'removeEventListener']('scroll', ask, { passive: true });
-        if (e.isIntersecting) ask();
-      });
-    }).observe(light);
-    light.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      var r = light.getBoundingClientRect();
-      light.style.setProperty('--x', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
-      light.style.setProperty('--y', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
-    });
-  }
 
   /* ---- 2026 film slot: activates only once data-film is set ---- */
   var film = document.querySelector('.film'), src = film && film.getAttribute('data-film');

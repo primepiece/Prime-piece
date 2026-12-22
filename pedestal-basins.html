@@ -333,7 +333,7 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-copy">
-    <div class="eyebrow" style="color:var(--sage)">Made to Order · Pedestal Basins</div>
+    <div class="eyebrow" style="color:var(--sage-soft)">Made to Order · Pedestal Basins</div>
     <h1>A basin that stands<br><em>on its own</em>.</h1>
     <p class="hero-desc">Freestanding pedestal basins in natural stone, made for the room people remember: the ensuite, the powder room, the hero bathroom of a new build. Round, fluted or square, in the stone you choose.</p>
     <div class="hero-actions">
@@ -588,7 +588,7 @@
 
 <footer>
   <div class="footer-newsletter">
-    <div class="footer-newsletter-text"><strong>Get 10% off a ready-made piece.</strong> Join the list for new arrivals and studio news.</div>
+    <div class="footer-newsletter-text"><strong>Be the first to discover what&rsquo;s next.</strong> Early access to new collections and exclusive releases.</div>
     <div>
       <form class="footer-newsletter-form" onsubmit="return footerSubscribe(event, this)">
         <input type="email" name="email" placeholder="Your email address" required class="footer-newsletter-input" aria-label="Email address">
@@ -691,7 +691,7 @@
       if (res.ok && data.success) {
         try { localStorage.setItem('pp_welcome', JSON.stringify({ state: 'subscribed' })); } catch (_) {}
         form.style.display = 'none';
-        msg.textContent = "You're on the list — check your inbox for your 10% code.";
+        msg.textContent = "You're on the list. You'll hear about new pieces first.";
         msg.style.color = 'var(--sage-deep)'; msg.style.display = 'block';
         if (typeof gtag !== 'undefined') gtag('event', 'sign_up', { method: 'footer', event_category: 'email_list' });
       } else {

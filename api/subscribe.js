@@ -13,7 +13,7 @@ export default async function handler(req, res) {
   // etc.) — there is no legitimate path that omits it. A request with no
   // source, or one outside this list, isn't coming from the site itself;
   // it's a direct hit on this endpoint (bot/script), so reject it before it
-  // reaches Klaviyo or sends anyone a discount code.
+  // reaches Klaviyo or sends anyone an email.
   const KNOWN_SOURCES = new Set(['Footer Signup', 'Homepage Welcome', 'Cart Drawer', 'basin-collection-teaser', 'christmas-release']);
   if (!KNOWN_SOURCES.has(source)) {
     return res.status(400).json({ error: 'Invalid source' });
@@ -184,28 +184,17 @@ ${emailFooter}
 </td></tr></table>
 </body></html>`,
     } : {
-      from: 'Prime Piece <james@primepiece.co.nz>',
+      from: 'James at Prime Piece <james@primepiece.co.nz>',
       to: [email],
       bcc: ['james@primepiece.co.nz'],
-      subject: 'Your 10% off — Prime Piece',
-      html: `
-<div style="font-family:Georgia,serif;max-width:520px;margin:0 auto;color:#2C2A26;background:#F5F1EA;padding:40px 32px;">
-  <p style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#7BA5A8;margin:0 0 16px;">Prime Piece</p>
-  <h1 style="font-size:28px;font-weight:400;margin:0 0 12px;line-height:1.2;">${name ? `Hi ${firstName}, here's your code` : "Here's your code"}</h1>
-  <p style="font-size:15px;color:#554F45;margin:0 0 24px;line-height:1.7;">Thanks for joining the list. Use the code below for <strong>10% off</strong> any ready-made piece in the collection.</p>
-  <div style="background:#E0D9CA;border:1.5px dashed #7BA5A8;padding:16px 24px;text-align:center;margin-bottom:8px;display:inline-block;min-width:200px;">
-    <span style="font-size:26px;letter-spacing:0.2em;font-weight:500;">PRIME10</span>
-  </div>
-  <p style="font-size:11px;color:#8A8275;margin:0 0 24px;">Excludes custom commissions and trade orders.</p>
-  <p style="font-size:14px;color:#554F45;margin:0 0 32px;line-height:1.7;">Each piece is handcrafted, one of one. Once it's gone, it's gone.</p>
-  <a href="https://www.primepiece.co.nz/tables.html" style="background:#2C2A26;color:#F5F1EA;padding:14px 32px;text-decoration:none;font-size:13px;letter-spacing:0.1em;text-transform:uppercase;font-family:sans-serif;">Shop the Collection</a>
-  <p style="font-size:11px;color:#8A8275;margin-top:40px;">Prime Piece &middot; Auckland, New Zealand &middot; primepiece.co.nz</p>
-</div>`,
+      reply_to: 'james@primepiece.co.nz',
+      subject: 'You\u2019re on the list',
+      html: welcomeEmailHtml(),
     };
 
     // Awaited, not fire-and-forget: on Vercel the function can be frozen as
     // soon as the response is sent, which silently dropped this email.
-    // Cart Drawer signups skip this entirely — no discount code promised there,
+    // Cart Drawer signups skip this entirely — no welcome email promised there,
     // so none is sent. James's notification above already captured the lead.
     if (!isCartDrawer) {
       try {
@@ -229,4 +218,30 @@ ${emailFooter}
   }
 
   return res.status(200).json({ success: true });
+}
+
+// The welcome email: early access to new work, no discount. Nothing the visitor typed goes into it.
+export function welcomeEmailHtml() {
+  const site = 'https://www.primepiece.co.nz';
+  const sans = "font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;";
+  const text = `${sans}font-size:16px;line-height:1.65;color:#4B463E;`;
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>You&rsquo;re on the list</title></head>
+<body style="margin:0;padding:0;background:#F5F1EA;">
+<div style="display:none;max-height:0;overflow:hidden;">New collections and one-of-one pieces, before they&rsquo;re announced.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F1EA;"><tr><td align="center" style="padding:36px 20px 44px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;">
+  <tr><td style="padding-bottom:28px;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:0.32em;color:#141311;">PRIME PIECE</td></tr>
+  <tr><td style="line-height:0;"><img src="${site}/home/email-lunar.jpg" width="560" alt="Lunar River, a solid marble bedside table" style="display:block;width:100%;height:auto;border:0;"></td></tr>
+  <tr><td style="padding:34px 0 0;">
+    <h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:36px;line-height:1.12;font-weight:400;color:#141311;">You&rsquo;ll see it first.</h1>
+    <p style="margin:0 0 16px;${text}">Thank you for joining us. When we finish a new piece or open a new collection, you&rsquo;ll hear about it before it&rsquo;s announced.</p>
+    <p style="margin:0 0 28px;${text}">Most of what we make exists once. Each piece begins with a single slab, chosen for its movement, and when it&rsquo;s gone it isn&rsquo;t repeated.</p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#141311;"><a href="${site}/gallery.html" style="display:inline-block;padding:17px 30px;${sans}font-size:15px;color:#F5F1EA;text-decoration:none;">Explore the collection</a></td></tr></table>
+    <p style="margin:30px 0 0;${text}">If you have a room in mind already, reply to this email. It comes straight to me.</p>
+    <p style="margin:18px 0 0;${text}">James Hopwood<br>Founder, Prime Piece</p>
+  </td></tr>
+  <tr><td style="padding-top:36px;"><div style="border-top:1px solid #D5CEC1;padding-top:18px;${sans}font-size:13px;line-height:1.7;color:#6A6358;">Prime Piece, 209B Archers Road, Wairau Valley, Auckland<br>You&rsquo;re receiving this because you signed up at primepiece.co.nz. To stop, reply with &ldquo;unsubscribe&rdquo;.</div></td></tr>
+</table></td></tr></table>
+</body></html>`;
 }
