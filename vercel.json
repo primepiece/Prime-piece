@@ -29,6 +29,7 @@
     { "source": "/basins-launch.html", "destination": "/basins.html", "permanent": true },
     { "source": "/email-lounge-clearance", "destination": "/tables.html", "permanent": true },
     { "source": "/email-lounge-clearance.html", "destination": "/tables.html", "permanent": true },
+    { "source": "/prime-piece-basin-collection-2026.pdf", "destination": "/basins.html", "permanent": false },
     { "source": "/gifts", "destination": "/gifts.html", "permanent": false },
     { "source": "/christmas", "destination": "/christmas.html", "permanent": false },
     { "source": "/christmas-release", "destination": "/christmas.html", "permanent": false },
