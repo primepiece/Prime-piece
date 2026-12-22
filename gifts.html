@@ -613,16 +613,15 @@ document.getElementById('corporate-form').addEventListener('submit', async funct
   }
   btn.disabled = true; btn.textContent = 'Sending…';
   var notes = [
-    '<strong>CORPORATE GIFT QUOTE</strong>',
-    'Company: ' + esc(v('company') || '—'),
-    'Phone: ' + esc(v('phone') || '—'),
-    'How many: ' + esc(v('quantity') || '—'),
-    'Needed by: ' + esc(v('date') || '—'),
-    v('details') ? 'Details: ' + esc(v('details')) : ''
-  ].filter(Boolean).join('<br>');
+    'CORPORATE GIFT QUOTE',
+    'Company: ' + (v('company') || '—'),
+    'How many: ' + (v('quantity') || '—'),
+    'Needed by: ' + (v('date') || '—'),
+    v('details') ? 'Details: ' + v('details') : ''
+  ].filter(Boolean).join('\n');
   try {
     var r = await fetch('/api/enquire', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: v('name'), email: v('email'), piece: 'Corporate gifts', notes: notes }) });
+      body: JSON.stringify({ name: v('name'), email: v('email'), phone: v('phone'), piece: 'Corporate gifts', notes: notes }) });
     if (!r.ok) throw 0;
     f.reset();
     msg.style.color = '#5a8a5a'; msg.textContent = 'Thanks! James will be in touch within one business day with options and pricing.';
