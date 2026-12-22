@@ -1,6 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { markSold } from '../lib/release.js';
-import { markPiecesSold, cancelOpenPayments } from '../lib/stock.js';
+import { markPiecesSold, stockLines, cancelOpenPayments } from '../lib/stock.js';
 import { issueVoucher, spendVoucher, voucherEmailHtml, sendEmail, formatExpiry, escapeHtml, GIFT_CARD_POST_BY } from '../lib/vouchers.js';
 
 // Stripe webhook handler — receives payment_intent.succeeded events.
@@ -62,16 +62,13 @@ export default async function handler(req, res) {
     return res.status(200).json({ received: true });
   }
 
-  // One-of-one pieces: take them off sale before anything else, then close any other checkout
-  // that's still open for them.
+  // Record what sold before anything else, then close any other open checkout that can no longer
+  // be filled. Only paid orders reach here: failed and abandoned payments never touch stock.
   const stockRows = [];
   const pieceIds = (meta.piece_ids || '').split(',').filter(Boolean);
   if (pieceIds.length) {
     try {
-      const { units, conflicts } = await markPiecesSold(pieceIds, pi.id);
-      stockRows.push(`Off sale online: ${units.join(', ')}. The product page still needs marking Sold.`);
-      if (units.includes('table-twin-jade')) stockRows.push('Twin Jade: the set and the single are both off sale now. If one table is left, sell it by enquiry.');
-      if (conflicts.length) stockRows.unshift(`⚠️ SOLD TWICE: ${conflicts.join(', ')} was already sold on another order. One customer needs a refund.`);
+      stockRows.push(...stockLines(await markPiecesSold(pieceIds, pi.id)));
     } catch (err) {
       console.error('Mark sold error:', err);
       stockRows.push(`⚠️ ${pieceIds.join(', ')} could NOT be marked sold, so it can still be bought online. Mark it sold by hand.`);

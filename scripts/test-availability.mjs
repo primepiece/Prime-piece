@@ -1,4 +1,5 @@
-// Checks that sold pieces can't be bought, against a simulated Stripe (no network, no keys).
+// Checks stock: one-offs, several on hand, repeatable, made to order, failed and abandoned
+// payments, and people buying at the same moment, against a simulated Stripe (no network, no keys).
 //   node scripts/test-availability.mjs
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
@@ -43,20 +44,22 @@ globalThis.fetch = async (url, { method = 'GET', body } = {}) => {
 
 const { default: checkout, CATALOG, NOT_SOLD_ONLINE } = await import('../api/checkout.js');
 const { default: webhook } = await import('../api/webhook.js');
-const { SOLD_PIECES } = await import('../lib/stock.js');
+const { SOLD_PIECES, STOCK } = await import('../lib/stock.js');
 const { pageProducts } = await import('../lib/product-feed.js');
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const mkRes = () => ({ code: 200, setHeader() {}, status(c) { this.code = c; return this; }, json(b) { this.body = b; return this; }, send(b) { this.body = b; return this; }, end() { return this; } });
 const buy = async (ids, extra = {}) => { const res = mkRes(); await checkout({ method: 'POST', query: {}, headers: {}, body: { items: ids.map(id => ({ id, price: 1 })), customer: { name: 'Test Buyer', email: 'test@example.com', delivery: 'pickup' }, ...extra } }, res); return res; };
 const get = async query => { const res = mkRes(); await checkout({ method: 'GET', query, headers: {} }, res); return res; };
-const pay = async id => {
-  const pi = intents[id]; pi.status = 'succeeded';
-  const raw = JSON.stringify({ type: 'payment_intent.succeeded', data: { object: pi } });
+const stripeEvent = async (type, id) => {
+  const pi = intents[id];
+  const raw = JSON.stringify({ type, data: { object: pi } });
   const t = Math.floor(Date.now() / 1000);
   const req = Readable.from([Buffer.from(raw)]); req.method = 'POST';
   req.headers = { 'stripe-signature': `t=${t},v1=${createHmac('sha256', 'whtest').update(`${t}.${raw}`).digest('hex')}` };
-  const res = mkRes(); await webhook(req, res); assert.equal(res.code, 200); return emails.at(-1).html;
+  const res = mkRes(); await webhook(req, res); assert.equal(res.code, 200); return res;
 };
+const pay = async id => { intents[id].status = 'succeeded'; const from = emails.length; await stripeEvent('payment_intent.succeeded', id); return emails.slice(from).map(e => e.html).join('\n'); };
+const available = async id => (await buy([id])).code === 200;
 const idOf = r => r.body.clientSecret.split('_secret_')[0];
 const test = async (name, fn) => { await fn(); console.log('ok  ', name); };
 
@@ -93,6 +96,60 @@ await test('by-hand mark sold and re-list work, and need the key', async () => {
   assert.equal((await get({ admin_unmark_sold: '1', key: 'admin', items: 'table-jade-jewel' })).code, 200);
   assert.equal((await buy(['table-jade-jewel'])).code, 200);
   assert.equal((await get({ admin_mark_sold: '1', key: 'admin', items: 'voucher-100' })).code, 400);
+});
+await test('failed payment: stock is untouched, and the customer can try again and pay', async () => {
+  const a = await buy(['table-desert-crown']), id = idOf(a), sent = emails.length;
+  intents[id].status = 'requires_payment_method'; await stripeEvent('payment_intent.payment_failed', id);
+  assert.equal(emails.length, sent); assert.ok(await available('table-desert-crown'));
+  assert.match(await pay(id), /Off sale online: table-desert-crown/); assert.ok(!await available('table-desert-crown'));
+});
+await test('abandoned checkout: never holds a piece, and never takes it off sale', async () => {
+  const left = await buy(['table-midnight-moon']); await stripeEvent('payment_intent.canceled', idOf(left));
+  assert.ok(await available('table-midnight-moon'));
+  assert.match(await pay(idOf(await buy(['table-midnight-moon']))), /Off sale online: table-midnight-moon/);
+  assert.equal(intents[idOf(left)].status, 'canceled');
+});
+await test('several on hand: sells exactly that many, and only then closes other checkouts', async () => {
+  STOCK['board-crystal-mist'] = { qty: 3 };
+  assert.equal((await buy(Array(4).fill('board-crystal-mist'))).code, 400);
+  const a = await buy(['board-crystal-mist']), b = await buy(['board-crystal-mist', 'board-crystal-mist']), c = await buy(['board-crystal-mist']);
+  assert.match(await pay(idOf(a)), /board-crystal-mist: 2 left/);
+  assert.equal(intents[idOf(b)].status, 'requires_payment_method'); assert.equal(intents[idOf(c)].status, 'requires_payment_method');
+  await pay(idOf(a)); // Stripe retrying the webhook uses nothing up
+  assert.match(await pay(idOf(b)), /Off sale online: board-crystal-mist/);
+  assert.equal(intents[idOf(c)].status, 'canceled'); assert.ok(!await available('board-crystal-mist'));
+  await get({ admin_unmark_sold: '1', key: 'admin', items: 'board-crystal-mist' }); // one more made
+  assert.ok(await available('board-crystal-mist')); assert.equal((await buy(['board-crystal-mist', 'board-crystal-mist'])).code, 400);
+});
+await test('several on hand: a numbered design is not confused with a second piece', async () => {
+  STOCK['board-burgundy-red'] = { qty: 2 };
+  await pay(idOf(await buy(['board-burgundy-red']))); await pay(idOf(await buy(['board-burgundy-red'])));
+  assert.ok(!await available('board-burgundy-red')); assert.ok(await available('board-burgundy-red-2'));
+});
+await test('repeatable: any number of orders, never marked sold, never discontinued', async () => {
+  STOCK['plinth-navarro'] = { repeat: true };
+  const open = await buy(['plinth-navarro']);
+  for (let i = 0; i < 3; i++) assert.doesNotMatch(await pay(idOf(await buy(['plinth-navarro']))), /Off sale|SOLD TWICE/);
+  assert.equal(intents[idOf(open)].status, 'requires_payment_method'); assert.ok(await available('plinth-navarro'));
+  assert.ok(!Object.keys(products).some(p => p.includes('navarro')));
+});
+await test('made to order: enquiry only; a ready basin that sells can still be made to order', async () => {
+  for (const id of Object.keys(CATALOG).filter(i => i.startsWith('basin-') && i !== 'basin-beige')) assert.notEqual((await buy([id])).code, 200, id);
+  await pay(idOf(await buy(['basin-beige'])));
+  const r = await buy(['basin-beige']); assert.equal(r.code, 409); assert.match(r.body.error, /made to order/);
+});
+await test('ten people paying at the same moment: one gets it, nine are flagged', async () => {
+  const orders = await Promise.all(Array.from({ length: 10 }, () => buy(['table-obsidian-storm'])));
+  const from = emails.length;
+  await Promise.all(orders.map(o => { intents[idOf(o)].status = 'succeeded'; return stripeEvent('payment_intent.succeeded', idOf(o)); }));
+  assert.equal(emails.slice(from).filter(e => /SOLD TWICE/.test(e.html)).length, 9);
+});
+await test('ten at the same moment for three on hand: three filled, seven flagged', async () => {
+  STOCK['board-emerald-veil'] = { qty: 3 };
+  const orders = await Promise.all(Array.from({ length: 10 }, () => buy(['board-emerald-veil'])));
+  const from = emails.length;
+  await Promise.all(orders.map(o => { intents[idOf(o)].status = 'succeeded'; return stripeEvent('payment_intent.succeeded', idOf(o)); }));
+  assert.equal(emails.slice(from).filter(e => /SOLD TWICE/.test(e.html)).length, 7);
 });
 await test('Christmas Release still works', async () => {
   const r = await buy(['release-red']); assert.equal(r.code, 200); await pay(idOf(r));

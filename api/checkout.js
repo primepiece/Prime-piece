@@ -1,5 +1,5 @@
 import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold, unmarkSold } from '../lib/release.js';
-import { SOLD_PIECES, isPiece, unitsOf, soldListings, markPiecesSold, unmarkPiecesSold, cancelOpenPayments } from '../lib/stock.js';
+import { SOLD_PIECES, isPiece, afterSale, soldListings, checkCart, stockLines, markPiecesSold, unmarkPiecesSold, cancelOpenPayments } from '../lib/stock.js';
 import { buildProductFeed } from '../lib/product-feed.js';
 import { VOUCHER_VALUES, isVoucher, findVoucher, spendVoucher, issueVoucher, voucherEmailHtml, sendEmail, GIFT_CARD_LIVE, GIFT_CARD_PRICE } from '../lib/vouchers.js';
 
@@ -138,7 +138,7 @@ export const NOT_SOLD_ONLINE = new Set([
   'table-desert-drift-2', 'table-desert-drift-ii', 'table-gold-rush', 'table-golden-hour',
   'table-midnight-river', 'table-midnight-wave', 'table-mountain-breeze',
   'table-patagonia-platinum', 'table-pietra-noir', 'table-white-haven',
-  // One-of-one pieces that have sold and show as Sold on their page (lib/stock.js).
+  // Pieces that have sold and show as Sold on their page (lib/stock.js).
   ...SOLD_PIECES,
 ]);
 
@@ -280,7 +280,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: `Unknown product: ${item.id}` });
     }
     if (SOLD_PIECES.has(item.id)) {
-      return res.status(409).json({ error: `Sorry, ${product.name} has sold. Remove it from your cart to continue.` });
+      return res.status(409).json({ error: `Sorry, the ${product.name} we had ready has sold. Remove it from your cart to continue. ${afterSale(item.id)}` });
     }
     if (NOT_SOLD_ONLINE.has(item.id)) {
       console.error('Product not sold online:', item.id);
@@ -289,20 +289,22 @@ export default async function handler(req, res) {
     resolved.push(product);
   }
 
-  // One-of-one pieces: each can be in the cart once, and only if it hasn't already sold.
+  // Is everything in the cart still here? (lib/stock.js: one-offs, several on hand, repeatable.)
   const pieceIds = items.map(item => item.id).filter(isPiece);
   if (pieceIds.length) {
-    const units = unitsOf(pieceIds);
-    if (new Set(units).size !== units.length) {
-      return res.status(400).json({ error: 'Your cart has the same one-of-one piece in it twice. Remove one to continue.' });
-    }
-    let gone;
-    try { gone = await soldListings(pieceIds); } catch (err) {
+    let cart;
+    try { cart = await checkCart(pieceIds); } catch (err) {
       console.error('Sold check error:', err);
       return res.status(503).json({ error: 'We couldn\'t confirm your pieces are still available. Please try again in a moment.' });
     }
-    if (gone.length) {
-      return res.status(409).json({ error: `Sorry, ${gone.map(id => CATALOG[id].name).join(' and ')} ${gone.length > 1 ? 'have' : 'has'} just sold. Remove ${gone.length > 1 ? 'them' : 'it'} from your cart to continue.` });
+    if (cart.gone.length) {
+      const [first] = cart.gone;
+      return res.status(409).json({ error: cart.gone.length > 1
+        ? `Sorry, ${cart.gone.map(id => CATALOG[id].name).join(' and ')} have just sold. Remove them from your cart to continue. ${afterSale(first)}`
+        : `Sorry, the ${CATALOG[first].name} we had ready has just sold. Remove it from your cart to continue. ${afterSale(first)}` });
+    }
+    if (cart.short.length) {
+      return res.status(400).json({ error: `Your cart has more of ${cart.short.map(id => CATALOG[id].name).join(' and ')} than we have ready. Remove one to continue.` });
     }
   }
 
@@ -559,10 +561,7 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
   let stockNote = '';
   if (pieceIds.length) {
     try {
-      const { units, conflicts } = await markPiecesSold(pieceIds, ref);
-      stockNote = conflicts.length
-        ? `⚠️ SOLD TWICE: ${conflicts.join(', ')} was already sold on another order. Contact both customers.`
-        : `Marked sold: ${units.join(', ')}`;
+      stockNote = stockLines(await markPiecesSold(pieceIds, ref)).join('<br>');
       await cancelOpenPayments(pieceIds);
     } catch (err) {
       console.error('Mark sold error:', err);
