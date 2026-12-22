@@ -1,4 +1,5 @@
 import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold, unmarkSold } from '../lib/release.js';
+import { SOLD_PIECES, isPiece, unitsOf, soldListings, markPiecesSold, unmarkPiecesSold, cancelOpenPayments } from '../lib/stock.js';
 import { buildProductFeed } from '../lib/product-feed.js';
 import { VOUCHER_VALUES, isVoucher, findVoucher, spendVoucher, issueVoucher, voucherEmailHtml, sendEmail, GIFT_CARD_LIVE, GIFT_CARD_PRICE } from '../lib/vouchers.js';
 
@@ -137,6 +138,8 @@ export const NOT_SOLD_ONLINE = new Set([
   'table-desert-drift-2', 'table-desert-drift-ii', 'table-gold-rush', 'table-golden-hour',
   'table-midnight-river', 'table-midnight-wave', 'table-mountain-breeze',
   'table-patagonia-platinum', 'table-pietra-noir', 'table-white-haven',
+  // One-of-one pieces that have sold and show as Sold on their page (lib/stock.js).
+  ...SOLD_PIECES,
 ]);
 
 // PRIME10 is the sign-up offer: 10% off a ready-made piece for anyone who signs up, no
@@ -175,10 +178,12 @@ export default async function handler(req, res) {
   // file: Hobby function limit.) See lib/product-feed.js for what goes in it.
   if (req.method === 'GET' && req.query && req.query.feed === 'products') {
     try {
+      // Pieces sold online since the pages were last edited are left out too.
+      const justSold = await soldListings(Object.keys(CATALOG)).catch(err => { console.error('Feed sold check error:', err); return []; });
       const { xml } = await buildProductFeed({
         root: process.cwd(),
         catalog: CATALOG,
-        notSoldOnline: NOT_SOLD_ONLINE,
+        notSoldOnline: new Set([...NOT_SOLD_ONLINE, ...justSold]),
         delivery: { fee: DELIVERY_FLAT_FEE, threshold: FREE_DELIVERY_THRESHOLD },
         releaseLive: RELEASE_LIVE,
         soldItems,
@@ -193,8 +198,8 @@ export default async function handler(req, res) {
     }
   }
 
-  // GET /api/checkout?admin_mark_sold=1&key=...&items=... — manually mark Christmas Release
-  // boards sold (e.g. sold in person, not through checkout). Protected by ADMIN_ACTION_KEY.
+  // GET /api/checkout?admin_mark_sold=1&key=...&items=... — manually mark one-of-one
+  // pieces or Christmas Release boards sold (e.g. sold in person, not through checkout). Protected by ADMIN_ACTION_KEY.
   // (Lives here rather than its own file: Hobby function limit.)
   if (req.method === 'GET' && req.query && req.query.admin_mark_sold) {
     res.setHeader('Cache-Control', 'no-store');
@@ -203,19 +208,21 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: 'Forbidden' });
     }
     const itemIds = String(items || '').split(',').map(s => s.trim()).filter(Boolean);
-    const invalid = itemIds.filter(id => !isRelease(id));
+    const invalid = itemIds.filter(id => !CATALOG[id] || !(isRelease(id) || isPiece(id)));
     if (!itemIds.length || invalid.length) {
-      return res.status(400).json({ error: 'Pass items=release-red,release-green (valid Christmas Release ids only)', invalid });
+      return res.status(400).json({ error: 'Pass items=table-jade-jewel,release-red (catalogue ids, not vouchers)', invalid });
     }
     try {
       const boards = await markSold(itemIds, 'manual-admin');
-      return res.status(200).json({ ok: true, markedSold: boards });
+      const { units } = await markPiecesSold(itemIds, 'manual-admin');
+      await cancelOpenPayments(itemIds);
+      return res.status(200).json({ ok: true, markedSold: [...boards, ...units] });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }
   }
 
-  // GET /api/checkout?admin_unmark_sold=1&key=...&items=... — put a Christmas Release board
+  // GET /api/checkout?admin_unmark_sold=1&key=...&items=... — put a piece or board
   // back on sale (a reservation fell through, a sale was cancelled). Protected by ADMIN_ACTION_KEY.
   if (req.method === 'GET' && req.query && req.query.admin_unmark_sold) {
     res.setHeader('Cache-Control', 'no-store');
@@ -224,13 +231,14 @@ export default async function handler(req, res) {
       return res.status(403).json({ error: 'Forbidden' });
     }
     const itemIds = String(items || '').split(',').map(s => s.trim()).filter(Boolean);
-    const invalid = itemIds.filter(id => !isRelease(id));
+    const invalid = itemIds.filter(id => !CATALOG[id] || !(isRelease(id) || isPiece(id)));
     if (!itemIds.length || invalid.length) {
-      return res.status(400).json({ error: 'Pass items=release-red,release-green (valid Christmas Release ids only)', invalid });
+      return res.status(400).json({ error: 'Pass items=table-jade-jewel,release-red (catalogue ids, not vouchers)', invalid });
     }
     try {
       const boards = await unmarkSold(itemIds);
-      return res.status(200).json({ ok: true, markedAvailable: boards });
+      const units = await unmarkPiecesSold(itemIds);
+      return res.status(200).json({ ok: true, markedAvailable: [...boards, ...units] });
     } catch (err) {
       return res.status(500).json({ error: err.message });
     }
@@ -271,11 +279,31 @@ export default async function handler(req, res) {
       console.error('Unknown product id:', item.id);
       return res.status(400).json({ error: `Unknown product: ${item.id}` });
     }
+    if (SOLD_PIECES.has(item.id)) {
+      return res.status(409).json({ error: `Sorry, ${product.name} has sold. Remove it from your cart to continue.` });
+    }
     if (NOT_SOLD_ONLINE.has(item.id)) {
       console.error('Product not sold online:', item.id);
       return res.status(400).json({ error: `${product.name} isn't available to buy online — please get in touch and we'll help.` });
     }
     resolved.push(product);
+  }
+
+  // One-of-one pieces: each can be in the cart once, and only if it hasn't already sold.
+  const pieceIds = items.map(item => item.id).filter(isPiece);
+  if (pieceIds.length) {
+    const units = unitsOf(pieceIds);
+    if (new Set(units).size !== units.length) {
+      return res.status(400).json({ error: 'Your cart has the same one-of-one piece in it twice. Remove one to continue.' });
+    }
+    let gone;
+    try { gone = await soldListings(pieceIds); } catch (err) {
+      console.error('Sold check error:', err);
+      return res.status(503).json({ error: 'We couldn\'t confirm your pieces are still available. Please try again in a moment.' });
+    }
+    if (gone.length) {
+      return res.status(409).json({ error: `Sorry, ${gone.map(id => CATALOG[id].name).join(' and ')} ${gone.length > 1 ? 'have' : 'has'} just sold. Remove ${gone.length > 1 ? 'them' : 'it'} from your cart to continue.` });
+    }
   }
 
   // Christmas Release: one of each, so check nothing has sold (or overlaps in the cart).
@@ -398,7 +426,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ clientSecret: null, amount: 0, pairSaving, voucherCoversAll: true, voucher: voucherInfo,
         promo: { code, applied: discount > 0, discount, message: promoMessage } });
     }
-    return placeVoucherOrder({ res, voucher, voucherApplied, customer, deliveryMode, itemsLabel, code, discount, releaseIds });
+    return placeVoucherOrder({ res, voucher, voucherApplied, customer, deliveryMode, itemsLabel, code, discount, releaseIds, pieceIds });
   }
 
   const body = new URLSearchParams({
@@ -426,6 +454,7 @@ export default async function handler(req, res) {
     'metadata[voucher_balance]': voucher ? voucher.balance.toString() : '0',
     'metadata[voucher_no_expiry]': voucher && !voucher.expiresAt ? '1' : '',
     'metadata[release_items]': releaseIds.join(','),
+    'metadata[piece_ids]': pieceIds.join(','),
     'metadata[gift_card]': giftCard ? giftCard.mode : '',
     'metadata[gift_card_fee]': giftCardFee.toString(),
     'metadata[gift_card_to]': giftCard ? giftCard.to : '',
@@ -514,7 +543,7 @@ async function updatablePaymentIntent(id, secretKey) {
 
 // An order paid in full by a gift voucher. Spends the voucher, sends any change as a new
 // voucher, and emails James and the customer — the same jobs the webhook does for a paid order.
-async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliveryMode, itemsLabel, code, discount, releaseIds }) {
+async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliveryMode, itemsLabel, code, discount, releaseIds, pieceIds }) {
   const ref = `voucher-${voucher.code}`;
   let spent;
   try {
@@ -526,6 +555,19 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
   if (!spent) return res.status(400).json({ error: 'This voucher has already been used.' });
   if (releaseIds.length) {
     try { await markSold(releaseIds, ref); } catch (err) { console.error('Release mark sold error:', err); }
+  }
+  let stockNote = '';
+  if (pieceIds.length) {
+    try {
+      const { units, conflicts } = await markPiecesSold(pieceIds, ref);
+      stockNote = conflicts.length
+        ? `⚠️ SOLD TWICE: ${conflicts.join(', ')} was already sold on another order. Contact both customers.`
+        : `Marked sold: ${units.join(', ')}`;
+      await cancelOpenPayments(pieceIds);
+    } catch (err) {
+      console.error('Mark sold error:', err);
+      stockNote = stockNote || '⚠️ These pieces could NOT be marked sold, so they can still be bought online. Mark them sold by hand.';
+    }
   }
 
   const firstName = (customer.name || '').split(' ')[0];
@@ -551,6 +593,7 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
         ${row('Phone', customer.phone || '—')}${row('Items', itemsLabel)}${row('Delivery', deliveryMode)}
         ${customer.address ? row('Address', customer.address) : ''}
         ${row('Voucher', `${voucher.code} — $${voucherApplied} used of $${voucher.balance}`)}
+        ${stockNote ? row('Stock', stockNote) : ''}
         ${change ? row('Change issued', `${change.code} ($${remaining})`) : ''}
         ${discount > 0 ? row('Promo', code) : ''}${customer.notes ? row('Notes', customer.notes) : ''}
       </table><p style="font-size:12px;color:#999;">No card payment was taken. Reply to the customer to arrange delivery or pickup.</p></div>`,

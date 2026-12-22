@@ -1,5 +1,6 @@
 import { createHmac } from 'node:crypto';
 import { markSold } from '../lib/release.js';
+import { markPiecesSold, cancelOpenPayments } from '../lib/stock.js';
 import { issueVoucher, spendVoucher, voucherEmailHtml, sendEmail, formatExpiry, escapeHtml, GIFT_CARD_POST_BY } from '../lib/vouchers.js';
 
 // Stripe webhook handler — receives payment_intent.succeeded events.
@@ -59,6 +60,23 @@ export default async function handler(req, res) {
   if (!email) {
     console.error('Webhook: no email in PaymentIntent metadata', pi.id);
     return res.status(200).json({ received: true });
+  }
+
+  // One-of-one pieces: take them off sale before anything else, then close any other checkout
+  // that's still open for them.
+  const stockRows = [];
+  const pieceIds = (meta.piece_ids || '').split(',').filter(Boolean);
+  if (pieceIds.length) {
+    try {
+      const { units, conflicts } = await markPiecesSold(pieceIds, pi.id);
+      stockRows.push(`Off sale online: ${units.join(', ')}. The product page still needs marking Sold.`);
+      if (units.includes('table-twin-jade')) stockRows.push('Twin Jade: the set and the single are both off sale now. If one table is left, sell it by enquiry.');
+      if (conflicts.length) stockRows.unshift(`⚠️ SOLD TWICE: ${conflicts.join(', ')} was already sold on another order. One customer needs a refund.`);
+    } catch (err) {
+      console.error('Mark sold error:', err);
+      stockRows.push(`⚠️ ${pieceIds.join(', ')} could NOT be marked sold, so it can still be bought online. Mark it sold by hand.`);
+    }
+    try { await cancelOpenPayments(pieceIds, pi.id); } catch (err) { console.error('Cancel open payments error:', err); }
   }
 
   const klaviyoKey = process.env.KLAVIYO_API_KEY;
@@ -134,7 +152,7 @@ export default async function handler(req, res) {
   // spent (sending any change as a new voucher). Codes are derived from the PaymentIntent id,
   // so a retried webhook finds the same vouchers rather than issuing new ones.
   const firstName = name ? name.split(' ')[0] : '';
-  const voucherRows = [];
+  const voucherRows = [...stockRows];
   const bought = (meta.vouchers_purchased || '').split(',').map(Number).filter(n => n > 0);
   const card = meta.gift_card; // 'post', 'pickup' or '' — the printed gift card add-on
   const cardNote = card === 'post'

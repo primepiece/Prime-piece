@@ -981,6 +981,9 @@
     });
 
     if (error) {
+      // The server cancels an open payment when someone else buys the piece first: ask it again
+      // so the customer sees which piece has sold rather than a Stripe error.
+      if (error.payment_intent && error.payment_intent.status === 'canceled') { elements = null; await initStripe(); return; }
       showError(error.message);
       document.getElementById('pay-btn').disabled = false;
       document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(discountedTotal) + ' NZD →';
