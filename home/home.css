@@ -40,9 +40,6 @@ body.home { margin: 0; background: var(--cream); color: var(--ink); font: 400 17
 /* Header: same component as the rest of the site, set a little larger for legibility */
 .home .pp-promo { padding: 0 16px; }
 .home .pp-promo a { letter-spacing: 0.1em; font-size: 13px; }
-.home nav.site-nav .nav-links a, .home nav.site-nav .nav-dd-toggle { font-size: 13px; letter-spacing: .1em; }
-.home nav.site-nav .nav-links { gap: clamp(20px, 2.6vw, 44px); }
-.home nav.site-nav { padding-inline: var(--gutter) !important; }
 .home nav.site-nav .logo { color: var(--ink) !important; }
 
 /* Hero */

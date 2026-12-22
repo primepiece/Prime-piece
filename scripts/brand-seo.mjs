@@ -17,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://www.primepiece.co.nz/';
 const INSTAGRAM = 'https://www.instagram.com/prime.piece/';
-const FOOTER_BRAND_DESC = 'Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.';
+const FOOTER_BRAND_DESC = 'Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. Tables, plinths and boards crafted in Auckland, plus carefully sourced natural stone basins.';
 
 // The Organization is defined in full on index.html and about.html; posts reference it by @id.
 const ORG_REF = { '@type': 'Organization', '@id': SITE + '#organization', name: 'Prime Piece', url: SITE };

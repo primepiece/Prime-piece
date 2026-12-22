@@ -181,7 +181,7 @@ ${emailHeader}
   <p style="margin:16px 0 0;font-size:14px;line-height:1.8;color:#554F45;">Our natural stone vessel basin collection launches on <strong>14 September 2026</strong>. You'll hear from us first — before anyone else gets access.</p>
 </td></tr>
 <tr><td style="padding-bottom:40px;border-bottom:1px solid rgba(44,42,38,0.12);">
-  <p style="margin:0;font-size:13px;line-height:1.9;color:#554F45;">Each basin is natural stone, internationally sourced: marble, onyx and travertine. Made to order, 6–8 week lead time. Questions before launch? Reply to this email or call James directly on <a href="tel:0211466990" style="color:#141311;text-decoration:none;">021 146 6990</a>.</p>
+  <p style="margin:0;font-size:13px;line-height:1.9;color:#554F45;">The collection is internationally sourced, and each basin&rsquo;s material is named on its page. Most are made to order, and we confirm the lead time in writing before you pay a deposit. Questions? Reply to this email or call James directly on <a href="tel:0211466990" style="color:#141311;text-decoration:none;">021 146 6990</a>.</p>
 </td></tr>
 ${emailFooter}
 </table>
@@ -240,7 +240,7 @@ export function welcomeEmailHtml(unsubscribe) {
   <tr><td style="padding:34px 0 0;">
     <h1 style="margin:0 0 18px;font-family:Georgia,'Times New Roman',serif;font-size:36px;line-height:1.12;font-weight:400;color:#141311;">You&rsquo;ll see it first.</h1>
     <p style="margin:0 0 16px;${text}">Thank you for joining us. When there&rsquo;s a new piece or a new collection, you&rsquo;ll hear about it before it&rsquo;s announced.</p>
-    <p style="margin:0 0 28px;${text}">Our tables, plinths and boards are made in Auckland. Our basins are natural stone, sourced from overseas. No two pieces of stone carry the same veining, so no two pieces are identical.</p>
+    <p style="margin:0 0 28px;${text}">Some of what we offer is crafted here in Auckland. Some comes from collections we source carefully from makers overseas. Every piece is chosen for its material, its character and how it will live in a room, and each listing tells you what it&rsquo;s made of.</p>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td style="background:#141311;"><a href="${site}/gallery.html" style="display:inline-block;padding:17px 30px;${sans}font-size:15px;color:#F5F1EA;text-decoration:none;">Explore the collection</a></td></tr></table>
     <p style="margin:30px 0 0;${text}">If you have a room in mind already, reply to this email. It comes straight to me.</p>
     <p style="margin:18px 0 0;${text}">James Hopwood<br>Founder, Prime Piece</p>

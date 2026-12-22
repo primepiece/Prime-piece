@@ -64,7 +64,7 @@ export default async function handler(req, res) {
       </div>
       <div style="padding:0 32px 32px;">
         <p style="font-size:14px;line-height:1.75;color:#444;margin-bottom:18px;">Your enquiry about <strong style="color:#141311;">${productLine}</strong> has come through. James will be in touch personally within 24 hours.</p>
-        <p style="font-size:14px;line-height:1.75;color:#444;margin-bottom:24px;">Every basin is natural stone, so no two are identical. If you have questions in the meantime, text James directly:</p>
+        <p style="font-size:14px;line-height:1.75;color:#444;margin-bottom:24px;">If you have questions in the meantime, text James directly:</p>
         <a href="sms:+64211466990" style="display:inline-block;padding:12px 24px;background:#141311;color:#fff;text-decoration:none;font-size:12px;letter-spacing:0.22em;text-transform:uppercase;border-radius:1px;margin-bottom:28px;">Text James — 021 146 6990</a>
         <p style="font-size:12px;color:#6A6358;margin-top:8px;padding-top:20px;border-top:1px solid #eee;">Prime Piece · Wairau Valley, Auckland NZ · <a href="https://www.primepiece.co.nz" style="color:#6A6358;">primepiece.co.nz</a></p>
       </div>
