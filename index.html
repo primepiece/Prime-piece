@@ -243,482 +243,43 @@
   ]
 }
 </script>
-<link rel="preload" as="image" href="hero-mobile.webp" media="(max-width: 768px)" fetchpriority="high">
-<link rel="preload" as="image" href="hero.webp" media="(min-width: 769px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="home/hero-arabesque-1100.webp" imagesrcset="home/hero-arabesque-720.webp 720w, home/hero-arabesque-1100.webp 1100w, home/hero-arabesque-1346.webp 1346w" imagesizes="(max-width: 860px) 100vw, 64vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter+Tight:wght@300;400;500;600&family=Dancing+Script:wght@400;500&display=swap"></noscript>
-<style>
-  :root {
-    --cream: #F5F1EA;
-    --cream-soft: #EBE5DA;
-    --cream-deep: #E0D9CA;
-    --sage: #7BA5A8;
-    --sage-deep: #5D8588;
-    --sage-soft: #A8C3C5;
-    --ink: #2C2A26;
-    --ink-soft: #554F45;
-    --stone: #8A8275;
-    --line: rgba(44, 42, 38, 0.12);
-    --line-inv: rgba(255, 255, 255, 0.08);
-    --gold: #C9A96E;
-    --display: 'Cormorant Garamond', serif;
-    --script: 'Dancing Script', cursive;
-    --body: 'Inter Tight', -apple-system, sans-serif;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--cream); color: var(--ink); font-family: var(--body); font-weight: 300; line-height: 1.5; overflow-x: hidden; letter-spacing: 0.01em; }
-  .promo-bar { background: var(--ink); color: rgba(255,255,255,0.8); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; position: relative; z-index: 99; }
-  .promo-bar:hover { background: #1a1814; }
-  .promo-marquee-bar { padding: 0; }
-  .promo-marquee-track { display: flex; white-space: nowrap; animation: marquee 28s linear infinite; padding: 11px 0; }
-  .promo-marquee-track:hover { animation-play-state: paused; }
-  .promo-marquee-item { display: inline-block; padding-right: 60px; flex-shrink: 0; }
-  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-33.333%); } }
-  .promo-bar a { color: var(--gold); text-decoration: none; font-weight: 700; }
-  .promo-bar a:hover { text-decoration: underline; }
-  .promo-dot { display: inline-block; width: 6px; height: 6px; background: #b8800a; border-radius: 50%; margin-right: 10px; vertical-align: middle; animation: pulse 2s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
-
-
-
-  nav { position: fixed; top: 0; left: 0; right: 0; padding: 32px 56px; display: flex; justify-content: space-between; align-items: center; z-index: 100; transition: all 0.5s ease; }
-  nav.scrolled { background: rgba(245, 241, 234, 0.96); backdrop-filter: blur(20px); border-bottom: 1px solid var(--line); padding: 18px 56px; }
-  .logo-wrap { display: flex; flex-direction: column; line-height: 1; text-decoration: none; }
-  .logo { font-family: var(--display); font-size: 20px; font-weight: 400; letter-spacing: 0.35em; color: #fff; transition: color 0.5s; }
-  .logo-sub { font-family: var(--script); font-size: 12px; color: rgba(255,255,255,0.65); margin-top: 3px; transition: color 0.5s; }
-  nav.scrolled .logo { color: var(--sage); }
-  nav.scrolled .logo-sub { color: var(--sage); }
-  .nav-links { display: flex; gap: 44px; list-style: none; align-items: center; }
-  .nav-links a { color: rgba(255,255,255,0.72); text-decoration: none; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500; transition: color 0.3s; }
-  .nav-links a:hover { color: #fff; }
-  nav.scrolled .nav-links a { color: var(--ink-soft); }
-  nav.scrolled .nav-links a:hover { color: var(--sage); }
-  .nav-shop-link { display: inline-flex !important; align-items: center; gap: 6px; padding: 8px 16px !important; border: 1px solid rgba(255,255,255,0.45) !important; border-radius: 1px; color: #fff !important; transition: all 0.3s !important; letter-spacing: 0.28em; }
-  .nav-shop-link:hover { background: rgba(255,255,255,0.1) !important; border-color: rgba(255,255,255,0.85) !important; color: #fff !important; }
-  nav.scrolled .nav-shop-link { border-color: var(--sage) !important; color: var(--sage) !important; background: transparent !important; }
-  nav.scrolled .nav-shop-link:hover { background: var(--sage) !important; color: var(--cream) !important; }
-
-  .hero { height: 100vh; min-height: 680px; position: relative; display: flex; align-items: flex-end; padding: 0 56px 88px; background: url('hero.webp') center/cover no-repeat; }
-  .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(18,15,12,0.30) 0%, rgba(18,15,12,0.18) 40%, rgba(18,15,12,0.82) 100%); }
-  .hero-content { position: relative; z-index: 2; max-width: 720px; }
-  .eyebrow { font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase; color: var(--sage-soft); margin-bottom: 22px; font-weight: 500; display: flex; align-items: center; gap: 14px; }
-  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--sage-soft); flex-shrink: 0; }
-  h1 { font-family: var(--display); font-weight: 300; font-size: clamp(48px, 6.5vw, 100px); line-height: 1.0; letter-spacing: -0.02em; color: #fff; margin-bottom: 22px; }
-  .hero-sub { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.65); max-width: 460px; margin-bottom: 40px; font-weight: 300; }
-
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; text-decoration: none; border: 1px solid var(--sage); color: var(--sage); background: transparent; cursor: pointer; transition: all 0.3s ease; font-family: var(--body); font-weight: 500; border-radius: 1px; }
-  .btn:hover { background: var(--sage); color: var(--cream); }
-  .btn-primary { background: var(--sage); color: var(--cream); }
-  .btn-primary:hover { background: var(--sage-deep); border-color: var(--sage-deep); }
-  .btn-ghost { border-color: rgba(255,255,255,0.55); color: #fff; background: transparent; }
-  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.85); color: #fff; }
-  .btn-dark { border-color: rgba(255,255,255,0.28); color: rgba(255,255,255,0.75); background: transparent; }
-  .btn-dark:hover { background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.55); color: #fff; }
-  .btn-arrow { transition: transform 0.3s; }
-  .btn:hover .btn-arrow { transform: translateX(4px); }
-  .btn-group { display: flex; gap: 14px; flex-wrap: wrap; }
-  .hero-btn-group { align-items: center; gap: 32px; }
-  .hero-textlink { display: inline-flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500; color: rgba(255,255,255,0.82); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 5px; transition: color 0.3s, border-color 0.3s; }
-  .hero-textlink:hover { color: #fff; border-color: rgba(255,255,255,0.85); }
-  .hero-textlink:hover .btn-arrow { transform: translateX(4px); }
-  .hero-textlink .btn-arrow { transition: transform 0.3s; }
-
-  .section-label { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 14px; display: block; }
-  h2 { font-family: var(--display); font-weight: 300; font-size: clamp(36px, 4.5vw, 62px); line-height: 1.0; letter-spacing: -0.01em; color: var(--ink); }
-  h2 em { font-family: var(--script); font-style: normal; color: var(--sage); font-size: 0.88em; font-weight: 500; }
-
-  .founder-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 680px; border-top: 48px solid var(--cream-deep); background: var(--cream); }
-  .founder-img-col { position: relative; overflow: hidden; background: var(--cream-deep); }
-  .founder-img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-  .founder-copy-col { padding: 96px 80px; display: flex; flex-direction: column; justify-content: center; border-left: 1px solid var(--line); }
-  .founder-eyebrow { font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
-  .founder-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--sage); flex-shrink: 0; }
-  .founder-name { font-family: var(--display); font-size: clamp(42px, 4.5vw, 68px); font-weight: 300; letter-spacing: -0.025em; line-height: 0.9; color: var(--ink); margin-bottom: 10px; }
-  .founder-title { font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 40px; }
-  .founder-divider { width: 32px; height: 1px; background: var(--sage); opacity: 0.4; margin-bottom: 36px; }
-  .founder-bio p { font-size: 15px; color: var(--ink-soft); line-height: 1.9; max-width: 400px; margin-bottom: 18px; }
-  .founder-bio p:last-child { margin-bottom: 0; }
-  .founder-detail { margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; gap: 44px; flex-wrap: wrap; }
-  .founder-detail-label { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 5px; }
-  .founder-detail-val { font-family: var(--display); font-size: 17px; color: var(--ink); font-weight: 300; letter-spacing: -0.01em; }
-
-  .voucher-section { background: var(--cream-soft); padding: 104px 80px; overflow: hidden; }
-  .voucher-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
-  .voucher-section h2 em { color: var(--sage); }
-  .voucher-desc { font-size: 15px; line-height: 1.75; color: var(--ink-soft); max-width: 460px; margin: 22px 0 22px; }
-  .voucher-points { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-bottom: 32px; }
-  .voucher-points span { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .voucher-fan { position: relative; display: block; height: 400px; }
-  .voucher-fan img { position: absolute; width: 64%; box-shadow: 0 26px 54px rgba(44,42,38,0.22); border-radius: 2px; transition: transform 0.5s ease; }
-  .voucher-fan img:nth-child(1) { left: 0; top: 60px; transform: rotate(-8deg); }
-  .voucher-fan img:nth-child(2) { left: 18%; top: 20px; transform: rotate(-1deg); z-index: 1; }
-  .voucher-fan img:nth-child(3) { left: 36%; top: 80px; transform: rotate(7deg); z-index: 2; }
-  .voucher-fan:hover img:nth-child(1) { transform: rotate(-11deg) translateX(-10px); }
-  .voucher-fan:hover img:nth-child(3) { transform: rotate(10deg) translateX(10px); }
-  @media (max-width: 900px) {
-    .voucher-section { padding: 72px 24px; }
-    .voucher-inner { grid-template-columns: 1fr; gap: 24px; }
-    .voucher-fan { height: 250px; }
-  }
-  .trade-banner { background: var(--ink); padding: 96px 80px; }
-  .trade-banner-inner { max-width: 1320px; margin: 0 auto; display: flex; justify-content: flex-start; align-items: center; gap: 100px; flex-wrap: wrap; }
-  .trade-banner-copy { max-width: 560px; }
-  .trade-banner-copy h2 { font-size: clamp(32px, 3.6vw, 52px); color: #fff; }
-  .trade-banner-copy h2 em { font-family: var(--script); font-style: normal; color: var(--sage-soft); font-size: 0.88em; font-weight: 500; }
-  .trade-banner-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.8; margin-top: 18px; max-width: 460px; }
-  .trade-banner-stats { display: flex; flex-direction: column; gap: 26px; flex-shrink: 0; }
-  .trade-stat { border-left: 1px solid rgba(255,255,255,0.18); padding-left: 20px; }
-  .trade-stat-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 6px; }
-  .trade-stat-val { font-family: var(--display); font-size: 18px; color: #fff; font-weight: 300; letter-spacing: -0.01em; }
-
-  .showroom-section { display: grid; grid-template-columns: 1fr 1fr; min-height: 620px; border-top: 1px solid var(--line); }
-  .showroom-img-col { position: relative; overflow: hidden; background: var(--cream-deep); }
-  .showroom-map { width: 100%; height: 100%; min-height: 620px; border: none; display: block; filter: grayscale(20%) contrast(0.95); }
-  .showroom-copy-col { padding: 96px 80px; display: flex; flex-direction: column; justify-content: center; background: var(--ink); }
-  .showroom-eyebrow { font-size: 10px; letter-spacing: 0.36em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
-  .showroom-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--sage-soft); opacity: 0.6; flex-shrink: 0; }
-  .showroom-copy-col h2 { color: #fff; margin-bottom: 20px; }
-  .showroom-copy-col h2 em { color: var(--sage-soft); font-family: var(--script); font-style: normal; font-size: 0.88em; }
-  .showroom-copy-col > p { font-size: 15px; color: rgba(255,255,255,0.45); line-height: 1.9; max-width: 400px; margin-bottom: 44px; }
-  .showroom-details { border-top: 1px solid var(--line-inv); margin-bottom: 44px; }
-  .showroom-detail { padding: 14px 0; border-bottom: 1px solid var(--line-inv); display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  .showroom-detail-label { font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; flex-shrink: 0; }
-  .showroom-detail-val { font-family: var(--display); font-size: 16px; font-weight: 300; color: rgba(255,255,255,0.6); text-align: right; }
-  .showroom-badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1px solid rgba(123,165,168,0.3); border-radius: 99px; margin-bottom: 36px; }
-  .showroom-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); animation: bannerPulse 2s ease-in-out infinite; flex-shrink: 0; }
-  .showroom-badge-text { font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-soft); font-weight: 500; }
-
-  .collection-section { background: var(--cream-soft); border-top: 1px solid var(--line); }
-  .collection-header { padding: 88px 56px 52px; display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--line); }
-  .collection-desc { font-size: 14px; color: var(--ink-soft); max-width: 360px; line-height: 1.75; }
-  .collection-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
-  .gift-grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .collection-card { position: relative; display: block; overflow: hidden; text-decoration: none; border-right: 1px solid var(--line); }
-  .collection-card:last-child { border-right: none; }
-  .collection-card-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; transition: transform 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-  .collection-card:hover .collection-card-img { transform: scale(1.05); }
-  .collection-card-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 96px 32px 32px; background: linear-gradient(to top, rgba(18,15,12,0.80) 0%, transparent 100%); display: flex; justify-content: space-between; align-items: flex-end; }
-  .collection-card-name { font-family: var(--display); font-size: 40px; font-weight: 300; color: #fff; line-height: 1; }
-  .collection-card-arrow { font-size: 18px; color: rgba(255,255,255,0.5); transition: transform 0.4s, color 0.4s; line-height: 1; margin-bottom: 4px; }
-  .collection-card:hover .collection-card-arrow { transform: translate(4px,-4px); color: #fff; }
-
-  /* Featured Pieces */
-  .featured-section { background: var(--cream); border-top: 1px solid var(--line); padding: 104px 56px 96px; }
-  .featured-header { max-width: 560px; margin: 0 auto 72px; text-align: center; }
-  .featured-header .section-label { display: block; margin-bottom: 18px; }
-  .featured-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.75; margin-top: 18px; }
-  .featured-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 40px; max-width: 1180px; margin: 0 auto; }
-  .featured-card { display: block; text-decoration: none; color: inherit; }
-  .featured-card-img-wrap { width: 100%; aspect-ratio: 4/5; overflow: hidden; background: var(--cream-soft); border-radius: 2px; }
-  .featured-card-img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
-  .featured-card:hover .featured-card-img { transform: scale(1.035); }
-  .featured-card-info { padding-top: 22px; }
-  .featured-card-name { font-family: var(--display); font-size: 21px; font-weight: 400; color: var(--ink); line-height: 1.25; margin-bottom: 5px; }
-  .featured-card-material { font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--stone); margin-bottom: 18px; }
-  .featured-card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
-  .featured-card-price { font-size: 13px; color: var(--ink-soft); font-family: var(--body); }
-  .featured-card-arrow { font-size: 14px; color: var(--sage); transition: transform 0.35s ease; line-height: 1; }
-  .featured-card:hover .featured-card-arrow { transform: translateX(5px); }
-  .featured-footer { padding: 72px 56px 0; text-align: center; }
-
-  /* MID-PAGE NEWSLETTER BAND */
-  .signup-band { background: var(--ink); padding: 88px 56px; text-align: center; }
-  .signup-band-eyebrow { font-size: 10px; letter-spacing: 0.32em; text-transform: uppercase; color: var(--sage); font-weight: 500; margin-bottom: 20px; }
-  .signup-band-headline { font-family: var(--display); font-size: clamp(36px, 5vw, 56px); font-weight: 300; color: #fff; line-height: 1.1; margin-bottom: 16px; }
-  .signup-band-headline strong { font-weight: 500; color: var(--sage); }
-  .signup-band-sub { font-size: 15px; color: rgba(255,255,255,0.55); max-width: 460px; margin: 0 auto 36px; line-height: 1.7; }
-  .signup-band-form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 480px; margin: 0 auto; }
-  .signup-band-input { flex: 1; min-width: 240px; padding: 16px 20px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); font-family: var(--body); font-size: 14px; color: #fff; border-radius: 1px; outline: none; }
-  .signup-band-input::placeholder { color: rgba(255,255,255,0.4); }
-  .signup-band-input:focus { border-color: var(--sage); }
-  .signup-band-btn { padding: 16px 32px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
-  .signup-band-btn:hover { background: var(--sage-deep); }
-  .signup-band-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .signup-band-msg { font-size: 13px; margin-top: 16px; display: none; }
-  @media (max-width: 640px) {
-    .signup-band { padding: 64px 24px; }
-    .signup-band-form { flex-direction: column; }
-  }
-
-  /* FAQ */
-  .faq-section { background: var(--cream); border-top: 1px solid var(--line); padding: 96px 56px; }
-  .faq-inner { max-width: 820px; margin: 0 auto; }
-  .faq-header { margin-bottom: 56px; }
-  .faq-item { border-bottom: 1px solid var(--line); }
-  .faq-question { width: 100%; background: none; border: none; padding: 24px 0; display: flex; justify-content: space-between; align-items: center; gap: 24px; cursor: pointer; text-align: left; font-family: var(--display); font-size: 22px; font-weight: 300; color: var(--ink); letter-spacing: -0.01em; transition: color 0.2s; }
-  .faq-question:hover { color: var(--sage); }
-  .faq-icon { font-size: 22px; color: var(--sage); flex-shrink: 0; transition: transform 0.3s; line-height: 1; display: inline-block; }
-  .faq-item.open .faq-icon { transform: rotate(45deg); }
-  .faq-answer { display: none; padding: 0 0 28px; font-size: 15px; color: var(--ink-soft); line-height: 1.85; max-width: 680px; }
-  .faq-answer a { color: var(--sage); }
-  .faq-item.open .faq-answer { display: block; }
-
-  .reviews-section { padding: 96px 0; background: var(--cream); border-top: 1px solid var(--line); }
-  .reviews-header { padding: 0 56px 52px; display: flex; justify-content: space-between; align-items: flex-end; }
-  .reviews-header-right { display: flex; align-items: center; gap: 12px; }
-  .reviews-score { font-family: var(--display); font-size: 48px; font-weight: 300; color: var(--ink); letter-spacing: -0.03em; line-height: 1; }
-  .reviews-score-sub { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .reviews-stars-all { color: var(--sage); font-size: 13px; letter-spacing: 2px; margin-bottom: 4px; }
-  .reviews-source { font-size: 11px; color: var(--stone); letter-spacing: 0.16em; }
-  .reviews-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; padding: 0 56px; max-width: 1180px; margin: 0 auto; }
-  .testimonial { background: var(--cream-soft); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; margin: -1px 0 0 -1px; }
-  .testimonial .t-body { padding: 20px 20px 22px; display: flex; flex-direction: column; flex: 1; }
-  .t-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-  .stars { color: var(--sage); font-size: 10px; letter-spacing: 2px; }
-  .t-verified { font-size: 8px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--stone); font-weight: 500; }
-  .testimonial-body { font-size: 12px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 16px; flex: 1; }
-  .t-footer { display: flex; align-items: center; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); margin-top: auto; }
-  .t-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--sage); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 500; color: white; font-family: var(--body); flex-shrink: 0; letter-spacing: 0; }
-  .testimonial-author { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); font-weight: 500; }
-  @media (max-width: 900px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 768px) { .reviews-grid { grid-template-columns: 1fr; padding: 0 20px; } .reviews-header { padding: 0 24px 40px; flex-direction: column; align-items: flex-start; gap: 20px; } }
-
-  footer { padding: 64px 56px 32px; background: var(--cream-soft); border-top: 1px solid var(--line); }
-  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
-  .footer-brand { font-family: var(--display); font-size: 24px; font-weight: 400; letter-spacing: 0.3em; color: var(--sage); margin-bottom: 4px; }
-  .footer-brand-sub { font-family: var(--script); font-size: 14px; color: var(--sage); margin-bottom: 14px; }
-  .footer-brand-desc { font-size: 13px; color: var(--ink-soft); line-height: 1.7; max-width: 280px; }
-  .footer-col h4 { font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage); margin-bottom: 16px; font-weight: 600; }
-  .footer-col a { display: block; color: var(--ink-soft); text-decoration: none; font-size: 13px; margin-bottom: 10px; transition: color 0.2s; }
-  .footer-col a:hover { color: var(--sage); }
-  .footer-bottom { padding-top: 24px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 11px; color: var(--stone); letter-spacing: 0.1em; }
-  .footer-newsletter { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-bottom: 40px; margin-bottom: 40px; border-bottom: 1px solid var(--line); }
-  .footer-newsletter-text { font-size: 14px; color: var(--ink-soft); line-height: 1.6; max-width: 420px; }
-  .footer-newsletter-text strong { color: var(--ink); font-weight: 500; }
-  .footer-newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
-  .footer-newsletter-input { padding: 12px 16px; border: 1px solid var(--line); background: var(--cream); font-family: var(--body); font-size: 13px; color: var(--ink); min-width: 240px; border-radius: 1px; outline: none; }
-  .footer-newsletter-input:focus { border-color: var(--sage); }
-  .footer-newsletter-btn { padding: 12px 22px; background: var(--sage); color: #fff; border: none; font-family: var(--body); font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600; cursor: pointer; border-radius: 1px; transition: background 0.2s; white-space: nowrap; }
-  .footer-newsletter-btn:hover { background: var(--sage-deep); }
-  .footer-newsletter-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-  .footer-newsletter-msg { font-size: 12px; margin-top: 10px; display: none; }
-  @media (max-width: 768px) {
-    .footer-newsletter { flex-direction: column; align-items: flex-start; }
-    .footer-newsletter-form { width: 100%; }
-    .footer-newsletter-input { flex: 1; min-width: 0; }
-  }
-
-  /* Entrance fade. Content is visible by default; it is only hidden once the reveal script
-     below is running (it adds .reveal-on), so a script failure can never blank the page. */
-  .reveal-on .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.9s ease, transform 0.9s ease; }
-  .reveal-on .reveal.in { opacity: 1; transform: translateY(0); }
-
-  .float-enquire { position: fixed; bottom: 28px; right: 28px; z-index: 150; display: flex; align-items: center; gap: 0; background: var(--sage); border-radius: 99px; box-shadow: 0 8px 32px rgba(44,42,38,0.22); text-decoration: none; overflow: hidden; transition: all 0.4s cubic-bezier(0.25,0.46,0.45,0.94); max-width: 52px; }
-  .float-enquire:hover { max-width: 200px; background: var(--sage-deep); }
-  .float-enquire-icon { width: 52px; height: 52px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; }
-  .float-enquire-icon svg { width: 18px; height: 18px; }
-  .float-enquire-label { font-size: 10px; letter-spacing: 0.24em; text-transform: uppercase; color: #fff; font-weight: 500; font-family: var(--body); white-space: nowrap; padding-right: 20px; opacity: 0; transition: opacity 0.2s 0.1s; }
-  .float-enquire:hover .float-enquire-label { opacity: 1; }
-  .float-enquire.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  .float-enquire.near-cta { opacity: 0; pointer-events: none; transform: translateY(12px); }
-
-  .nav-ig { display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.25); color: rgba(255,255,255,0.7); text-decoration: none; transition: all 0.3s; flex-shrink: 0; }
-  .nav-ig:hover { border-color: rgba(255,255,255,0.7); color: #fff; background: rgba(255,255,255,0.07); }
-  nav.scrolled .nav-ig { border-color: var(--line); color: var(--ink-soft); }
-  nav.scrolled .nav-ig:hover { border-color: var(--sage); color: var(--sage); background: rgba(123,165,168,0.06); }
-  .nav-ig svg { width: 15px; height: 15px; }
-
-  @media (max-width: 1024px) {
-    .founder-section { grid-template-columns: 1fr; }
-    .founder-img-col { min-height: 520px; }
-    .founder-copy-col { border-left: none; border-top: 1px solid var(--line); }
-    .showroom-section { grid-template-columns: 1fr; }
-    .showroom-img-col { min-height: 460px; }
-  }
-  /* Hamburger */
-  .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 6px; background: none; border: none; z-index: 200; }
-  .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: rgba(255,255,255,0.8); transition: all 0.3s; }
-  nav.scrolled .nav-hamburger span { background: var(--ink); }
-  .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4.5px, 4.5px); }
-  .nav-hamburger.open span:nth-child(2) { opacity: 0; }
-  .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px, -4.5px); }
-  .mobile-menu { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 190; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
-  .mobile-menu.open { display: flex; }
-  .mobile-menu a { font-family: var(--display); font-size: 36px; font-weight: 300; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; transition: color 0.2s; }
-  .mobile-menu a:hover { color: var(--sage); }
-  .mobile-menu .mobile-shop-btn { font-size: 14px; font-family: var(--body); letter-spacing: 0.22em; text-transform: uppercase; padding: 14px 32px; border: 1px solid var(--sage); color: var(--sage); border-radius: 1px; }
-
-  @media (max-width: 768px) {
-    nav { padding: 18px 20px; }
-    nav.scrolled { padding: 14px 20px; }
-    .nav-links { display: none; }
-    .nav-hamburger { display: flex; }
-    .hero { padding: 0 24px 64px; background-image: url('hero-mobile.webp'); }
-    .founder-img-col { min-height: 400px; }
-    .founder-copy-col { padding: 64px 24px; }
-    .founder-detail { gap: 28px; }
-    .collection-header { padding: 64px 24px 40px; flex-direction: column; align-items: flex-start; gap: 20px; }
-    .collection-grid { grid-template-columns: repeat(2, 1fr); }
-    .gift-grid-3 { grid-template-columns: 1fr; }
-    .collection-card { border-right: none; border-bottom: 1px solid var(--line); }
-    .collection-card:nth-child(odd) { border-right: 1px solid var(--line); }
-    .featured-section { padding: 64px 24px 72px; }
-    .featured-header { margin: 0 auto 44px; }
-    .featured-footer { padding: 44px 24px 0; }
-    .founder-section { grid-template-columns: 1fr; }
-    .showroom-copy-col { padding: 64px 24px; }
-    .trade-banner { padding: 56px 24px; }
-    .trade-banner-inner { gap: 36px; }
-    .trade-banner-stats { flex-direction: row; flex-wrap: wrap; gap: 24px; width: 100%; }
-    .faq-section { padding: 72px 24px; }
-    .faq-question { font-size: 18px; }
-    .reviews-section { padding: 64px 0; }
-    .reviews-header { padding: 0 24px 40px; flex-direction: column; align-items: flex-start; gap: 20px; }
-    footer { padding: 56px 24px 28px; }
-    .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
-    .footer-bottom { flex-direction: column; gap: 8px; }
-  }
-  /* Hero CTA hierarchy */
-  .hero-primary { padding: 17px 36px; }
-
-  /* Custom, made simple */
-  .process-section { background: var(--cream-soft); border-top: 1px solid var(--line); padding: 104px 56px 96px; }
-  .process-header { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; max-width: 1180px; margin: 0 auto 64px; }
-  .process-desc { font-size: 14px; color: var(--ink-soft); max-width: 340px; line-height: 1.75; }
-  .process-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1180px; margin: 0 auto; border-top: 1px solid var(--line); }
-  .process-step { padding: 40px 40px 8px 0; display: flex; flex-direction: column; gap: 22px; }
-  .process-step + .process-step { padding-left: 40px; border-left: 1px solid var(--line); }
-  .process-num { font-family: var(--display); font-size: 56px; font-weight: 300; line-height: 1; color: var(--sage); opacity: 0.45; }
-  .process-step h3 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
-  .process-step p { font-size: 14px; line-height: 1.8; color: var(--ink-soft); max-width: 320px; }
-  .process-cta { max-width: 1180px; margin: 56px auto 0; }
-
-  @media (max-width: 1024px) {
-    .featured-grid { grid-template-columns: repeat(3, 1fr); gap: 40px 24px; }
-  }
-  @media (max-width: 768px) {
-    .float-enquire.in-hero { opacity: 0; pointer-events: none; transform: translateY(12px); }
-    .hero-btn-group { flex-direction: column; align-items: flex-start; gap: 22px; }
-    .hero-primary { padding: 18px 34px; }
-
-    /* Featured: swipeable row with the next piece peeking in */
-    .featured-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin: 0 -24px; padding: 0 24px 4px; scroll-padding: 0 24px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-    .featured-grid::-webkit-scrollbar { display: none; }
-    .featured-card { flex: 0 0 78%; scroll-snap-align: start; }
-    .featured-card-info { padding-top: 16px; }
-    .featured-card-material { margin-bottom: 12px; }
-    .featured-card-foot { padding-top: 12px; }
-    .featured-footer { padding: 36px 0 0; }
-
-    .process-section { padding: 64px 24px; }
-    .process-header { flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 32px; }
-    .process-steps { grid-template-columns: 1fr; }
-    .process-step, .process-step + .process-step { flex-direction: row; gap: 20px; padding: 24px 0; border-left: none; border-bottom: 1px solid var(--line); }
-    .process-num { font-size: 34px; min-width: 44px; }
-    .process-step p { font-size: 13.5px; }
-    .process-cta { margin-top: 32px; }
-
-
-    .showroom-copy-col { order: -1; }
-    .showroom-img-col { min-height: 240px; }
-    .showroom-map { min-height: 240px; height: 240px; }
-  }
-  /* Welcome offer */
-  .welcome { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(44,42,38,0); transition: background 0.35s ease; }
-  .welcome[hidden] { display: none; }
-  .welcome.is-open { background: rgba(44,42,38,0.45); }
-  .welcome-card { position: relative; display: grid; grid-template-columns: 300px 1fr; width: 100%; max-width: 760px; background: var(--cream); border: 1px solid var(--line); box-shadow: 0 32px 80px rgba(44,42,38,0.22); opacity: 0; transform: translateY(14px); transition: opacity 0.35s ease, transform 0.35s ease; }
-  .welcome.is-open .welcome-card { opacity: 1; transform: none; }
-  .welcome-img { background: var(--cream-deep); min-height: 100%; }
-  .welcome-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .welcome-body { padding: 52px 48px 40px; }
-  .welcome-body h2 { font-size: clamp(32px, 3.2vw, 42px); margin-bottom: 18px; }
-  .welcome-copy { font-size: 14px; line-height: 1.75; color: var(--ink-soft); margin-bottom: 28px; max-width: 340px; }
-  .welcome-form { display: flex; flex-direction: column; gap: 10px; }
-  .welcome-form input { width: 100%; padding: 14px 16px; border: 1px solid var(--line); background: var(--cream-soft); font-family: var(--body); font-size: 14px; color: var(--ink); border-radius: 1px; outline: none; }
-  .welcome-form input:focus { border-color: var(--sage); }
-  .welcome-form .btn, #welcome-step-done .btn { justify-content: center; width: 100%; padding: 15px 24px; }
-  .welcome-error { font-size: 12px; color: #a94435; margin-top: 10px; }
-  .welcome-fine { font-size: 11px; color: var(--stone); margin-top: 14px; line-height: 1.6; }
-  .welcome-decline { display: inline-block; margin-top: 18px; background: none; border: none; padding: 0 0 2px; border-bottom: 1px solid var(--line); font-family: var(--body); font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--stone); cursor: pointer; }
-  .welcome-decline:hover { color: var(--ink); border-color: var(--ink); }
-  .welcome-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: none; border: none; font-size: 24px; line-height: 1; color: var(--stone); cursor: pointer; z-index: 2; }
-  .welcome-close:hover { color: var(--ink); }
-  .welcome-code { font-family: var(--body); font-variant-numeric: lining-nums; font-weight: 400; font-size: 22px; letter-spacing: 0.34em; color: var(--ink); text-align: center; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-bottom: 24px; }
-  @media (max-width: 768px) {
-    /* Compact bottom sheet — never full screen */
-    .welcome { align-items: flex-end; padding: 0; }
-    .welcome-card { grid-template-columns: 1fr; max-width: none; border: none; border-top: 1px solid var(--line); transform: translateY(24px); }
-    .welcome-img { display: none; }
-    .welcome-body { padding: 36px 24px calc(24px + env(safe-area-inset-bottom)); }
-    .welcome-body h2 { font-size: 32px; margin-bottom: 12px; }
-    .welcome-copy { font-size: 13.5px; margin-bottom: 20px; }
-    .welcome-form input { font-size: 16px; }
-    .welcome-decline { margin-top: 14px; }
-  }
-  /* Enquiry form on phones: stack name/email; 16px fields stop iOS zooming on focus */
-  @media (max-width: 480px) {
-    #enq-form-wrap { padding: 22px 20px 24px !important; }
-    #enq-form-wrap > div:first-child { grid-template-columns: 1fr !important; }
-    #enq-overlay input, #enq-overlay textarea { font-size: 16px !important; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
-  }
-
-  /* Christmas in Stone launch (7 Dec 2026). Temporary: remove after Christmas, with the hero link and the feature band. */
-  .hero-new { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 9px 16px; border: 1px solid rgba(255,255,255,0.38); background: rgba(18,15,12,0.22); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    color: #fff; text-decoration: none; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; font-weight: 500; transition: background 0.3s, border-color 0.3s; }
-  .hero-new:hover { background: rgba(18,15,12,0.38); border-color: rgba(255,255,255,0.7); }
-  .hero-new:hover .btn-arrow { transform: translateX(4px); }
-  .hero-new-dot { width: 6px; height: 6px; border-radius: 50%; background: #E9D5C2; flex-shrink: 0; }
-  .cis-feature { background: linear-gradient(180deg, #F3EBE1 0%, #ECE1D3 100%); padding: 104px 56px; }
-  .cis-feature-inner { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 88px; align-items: center; }
-  .cis-feature-eyebrow { font-size: 10.5px; letter-spacing: 0.38em; text-transform: uppercase; color: #8C6F57; font-weight: 500; display: flex; align-items: center; gap: 14px; margin-bottom: 26px; }
-  .cis-feature-eyebrow::before { content: ''; width: 28px; height: 1px; background: currentColor; opacity: 0.6; }
-  .cis-feature h2 { font-size: clamp(44px, 5.4vw, 84px); line-height: 0.98; letter-spacing: -0.015em; }
-  .cis-feature-text { font-family: var(--display); font-size: clamp(20px, 1.8vw, 25px); line-height: 1.45; color: var(--ink-soft); margin: 26px 0 0; max-width: 440px; }
-  .cis-feature-price { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-soft); margin: 26px 0 30px; display: flex; align-items: center; gap: 10px; }
-  .cis-feature-price::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #7E1F2B; }
-  .cis-feature-btn { display: inline-flex; align-items: center; gap: 12px; padding: 18px 34px; background: var(--ink); color: var(--cream); text-decoration: none; font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; font-weight: 500; transition: background 0.3s; }
-  .cis-feature-btn:hover { background: #45413A; }
-  .cis-feature-btn:hover .btn-arrow { transform: translateX(4px); }
-  .cis-feature-media { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: start; }
-  .cis-feature-media img { width: 100%; height: auto; aspect-ratio: 1122 / 1402; display: block; background: #E8D6C4; box-shadow: 0 34px 60px -34px rgba(74,52,33,0.42), 0 2px 6px rgba(74,52,33,0.06); }
-  .cis-feature-media img:nth-child(2) { margin-top: 56px; }
-  @media (max-width: 899px) {
-    .cis-feature { padding: 64px 22px 72px; }
-    .cis-feature-inner { grid-template-columns: 1fr; gap: 40px; }
-    .cis-feature-media { order: -1; gap: 12px; }
-    .cis-feature-media img:nth-child(2) { margin-top: 28px; }
-    .cis-feature-btn { width: 100%; justify-content: center; }
-  }
-</style>
 <link rel="stylesheet" href="site-nav.css">
+<link rel="stylesheet" href="home/home.css">
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body class="home has-promo">
+<a class="skip" href="#main">Skip to content</a>
+<div class="pp-promo"><a href="custom.html">2027 COMMISSIONS &mdash; NOW TAKING ENQUIRIES</a></div>
 
-<nav id="nav" class="site-nav site-nav--overlay" aria-label="Main">
+<nav id="nav" class="site-nav site-nav--solid" aria-label="Main">
   <a href="/" class="logo-wrap" aria-label="Prime Piece — home">
     <div class="logo">PRIME PIECE</div>
     <div class="logo-sub">one of one</div>
   </a>
   <ul class="nav-links">
-    <li><a href="gallery.html">Shop</a></li>
-    <li><a href="gifts.html">Gifts</a></li>
     <li class="nav-dd">
       <button type="button" class="nav-dd-toggle" aria-expanded="false" aria-controls="nav-dd-menu">Collections <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
       <ul class="nav-dd-menu" id="nav-dd-menu">
         <li><a href="tables.html">Tables</a></li>
         <li><a href="plinths.html">Plinths</a></li>
-        <li><a href="boards.html">Boards</a></li>
         <li><a href="basins.html">Basins</a></li>
-        <li><a href="gifts.html">Gifts Under $200</a></li>
-        <li><a href="gift-vouchers.html">Gift Vouchers</a></li>
-        <li><a href="christmas.html">Christmas Release</a></li>
+        <li><a href="boards.html">Boards &amp; Objects</a></li>
+        <li><a href="gallery.html">View everything</a></li>
+        <li><a href="gift-vouchers.html">Gift vouchers</a></li>
       </ul>
     </li>
-    <li><a href="custom.html">Custom</a></li>
-    <li><a href="about.html">About</a></li>
+    <li><a href="commissions.html">Projects</a></li>
+    <li><a href="custom.html">Commission</a></li>
     <li><a href="trade.html">Trade</a></li>
+    <li><a href="about.html">About</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="https://www.instagram.com/prime.piece/" target="_blank" rel="noopener" class="nav-ig" aria-label="Prime Piece on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" stroke="none"/></svg></a></li>
   </ul>
@@ -728,733 +289,286 @@
 </nav>
 
 <div class="mobile-menu site-mobile-menu" id="mobile-menu">
-  <a href="gallery.html">Shop</a>
-  <a href="gifts.html">Christmas Gifts</a>
   <div class="mm-group">
     <span class="mm-label">Collections</span>
-    <div class="mm-sub"><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="boards.html">Boards</a><a href="basins.html">Basins</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="christmas.html">Christmas Release</a></div>
+    <div class="mm-sub"><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="basins.html">Basins</a><a href="boards.html">Boards &amp; Objects</a><a href="gallery.html">View everything</a><a href="gift-vouchers.html">Gift vouchers</a></div>
   </div>
-  <a href="custom.html">Custom</a>
-  <a href="about.html">About</a>
+  <a href="commissions.html">Projects</a>
+  <a href="custom.html">Commission</a>
   <a href="trade.html">Trade</a>
+  <a href="about.html">About</a>
   <a href="#contact">Contact</a>
   <a href="#contact" class="mobile-shop-btn" data-enquire>Enquire Now</a>
   <a href="tel:0211466990" class="mm-phone">021 146 6990</a>
 </div>
 
+<main id="main">
 
-<!-- Temporary for tonight's Simone Anderson IG giveaway collab — revert hero buttons to
-     "Shop Coffee Tables" -> tables.html#cat-coffee / "Christmas Release" -> christmas.html after. -->
 <section class="hero">
-  <div class="hero-content">
-    <a class="hero-new" href="christmas.html"><span class="hero-new-dot" aria-hidden="true"></span>New &middot; Christmas in Stone <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-    <div class="eyebrow">Handcrafted in Auckland</div>
+  <div class="hero-copy">
     <h1>One of one.<br>Made in stone.</h1>
-    <p class="hero-sub">Marble coffee tables and natural stone objects, handcrafted in Auckland.</p>
-    <div class="btn-group hero-btn-group">
-      <a href="gifts.html" class="btn btn-primary hero-primary">Shop Christmas Gifts <span class="btn-arrow">→</span></a>
-      <a href="gallery.html" class="hero-textlink">Explore Furniture <span class="btn-arrow">→</span></a>
+    <p>Exceptional stone furniture and objects for considered spaces.</p>
+    <div class="actions">
+      <a class="btn" href="#collection">Explore the Collection</a>
+      <a class="link" href="custom.html">Commission a Piece</a>
     </div>
   </div>
+  <figure class="hero-fig">
+    <img src="home/hero-arabesque-1100.webp" srcset="home/hero-arabesque-720.webp 720w, home/hero-arabesque-1100.webp 1100w, home/hero-arabesque-1346.webp 1346w" sizes="(max-width: 860px) 100vw, 64vw" width="1346" height="989" fetchpriority="high" alt="Arabesque, a long Arabescato marble dining table with sweeping grey veining on two blue cylindrical pedestals, in a glass-walled room">
+    <figcaption><b>Arabesque</b> Arabescato marble dining table, made to commission</figcaption>
+  </figure>
 </section>
 
-<!-- Christmas in Stone launch (7 Dec 2026). Temporary: remove after Christmas, or once both keepsakes have sold. -->
-<section class="cis-feature" id="christmas-in-stone" aria-labelledby="cis-feature-title">
-  <div class="cis-feature-inner">
-    <div class="cis-feature-copy reveal">
-      <span class="cis-feature-eyebrow">New &middot; Only two made</span>
-      <h2 id="cis-feature-title">Christmas in Stone.</h2>
-      <p class="cis-feature-text">Two engraved natural stone keepsakes, each finished with a satin ribbon. Each one of one.</p>
-      <p class="cis-feature-price">$79 NZD each</p>
-      <a class="cis-feature-btn" href="christmas.html">Discover the Collection <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-    </div>
-    <a class="cis-feature-media" href="christmas.html" tabindex="-1" aria-hidden="true">
-      <img src="xmas-in-stone-burgundy-720.webp" width="720" height="900" loading="lazy" alt="">
-      <img src="xmas-in-stone-ivory-720.webp" width="720" height="900" loading="lazy" alt="">
+<section class="facts" aria-label="About Prime Piece at a glance">
+  <ul>
+    <li>Auckland based</li>
+    <li>Nationwide delivery</li>
+    <li>Bespoke stone commissions</li>
+    <li>Individually unique pieces</li>
+  </ul>
+</section>
+
+<section class="collections wrap" id="collection">
+  <header class="head">
+    <h2>The collections</h2>
+    <p>Furniture for living rooms, entries and bathrooms, and objects for the table. Each stone is selected for its character and movement, and no two pieces are the same.</p>
+  </header>
+  <div class="col-grid">
+    <a class="col col-plinths" href="plinths.html">
+      <div class="pic"><img loading="lazy" src="home/c-plinths-640.webp" srcset="home/c-plinths-640.webp 640w, home/c-plinths-1023.webp 1023w" sizes="(max-width: 760px) 100vw, 50vw" width="1023" height="1537" alt="Tall Indian Green marble plinth in dappled light beside leadlight doors"></div>
+      <h3>Plinths</h3>
+      <p>Solid forms for art, light and corners that need an anchor. <span>Made in Auckland</span></p>
+    </a>
+    <a class="col col-tables" href="tables.html">
+      <div class="pic"><img loading="lazy" src="home/c-tables-640.webp" srcset="home/c-tables-640.webp 640w, home/c-tables-1254.webp 1254w" sizes="(max-width: 760px) 100vw, 50vw" width="1254" height="1254" alt="Serpentine Storm, a round deep green marble side table on a black steel base"></div>
+      <h3>Tables</h3>
+      <p>Coffee, side, lounge and dining. <span>Made in Auckland</span></p>
+    </a>
+    <a class="col col-basins" href="basins.html">
+      <div class="pic pic-white"><img loading="lazy" src="home/c-basins-640.webp" srcset="home/c-basins-640.webp 640w, home/c-basins-1100.webp 1100w" sizes="(max-width: 760px) 100vw, 33vw" width="1100" height="1100" alt="Ocean Blue marble vessel basin with white and rust veining"></div>
+      <h3>Basins</h3>
+      <p>Vessel and pedestal basins in natural stone. <span>Internationally sourced</span></p>
+    </a>
+    <a class="col col-boards" href="boards.html">
+      <div class="pic"><img loading="lazy" src="home/c-boards-640.webp" srcset="home/c-boards-640.webp 640w, home/c-boards-1086.webp 1086w" sizes="(max-width: 760px) 100vw, 33vw" width="1086" height="1448" alt="Emerald Origin, a green marble serving board with a sculpted handle"></div>
+      <h3>Boards &amp; Objects</h3>
+      <p>Serving boards and entertaining platters. <span>Made in Auckland</span></p>
     </a>
   </div>
 </section>
 
-<section class="collection-section" id="christmas-gifting" style="background:var(--cream);">
-  <div class="collection-header reveal">
+<section class="projects" id="projects">
+  <div class="rosso">
+    <div class="rosso-copy">
+      <h2>Selected projects</h2>
+      <h3>Rosso Levanto</h3>
+      <p>A pair of bespoke aperitif tables. Polished stone with a softened edge, a matching lower shelf and dark bronze frames.</p>
+      <button type="button" class="link link-inv" data-enq="Commission enquiry">Commission something similar</button>
+    </div>
+    <ol class="rosso-steps">
+      <li><img loading="lazy" src="home/p-rosso-slab.webp" width="171" height="304" alt="A full Rosso Levanto slab, deep oxblood with white veining, standing in the stone yard"><span>The slab</span></li>
+      <li><img loading="lazy" src="home/p-rosso-cut.webp" width="170" height="304" alt="The Rosso Levanto slab lifted onto the saw bed for cutting"><span>The cut</span></li>
+      <li class="wide"><img loading="lazy" src="home/p-rosso-pair.webp" width="400" height="403" alt="The finished pair of Rosso Levanto side tables with lower shelves and black frames"><span>The finished pair</span></li>
+    </ol>
+  </div>
+
+  <div class="wrap lunar">
+    <figure class="lunar-a"><img loading="lazy" src="home/p-lunar-993.webp" srcset="home/p-lunar-640.webp 640w, home/p-lunar-993.webp 993w" sizes="(max-width: 760px) 100vw, 58vw" width="993" height="939" alt="Solid Lunar River marble bedside table beside a bed, styled with a brass lamp and white orchids"></figure>
+    <div class="lunar-copy">
+      <h3>Lunar River</h3>
+      <p>A solid marble bedside table sized to suit the room it was made for. The veining runs down the side and into the shelf, with no visible frame.</p>
+      <a class="link" href="commissions.html">See past commissions</a>
+    </div>
+    <figure class="lunar-b"><img loading="lazy" src="home/p-lunar-detail-560.webp" srcset="home/p-lunar-detail-560.webp 560w, home/p-lunar-detail-896.webp 896w" sizes="(max-width: 760px) 60vw, 28vw" width="896" height="1344" alt="Lunar River marble tabletop seen from above, with soft grey and taupe bands"></figure>
+  </div>
+
+  <!-- Project index. Clinic 1 and Art by the Sea use only the details James supplied. No.28 Ponsonby is
+       held back until its piece, stone and photography are confirmed. -->
+  <div class="wrap index">
+    <ul>
+      <li><b>Arabesque</b><span>Arabescato marble dining table</span></li>
+      <li><b>Clinic 1</b><span>Calacatta Viola coffee table</span></li>
+      <li><b>Art by the Sea</b><span>Gallery collaboration, Takapuna</span></li>
+      <li><b>Jade Runner</b><span>Green onyx low table on a custom steel base</span></li>
+      <li><b>Silver Mist</b><span>Silver travertine lounge table on a timber base</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="bespoke" id="custom-process">
+  <div class="wrap head">
+    <h2>Something entirely yours.</h2>
     <div>
-      <span class="section-label">Christmas Gifting</span>
-      <h2>Gifts,<br><em>one of one.</em></h2>
-      <div style="margin-top:14px;display:flex;align-items:center;gap:8px;">
-        <span style="color:var(--sage);font-size:13px;letter-spacing:2px;">★★★★★</span>
-        <a href="#reviews" style="font-size:11px;color:var(--stone);text-decoration:none;border-bottom:1px solid var(--line);">5.0 — 22 Google Reviews</a>
+      <p>Start with a stone. Tell us about the room, the size and how you&rsquo;ll use it, and we&rsquo;ll design the piece around them. You deal directly with James throughout, with a clear quote and timeframe before anything is cut.</p>
+      <div class="actions">
+        <button type="button" class="btn" data-enq="Commission enquiry">Start Your Commission</button>
+        <a class="link" href="custom.html#process">How commissioning works</a>
       </div>
     </div>
-    <p class="collection-desc"><span data-xmas="ship after">Serving boards from $99, limited-edition Christmas pieces and gift vouchers. <strong data-xmas="ship" style="font-weight:500;">Order by Tuesday 15 December for NZ-wide Christmas delivery</strong><span data-xmas="ship">, or collect free from our Wairau Valley showroom.</span></span><span data-xmas="collect" hidden>Courier delivery has closed for Christmas. <strong style="font-weight:500;">Collect free from our Wairau Valley showroom</strong> on a weekday, or send a gift voucher by email in a minute.</span> <a href="gifts.html" style="color:var(--sage-deep);">Shop the Christmas Gift Edit →</a></p>
   </div>
-  <div class="collection-grid gift-grid-3">
-    <a href="christmas.html" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="release-red.webp" alt="Christmas Release burgundy red natural stone grazing board, one of one">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Limited Edition</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">Christmas pieces from $79 · one of each</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
-    <a href="gifts.html#under-100" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="board-white-haven-web.webp" alt="White Haven — white marble serving board">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Boards &amp; Platters</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">From $99 · any two boards $179</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
-    <a href="gift-vouchers.html" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="voucher-card-200.webp" alt="Prime Piece $200 gift voucher" style="object-fit:contain;background:var(--cream);">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Vouchers</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">$100, $200 or $500</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
+  <div class="stones" role="group" aria-label="Choose a stone to start a commission enquiry">
+    <button type="button" data-stone="Carrara marble" style="--s:url(s-carrara-271.webp)"><span>Carrara<small>Marble</small></span></button>
+    <button type="button" data-stone="Travertine" style="--s:url(s-travertine-459.webp)"><span>Travertine<small>Natural stone</small></span></button>
+    <button type="button" data-stone="Green Onyx" style="--s:url(s-green-onyx-678.webp)"><span>Green<small>Onyx</small></span></button>
+    <button type="button" data-stone="Verde Alpi marble" style="--s:url(s-verde-alpi-369.webp)"><span>Verde Alpi<small>Marble</small></span></button>
+    <button type="button" data-stone="Rosso Levanto marble" style="--s:url(s-rosso-levanto-550.webp)"><span>Rosso Levanto<small>Marble</small></span></button>
+    <button type="button" data-stone="Rosso Africano marble" style="--s:url(s-rosso-africano-430.webp)"><span>Rosso Africano<small>Marble</small></span></button>
   </div>
-  <p style="text-align:center;padding:28px 24px 0;font-size:12.5px;color:var(--stone);">Looking for something truly one of a kind? <a href="custom.html" style="color:var(--sage-deep);text-decoration:underline;">Enquire about a bespoke natural-stone serving board →</a></p>
+  <figure class="quote wrap" id="reviews">
+    <blockquote>They listened, nailed the brief, hand delivered and put them exactly into place.</blockquote>
+    <figcaption>Simone Pretscherer, on her custom side tables. <a href="https://www.google.com/search?q=Prime+Piece+Luxury+Stone+Furniture+Wairau+Valley+reviews" target="_blank" rel="noopener">Read our Google reviews</a></figcaption>
+  </figure>
 </section>
 
-<section class="collection-section" id="collection">
-  <div class="collection-header reveal">
+<!-- Stock shown here mirrors the product pages and api/checkout.js. Cards only link to those pages: nothing
+     can be added to a cart from the homepage. When a piece sells, change data-state and the status text. -->
+<section class="available wrap" id="available">
+  <header class="head">
+    <h2>Available pieces</h2>
+    <div class="filter" role="group" aria-label="Filter pieces by availability">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="ready" aria-pressed="false">Ready to ship</button>
+      <button type="button" data-filter="order" aria-pressed="false">Made to order</button>
+      <button type="button" data-filter="sold" aria-pressed="false">Sold</button>
+    </div>
+  </header>
+  <ul class="pieces">
+    <li data-state="ready"><a href="tables.html?p=table-midnight-moon#lounge"><div class="pic"><img loading="lazy" src="home/a-moon-600.webp" width="600" height="902" alt="Midnight Moon black granite lounge table"></div><span class="state">Ready to ship</span><h3>Midnight Moon</h3><p>Titanium Black granite lounge table</p><p class="price">NZD $2,800</p></a></li>
+    <li data-state="ready"><a href="plinths.html?p=plinth-verde-apli-table"><div class="pic"><img loading="lazy" src="home/a-verde-600.webp" width="600" height="848" alt="Verde Alpi green marble plinth"></div><span class="state">Ready to ship</span><h3>Verde Alpi</h3><p>Marble plinth table</p><p class="price">NZD $4,000</p></a></li>
+    <li data-state="ready"><a href="basins.html?p=beige-vessel"><div class="pic pic-white"><img loading="lazy" src="home/a-beige-600.webp" width="600" height="600" alt="Beige Travertine vessel basin"></div><span class="state">Ready to ship</span><h3>Beige Travertine</h3><p>Vessel basin, internationally sourced</p><p class="price">NZD $1,100</p></a></li>
+    <li data-state="ready"><a href="boards.html?p=platter-jade-cloud"><div class="pic"><img loading="lazy" src="home/a-jade-600.webp" width="600" height="840" alt="Jade Cloud green onyx platter"></div><span class="state">Ready to ship</span><h3>Jade Cloud</h3><p>Green onyx entertaining platter</p><p class="price">NZD $189</p></a></li>
+    <li data-state="order"><a href="basins.html?p=ocean-blue-vessel"><div class="pic pic-white"><img loading="lazy" src="home/a-ocean-600.webp" width="600" height="600" alt="Ocean Blue marble vessel basin"></div><span class="state">Made to order</span><h3>Ocean Blue</h3><p>Vessel basin, internationally sourced</p><p class="price">From NZD $1,450</p></a></li>
+    <li data-state="order"><a href="basins.html?p=rosso-levanto"><div class="pic pic-white"><img loading="lazy" src="home/a-rossob-600.webp" width="600" height="600" alt="Rosso Levanto marble vessel basin"></div><span class="state">Made to order</span><h3>Rosso Levanto</h3><p>Vessel basin, internationally sourced</p><p class="price">From NZD $1,500</p></a></li>
+    <li data-state="order"><a href="basins.html?p=nero-vessel"><div class="pic pic-white"><img loading="lazy" src="home/a-nero-600.webp" width="600" height="600" alt="Nero Marquina black marble vessel basin"></div><span class="state">Made to order</span><h3>Nero Marquina</h3><p>Vessel basin, internationally sourced</p><p class="price">From NZD $1,200</p></a></li>
+    <li data-state="sold"><a href="basins.html?p=carrara-vessel"><div class="pic pic-white"><img loading="lazy" src="home/a-carrara-600.webp" width="600" height="600" alt="White Carrara marble vessel basin"></div><span class="state">Sold</span><h3>White Carrara</h3><p>Vessel basin. Another can be made to order</p></a></li>
+  </ul>
+  <div class="actions"><a class="btn btn-line" href="gallery.html">View all pieces</a></div>
+</section>
+
+<section class="light" id="light" aria-labelledby="light-title">
+  <div class="light-stone" aria-hidden="true"><div class="light-lit"></div></div>
+  <div class="wrap light-copy">
+    <h2 id="light-title">Stone, in a new light.</h2>
+    <p>Illuminated natural stone furniture.<br>Coming 2027.</p>
+    <a class="link link-inv" href="#newsletter">Be the first to see it</a>
+  </div>
+  <p class="light-note wrap">Material study in green onyx. The collection is still in development.</p>
+</section>
+
+<section class="story wrap" id="story">
+  <!-- 2026 film: when the final file arrives, set data-film to its path (MP4) or embed URL. Until then this stays a still. -->
+  <figure class="film" data-film="">
+    <img loading="lazy" src="home/film-poster-896.webp" width="896" height="504" alt="Lunar River marble tabletop with a glass lamp, a plant and a shell dish">
+    <figcaption>2026, the film. Coming soon.</figcaption>
+  </figure>
+  <div class="story-copy">
+    <img loading="lazy" src="home/james-480.webp" srcset="home/james-480.webp 480w, home/james-900.webp 900w" sizes="220px" width="900" height="1200" alt="James Hopwood, founder of Prime Piece">
     <div>
-      <span class="section-label">The Collection</span>
-      <h2>Stone.<br><em>Sculpted</em>.</h2>
-    </div>
-    <p class="collection-desc">Coffee tables, plinths, boards and stone basins. Each piece carved from natural stone — one of one, never repeated.</p>
-  </div>
-  <div class="collection-grid">
-    <a href="tables.html" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="product-2.webp" alt="Marble Coffee Tables Auckland">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Tables</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">Coffee tables from NZD $490</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
-    <a href="plinths.html" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="product-1.webp" alt="Stone Plinths Auckland">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Plinths</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">Custom &amp; ready-made</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
-    <a href="boards.html" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="product-3.webp" alt="Stone Boards NZ">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Boards</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">Natural stone, handcut</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
-    <a href="basins.html" class="collection-card">
-      <img loading="lazy" class="collection-card-img" src="warm-beige-vessel.webp" alt="Stone Vessel Basins NZ" style="object-position:center;">
-      <div class="collection-card-label">
-        <div><span class="collection-card-name">Basins</span><div style="font-size:11px;color:rgba(255,255,255,0.55);letter-spacing:0.08em;margin-top:4px;">From NZD $1,100</div></div>
-        <span class="collection-card-arrow">↗</span>
-      </div>
-    </a>
-  </div>
-</section>
-
-<!-- Christmas 2026: gift vouchers moved up from below the reviews. Move back after Christmas. -->
-<section class="voucher-section" id="gift-vouchers">
-  <div class="voucher-inner">
-    <div class="voucher-copy reveal">
-      <span class="section-label">Gift Vouchers</span>
-      <h2>Can't choose?<br><em>Let them pick the stone.</em></h2>
-      <p class="voucher-desc">Prime Piece gift vouchers for $100, $200 or $500, emailed the moment you pay. Spend them on anything in the collection, online or in the showroom, for up to 3 years.</p>
-      <div class="voucher-points"><span>Emailed instantly</span><span>No Christmas cut-off</span><span>Spend on anything</span></div>
-      <a href="gift-vouchers.html" class="btn btn-primary">Shop Gift Vouchers <span class="btn-arrow">→</span></a>
-    </div>
-    <a href="gift-vouchers.html" class="voucher-fan reveal" aria-label="Shop gift vouchers">
-      <img src="voucher-card-100.webp" alt="Prime Piece $100 gift voucher, White Haven marble" loading="lazy">
-      <img src="voucher-card-200.webp" alt="Prime Piece $200 gift voucher, Teal Tide marble" loading="lazy">
-      <img src="voucher-card-500.webp" alt="Prime Piece $500 gift voucher, Emerald Vein marble" loading="lazy">
-    </a>
-  </div>
-</section>
-
-<section class="featured-section reveal">
-  <div class="featured-header">
-    <span class="section-label">Featured Pieces</span>
-    <h2>Every piece is <em>one of one</em>.</h2>
-  </div>
-  <div class="featured-grid">
-    <a href="tables.html?p=table-arabesque#dining" class="featured-card">
-      <div class="featured-card-img-wrap"><img loading="lazy" class="featured-card-img" src="lounge-10.webp" alt="Arabesque Arabescato marble dining table on custom pedestals, Auckland"></div>
-      <div class="featured-card-info">
-        <div class="featured-card-name">Arabesque</div>
-        <div class="featured-card-material">Arabescato Marble — Dining Table</div>
-        <div class="featured-card-foot"><span class="featured-card-price">By commission</span><span class="featured-card-arrow">→</span></div>
-      </div>
-    </a>
-    <a href="plinths.html?p=plinth-indian-green-2" class="featured-card">
-      <div class="featured-card-img-wrap"><img loading="lazy" class="featured-card-img" src="plinth-indian-green-2.webp" alt="Indian Green Marble plinth, Auckland"></div>
-      <div class="featured-card-info">
-        <div class="featured-card-name">Indian Green Plinth</div>
-        <div class="featured-card-material">Indian Green Marble</div>
-        <div class="featured-card-foot"><span class="featured-card-price">NZD $4,000</span><span class="featured-card-arrow">→</span></div>
-      </div>
-    </a>
-    <a href="tables.html?p=table-midnight-moon#lounge" class="featured-card">
-      <div class="featured-card-img-wrap"><img loading="lazy" class="featured-card-img" src="midnight-moon-table.webp" alt="Midnight Moon Titanium Black Granite lounge table, Auckland"></div>
-      <div class="featured-card-info">
-        <div class="featured-card-name">Midnight Moon</div>
-        <div class="featured-card-material">Titanium Black Granite — Lounge Table</div>
-        <div class="featured-card-foot"><span class="featured-card-price">NZD $2,800</span><span class="featured-card-arrow">→</span></div>
-      </div>
-    </a>
-    <a href="plinths.html?p=plinth-rosso-africano-table-2" class="featured-card">
-      <div class="featured-card-img-wrap"><img loading="lazy" class="featured-card-img" src="plinth-7.webp" alt="Rosso Africano marble coffee table plinth, Auckland"></div>
-      <div class="featured-card-info">
-        <div class="featured-card-name">Rosso Africano Table</div>
-        <div class="featured-card-material">Rosso Africano Marble — Plinth Table</div>
-        <div class="featured-card-foot"><span class="featured-card-price">NZD $4,900</span><span class="featured-card-arrow">→</span></div>
-      </div>
-    </a>
-    <a href="basins.html?p=carrara-vessel" class="featured-card">
-      <div class="featured-card-img-wrap"><img loading="lazy" class="featured-card-img" src="white-carrara-vessel.webp" alt="White Carrara marble vessel basin, Auckland"></div>
-      <div class="featured-card-info">
-        <div class="featured-card-name">White Carrara Basin</div>
-        <div class="featured-card-material">Carrara Marble — Vessel Basin</div>
-        <div class="featured-card-foot"><span class="featured-card-price">From NZD $1,350</span><span class="featured-card-arrow">→</span></div>
-      </div>
-    </a>
-    <a href="boards.html?p=platter-rosa-cloud" class="featured-card">
-      <div class="featured-card-img-wrap"><img loading="lazy" class="featured-card-img" src="platter-rosa-cloud.webp" alt="Rosa Cloud pink onyx entertaining platter, Auckland"></div>
-      <div class="featured-card-info">
-        <div class="featured-card-name">Rosa Cloud Platter</div>
-        <div class="featured-card-material">Pink Onyx — Entertaining Platter</div>
-        <div class="featured-card-foot"><span class="featured-card-price">NZD $189</span><span class="featured-card-arrow">→</span></div>
-      </div>
-    </a>
-  </div>
-  <div class="featured-footer"><a href="gallery.html" class="btn">View Full Collection <span class="btn-arrow">→</span></a></div>
-</section>
-
-<section class="process-section" id="custom-process">
-  <div class="process-header reveal">
-    <div>
-      <span class="section-label">Commissions</span>
-      <h2>Custom,<br><em>made simple</em>.</h2>
-    </div>
-    <p class="process-desc">A piece designed around your space — with a clear, personal process from first conversation to delivery.</p>
-  </div>
-  <ol class="process-steps reveal">
-    <li class="process-step">
-      <span class="process-num">01</span>
-      <div><h3>Choose your stone</h3><p>Select from our curated natural-stone collection, or let us help source the right material for your space.</p></div>
-    </li>
-    <li class="process-step">
-      <span class="process-num">02</span>
-      <div><h3>Design your piece</h3><p>Choose your dimensions and details. We can provide a complimentary photorealistic render to help visualise your finished piece.</p></div>
-    </li>
-    <li class="process-step">
-      <span class="process-num">03</span>
-      <div><h3>Handcrafted in Auckland</h3><p>Your piece is individually fabricated and finished by experienced Auckland stone craftsmen.</p></div>
-    </li>
-  </ol>
-  <div class="process-cta"><a href="custom.html" class="btn btn-primary">Start a Custom Piece <span class="btn-arrow">→</span></a> <a href="commissions.html" style="margin-left:20px;color:var(--sage-deep);text-decoration:underline;font-size:13px;">See Past Commissions →</a></div>
-</section>
-
-<section class="founder-section" id="story">
-  <div class="founder-img-col">
-    <img loading="lazy" class="founder-img" src="james-hopwood-founder.webp" alt="James Hopwood — Founder, Prime Piece">
-  </div>
-  <div class="founder-copy-col reveal">
-    <div class="founder-eyebrow">The Maker</div>
-    <div class="founder-name">James<br>Hopwood</div>
-    <div class="founder-title">Founder / Prime Piece</div>
-    <div class="founder-divider"></div>
-    <div class="founder-bio">
-      <p>James Hopwood is an Auckland-based stonemason and the founder of Prime Piece, the sculptural stone furniture and design studio he established in 2025 to create one-of-one plinths, tables and boards handcrafted in New Zealand.</p>
-      <p>Working with natural stone sourced from Italy and Spain, each piece is cut and finished by hand — shaped to celebrate the stone's own movement and texture, and never repeated.</p>
-      <p><a href="about.html" style="color:var(--sage-deep);text-decoration:underline;font-size:13px;">Read the Prime Piece story →</a></p>
-    </div>
-    <div class="founder-detail">
-      <div><div class="founder-detail-label">Founded</div><div class="founder-detail-val">2025</div></div>
-      <div><div class="founder-detail-label">Based</div><div class="founder-detail-val">Auckland, NZ</div></div>
-      <div><div class="founder-detail-label">Stone</div><div class="founder-detail-val">Italy &amp; Spain</div></div>
-      <div><div class="founder-detail-label">Craft</div><div class="founder-detail-val">Stonemason</div></div>
+      <h2>Our first full year in stone</h2>
+      <p>James Hopwood, an Auckland stonemason, founded Prime Piece in 2025. In 2026 the studio made tables, plinths, boards and private commissions, and introduced a collection of internationally sourced natural stone basins. Our film looks back at the year.</p>
+      <a class="link" href="about.html">About Prime Piece</a>
     </div>
   </div>
 </section>
 
-<section class="reviews-section" id="reviews">
-  <div class="reviews-header reveal">
-    <div><span class="section-label">Google Reviews</span><h2>22 five-star<br><em>reviews</em>.</h2></div>
-    <div class="reviews-header-right"><div style="text-align:right;"><div class="reviews-stars-all">★★★★★</div><div class="reviews-score">5.0</div><div class="reviews-score-sub">Google Rating</div><div class="reviews-source" style="margin-top:6px;">22 reviews · Google Maps</div><a href="https://www.google.com/search?q=Prime+Piece+Luxury+Stone+Furniture+Wairau+Valley+reviews" target="_blank" rel="noopener" style="display:inline-block;margin-top:10px;font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--sage);text-decoration:none;font-family:var(--body);font-weight:500;border-bottom:1px solid var(--sage);padding-bottom:1px;">Read on Google →</a></div></div>
-  </div>
-  <div class="reviews-grid" id="reviews-marquee"></div>
-  <div style="text-align:center;padding:32px 56px 0;">
-    <div style="margin-top:28px;padding-top:28px;border-top:1px solid var(--line);">
-      <p style="font-size:12px;color:var(--stone);margin-bottom:16px;font-family:var(--body);">Had a great experience with Prime Piece? We'd love to hear from you.</p>
-      <a href="https://g.page/r/CffRkazoCq0REAE/review" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:9px;letter-spacing:0.26em;text-transform:uppercase;font-family:var(--body);font-weight:500;transition:border-color 0.2s,color 0.2s;" onmouseover="this.style.borderColor='var(--ink)'" onmouseout="this.style.borderColor='var(--line)'">
-        ★ Leave a Review on Google
-      </a>
-    </div>
-  </div>
-</section>
-<script>
-(function(){
-  const REVIEWS = [
-    { author:'Simone Pretscherer', init:'S', body:'Ordered custom side tables and could not be happier. The service was incredible, they listened, nailed the brief, hand delivered and put them exactly into place. 15/10.' },
-    { author:'Liam Carter', init:'L', body:'James delivered exactly what he promised, a stunning one-of-one piece that\'s become the centrepiece of our living room. The attention to detail is second to none.' },
-    { author:'Cameron Brinkley', init:'C', body:'Absolutely love my marble side table. The craftsmanship is incredible, unique natural pattern, beautifully finished, and even better in person than in the photos.' },
-    { author:'Emily Walsh', init:'E', body:'I was blown away by the quality. The marble board I ordered looks even better in person. Fast delivery and James was so easy to communicate with throughout.' },
-  ];
-  function card(r) {
-    return `<div class="testimonial">
-      <div class="t-body">
-        <div class="t-header"><span class="stars">★★★★★</span><span class="t-verified">Google</span></div>
-        <p class="testimonial-body">${r.body}</p>
-        <div class="t-footer">
-          <div class="t-avatar">${r.init}</div>
-          <span class="testimonial-author">${r.author}</span>
-        </div>
+<section class="trade" id="trade">
+  <div class="wrap">
+    <h2>For interior designers, architects, builders and commercial spaces</h2>
+    <div class="trade-cols">
+      <p>Specify one-of-one natural stone for homes, hospitality, clinics and galleries. Custom dimensions and finishes, planned around your project timeline.</p>
+      <ul>
+        <li>Trade pricing on collection pieces and commissions</li>
+        <li>Stone samples sent to your studio</li>
+        <li>Renders for client presentations</li>
+        <li>Direct contact with James, from brief to delivery</li>
+      </ul>
+      <div class="actions">
+        <button type="button" class="btn btn-inv" data-enq="Trade or commercial project">Discuss a Project</button>
+        <a class="link link-inv" href="trade.html">Apply for a trade account</a>
       </div>
-    </div>`;
-  }
-  const marquee = document.getElementById('reviews-marquee');
-  marquee.innerHTML = REVIEWS.map(card).join('');
-})();
-</script>
-
-<section class="trade-banner" id="trade">
-  <div class="trade-banner-inner">
-    <div class="trade-banner-copy reveal">
-      <div class="section-label" style="color:var(--sage-soft);">Trade &amp; Designers</div>
-      <h2>Specifying for a client?<br><em>Work with us direct.</em></h2>
-      <p class="trade-banner-desc">Interior designers, architects and builders get trade pricing on every piece, direct access to James — not an account manager — and first refusal on new stone arrivals before they're announced publicly.</p>
-      <div class="btn-group" style="margin-top:32px;">
-        <a href="trade.html" class="btn btn-primary">Apply for a Trade Account <span class="btn-arrow">→</span></a>
-      </div>
-    </div>
-    <div class="trade-banner-stats">
-      <div class="trade-stat"><div class="trade-stat-label">Trade Pricing</div><div class="trade-stat-val">On every piece</div></div>
-      <div class="trade-stat"><div class="trade-stat-label">Direct Line</div><div class="trade-stat-val">Straight to James</div></div>
-      <div class="trade-stat"><div class="trade-stat-label">First Access</div><div class="trade-stat-val">New stone, before it's public</div></div>
     </div>
   </div>
 </section>
 
-<section class="showroom-section" id="showroom">
-  <div class="showroom-img-col">
-    <iframe class="showroom-map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3192.0!2d174.7384!3d-36.7889!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6d0d47f3c3c3c3c3%3A0x0!2s209B+Archers+Road%2C+Wairau+Valley%2C+Auckland!5e0!3m2!1sen!2snz!4v1" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Prime Piece Showroom — 209B Archers Road Wairau Valley Auckland"></iframe>
+<section class="news wrap" id="newsletter">
+  <h2>Be the first to discover what&rsquo;s next.</h2>
+  <div>
+    <p id="news-desc">New collections, exclusive releases and exceptional pieces.</p>
+    <form id="news-form" novalidate>
+      <label for="news-email">Email address</label>
+      <div class="news-row"><input id="news-email" name="email" type="email" autocomplete="email" required aria-describedby="news-desc news-msg"><button type="submit" class="btn">Subscribe</button></div>
+    </form>
+    <p id="news-msg" role="status"></p>
   </div>
-  <div class="showroom-copy-col reveal">
+</section>
+
+<section class="visit" id="showroom">
+  <img loading="lazy" src="home/showroom-740.webp" srcset="home/showroom-560.webp 560w, home/showroom-740.webp 740w" sizes="(max-width: 860px) 100vw, 40vw" width="740" height="1600" alt="Slabs and plinths in the Prime Piece showroom in Wairau Valley, Auckland">
+  <div class="visit-copy">
     <span id="contact"></span>
-    <div class="showroom-eyebrow">Visit Us</div>
-    <h2>Visit, or <em>commission</em><br>yours.</h2>
-    <p>Made-to-order tables, plinths and boards — designed for your space, fabricated from stone you choose. Or come see the full range in person at our Wairau Valley showroom.</p>
-    <div class="showroom-badge"><div class="showroom-badge-dot"></div><span class="showroom-badge-text">Walk-ins &amp; appointments welcome</span></div>
-    <div class="showroom-details">
-      <div class="showroom-detail"><span class="showroom-detail-label">Address</span><span class="showroom-detail-val"><a href="https://www.google.com/maps/search/?api=1&amp;query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">209B Archers Road, Wairau Valley</a></span></div>
-      <div class="showroom-detail"><span class="showroom-detail-label">Hours</span><span class="showroom-detail-val">Mon – Fri, 8am – 5pm</span></div>
-      <div class="showroom-detail"><span class="showroom-detail-label">Phone</span><span class="showroom-detail-val"><a href="tel:0211466990" style="color:inherit;text-decoration:none;">021 146 6990</a></span></div>
-      <div class="showroom-detail"><span class="showroom-detail-label">Parking</span><span class="showroom-detail-val">On-site, free</span></div>
-    </div>
-    <div class="btn-group">
-      <button onclick="openEnquireModal('Quote Request')" class="btn btn-primary" style="cursor:pointer;">Request a Quote <span class="btn-arrow">→</span></button>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener" class="btn btn-dark">Get Directions <span class="btn-arrow">→</span></a>
+    <h2>See the stone in person</h2>
+    <p>Walk-ins and appointments are welcome at our Wairau Valley showroom.</p>
+    <dl>
+      <div><dt>Address</dt><dd><a href="https://www.google.com/maps/search/?api=1&amp;query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener">209B Archers Road, Wairau Valley</a></dd></div>
+      <div><dt>Hours</dt><dd>Monday to Friday, 8am to 5pm</dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:0211466990">021 146 6990</a></dd></div>
+      <div><dt>Email</dt><dd><a href="mailto:james@primepiece.co.nz">james@primepiece.co.nz</a></dd></div>
+    </dl>
+    <div class="actions">
+      <button type="button" class="btn" data-enq="General Enquiry">Send an Enquiry</button>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener">Get directions</a>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section class="faq-section" id="faq">
-  <div class="faq-inner">
-    <div class="faq-header reveal">
-      <span class="section-label">FAQ</span>
-      <h2>Common <em>questions</em>.</h2>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-question">How much does a custom stone piece cost? <span class="faq-icon">+</span></button>
-      <div class="faq-answer">Every custom piece is individually quoted based on the stone, dimensions, design and fabrication requirements. Share your idea with us and we'll provide a tailored quote.</div>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-question">Do you deliver across New Zealand? <span class="faq-icon">+</span></button>
-      <div class="faq-answer">Yes. We deliver across Auckland and can arrange freight to other parts of New Zealand. Local Auckland delivery is arranged personally with every order.</div>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-question">How long does a custom stone piece take? <span class="faq-icon">+</span></button>
-      <div class="faq-answer">Lead times vary depending on complexity and stone availability. Most custom pieces are handcrafted within 2–3 weeks from confirmed order. We'll give you a specific timeframe when you enquire.</div>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-question">Can you make stone furniture to custom dimensions? <span class="faq-icon">+</span></button>
-      <div class="faq-answer">Yes. Most pieces can be made to custom sizes, and we take fully bespoke commissions for stone furniture not currently in the collection. Get in touch with your dimensions and we'll work from there.</div>
-    </div>
-    <div class="faq-item reveal">
-      <button class="faq-question">What natural stones do you work with? <span class="faq-icon">+</span></button>
-      <div class="faq-answer">We work with Italian and Spanish marble, travertine, granite, basalt, quartzite and more. We can source specific stones on request. Visit our Wairau Valley showroom to see the full range in person.</div>
-    </div>
-    <div style="text-align:center;padding-top:36px;">
-      <a href="faq.html" style="font-size:10px;letter-spacing:0.24em;text-transform:uppercase;color:var(--sage);text-decoration:none;font-weight:500;font-family:var(--body);border-bottom:1px solid var(--sage);padding-bottom:2px;">View All Questions →</a>
-    </div>
+<section class="faq wrap" id="faq">
+  <h2>Common questions</h2>
+  <div>
+    <details><summary>How much does a custom stone piece cost?</summary><p>Every custom piece is individually quoted based on the stone, dimensions, design and fabrication requirements. Share your idea with us and we'll provide a tailored quote.</p></details>
+    <details><summary>Do you deliver across New Zealand?</summary><p>Yes. We deliver across Auckland and can arrange freight to other parts of New Zealand. Local Auckland delivery is arranged personally with every order.</p></details>
+    <details><summary>How long does a custom stone piece take?</summary><p>Lead times vary depending on complexity and stone availability. Most custom pieces are handcrafted within 2–3 weeks from confirmed order. We'll give you a specific timeframe when you enquire.</p></details>
+    <details><summary>Can you make stone furniture to custom dimensions?</summary><p>Yes. Most pieces can be made to custom sizes, and we take fully bespoke commissions for stone furniture not currently in the collection. Get in touch with your dimensions and we'll work from there.</p></details>
+    <details><summary>What natural stones do you work with?</summary><p>We work with Italian and Spanish marble, travertine, granite, basalt, quartzite and more. We can source specific stones on request. Visit our Wairau Valley showroom to see the full range in person.</p></details>
+    <a class="link" href="faq.html">View all questions</a>
   </div>
 </section>
 
-<footer>
-  <div class="footer-newsletter">
-    <div class="footer-newsletter-text"><strong>Get 10% off a ready-made piece.</strong> Join the list for new arrivals and studio news.</div>
-    <div>
-      <form class="footer-newsletter-form" onsubmit="return footerSubscribe(event, this)">
-        <input type="email" name="email" placeholder="Your email address" required class="footer-newsletter-input">
-        <button type="submit" class="footer-newsletter-btn">Subscribe →</button>
-      </form>
-      <div class="footer-newsletter-msg"></div>
-    </div>
-  </div>
-  <div class="footer-grid">
-    <div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
       <div class="footer-brand">PRIME PIECE</div>
       <div class="footer-brand-sub">one of one</div>
       <p class="footer-brand-desc">Prime Piece is a sculptural stone furniture and design studio in Auckland, New Zealand, founded by James Hopwood in 2025. One-of-one marble tables, plinths and boards, plus natural stone basins.</p>
     </div>
-    <div class="footer-col"><h4>Shop</h4><a href="gallery.html">Full Collection</a><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="basins.html">Stone Basins</a><a href="boards.html">Boards</a><a href="christmas.html">Christmas Release</a><a href="gifts.html">Gifts Under $200</a><a href="gift-vouchers.html">Gift Vouchers</a><a href="custom.html">Custom Pieces</a><a href="made-to-order.html">Made to Order Basins</a></div>
-    <div class="footer-col"><h4>Brand</h4><a href="about.html">About</a><a href="#collection">Collection</a><a href="trade.html">Trade & Designers</a><a href="https://www.instagram.com/prime.piece/" target="_blank" rel="noopener">Instagram</a><a href="trust.html">Why Prime Piece</a></div>
-    <div class="footer-col"><h4>Contact</h4><a href="mailto:james@primepiece.co.nz">james@primepiece.co.nz</a><a href="tel:0211466990">021 146 6990</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Prime+Piece+Luxury+Stone+Furniture+209B+Archers+Road+Wairau+Valley+Auckland" target="_blank" rel="noopener">Wairau Valley, Auckland</a><a href="faq.html">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="returns.html">Returns</a></div>
-    <div class="footer-col"><h4>Journal</h4><a href="blog-marble-coffee-table-nz.html">Styling a Marble Table NZ</a><a href="blog-marble-side-table-nz.html">Marble Side Tables NZ</a><a href="blog-vessel-basin-nz.html">Choosing a Vessel Basin NZ</a><a href="blog-stone-plinth-nz.html">Stone Plinths NZ Guide</a><a href="blog-marble-serving-board-nz.html">Marble Serving Boards NZ</a></div>
+    <div><h2>Collections</h2><a href="gallery.html">Full collection</a><a href="tables.html">Tables</a><a href="plinths.html">Plinths</a><a href="basins.html">Stone basins</a><a href="pedestal-basins.html">Pedestal basins</a><a href="made-to-order.html">Made to order basins</a><a href="boards.html">Boards</a><a href="gifts.html">Gifts</a><a href="gift-vouchers.html">Gift vouchers</a></div>
+    <div><h2>Studio</h2><a href="about.html">About</a><a href="commissions.html">Projects</a><a href="custom.html">Commission a piece</a><a href="trade.html">Trade &amp; designers</a><a href="trust.html">Why Prime Piece</a><a href="https://www.instagram.com/prime.piece/" target="_blank" rel="noopener">Instagram</a></div>
+    <div><h2>Journal</h2><a href="blog-marble-coffee-table-nz.html">Styling a marble table</a><a href="blog-marble-side-table-nz.html">Marble side tables</a><a href="blog-vessel-basin-nz.html">Choosing a vessel basin</a><a href="blog-stone-plinth-nz.html">Stone plinths guide</a><a href="blog-marble-serving-board-nz.html">Marble serving boards</a></div>
+    <div><h2>Help</h2><a href="#contact">Contact</a><a href="faq.html">FAQ</a><a href="returns.html">Returns</a><a href="privacy.html">Privacy policy</a></div>
   </div>
-  <div class="footer-bottom">
-    <span>&copy; 2026 Prime Piece Ltd. All Rights Reserved.</span>
-    <span>Crafted in Auckland</span>
-  </div>
+  <p class="wrap foot-end">&copy; 2026 Prime Piece Ltd. All Rights Reserved.</p>
 </footer>
 
-<a href="#" onclick="event.preventDefault();openEnquireModal('General Enquiry')" class="float-enquire" id="float-enquire" aria-label="Enquire">
-  <div class="float-enquire-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-  <span class="float-enquire-label">Enquire Now</span>
-</a>
-
-<script>
-  const navEl = document.getElementById('nav');
-  const floatBtn = document.getElementById('float-enquire');
-  const contactSection = document.getElementById('contact');
-  const heroEl = document.querySelector('.hero');
-  if (floatBtn && heroEl) {
-    new IntersectionObserver(entries => entries.forEach(e => floatBtn.classList.toggle('in-hero', e.isIntersecting)), { threshold: 0.25 }).observe(heroEl);
-  }
-  // Mobile: step the floating button aside while a full-width CTA passes beneath it.
-  if (floatBtn && window.matchMedia('(max-width: 768px)').matches) {
-    const ctaZone = new Set();
-    const ctaObs = new IntersectionObserver(entries => {
-      entries.forEach(e => e.isIntersecting ? ctaZone.add(e.target) : ctaZone.delete(e.target));
-      floatBtn.classList.toggle('near-cta', ctaZone.size > 0);
-    }, { rootMargin: '-70% 0px 0px 0px' });
-    document.querySelectorAll('.process-cta .btn, .featured-footer .btn, .cp-final .btn').forEach(el => ctaObs.observe(el));
-  }
-  if (floatBtn && contactSection) {
-    const floatObserver = new IntersectionObserver(entries => entries.forEach(e => { floatBtn.classList.toggle('hidden', e.isIntersecting); }), { threshold: 0.2 });
-    floatObserver.observe(contactSection);
-  }
-  window.addEventListener('scroll', () => { navEl.classList.toggle('scrolled', window.scrollY > 80); });
-  // threshold 0 = reveal as soon as any part is on screen. A ratio threshold (was 0.08) can never
-  // be reached by an element taller than ~12x the viewport — the Featured section on phones.
-  const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } }), { threshold: 0 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-  document.documentElement.classList.add('reveal-on');
-
-
-  document.querySelectorAll('.faq-question').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const item = btn.closest('.faq-item');
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!isOpen) item.classList.add('open');
-    });
-  });
-</script>
-
-<!-- ENQUIRE MODAL -->
-<div id="enq-overlay" style="display:none;position:fixed;inset:0;background:rgba(44,42,38,0.6);z-index:9998;align-items:center;justify-content:center;padding:1.5rem;" onclick="if(event.target===this)closeEnquireModal()">
-  <div style="background:var(--cream);max-width:460px;width:100%;position:relative;border:1px solid var(--line);box-shadow:0 32px 80px rgba(44,42,38,0.22);">
-    <div style="padding:28px 32px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;">
-      <div>
-        <div style="font-size:9px;letter-spacing:0.32em;text-transform:uppercase;color:var(--sage);font-weight:500;margin-bottom:4px;">Prime Piece</div>
-        <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);" id="enq-title">Get in touch</div>
-      </div>
-      <button onclick="closeEnquireModal()" style="background:none;border:none;cursor:pointer;font-size:20px;color:var(--stone);padding:4px 8px;line-height:1;">&times;</button>
+<dialog id="enq" aria-labelledby="enq-title">
+  <div class="enq-top"><h2 id="enq-title">Get in touch</h2><button type="button" class="enq-x" aria-label="Close" data-enq-close>&times;</button></div>
+  <form id="enq-form" novalidate>
+    <div class="enq-two">
+      <p><label for="enq-name">Name</label><input id="enq-name" type="text" autocomplete="name" required></p>
+      <p><label for="enq-email">Email</label><input id="enq-email" type="email" autocomplete="email" required></p>
     </div>
-    <div id="enq-form-wrap" style="padding:28px 32px 32px;">
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
-        <div>
-          <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Name</label>
-          <input id="enq-name" type="text" placeholder="Your name" autocomplete="given-name" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
-        </div>
-        <div>
-          <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Email</label>
-          <input id="enq-email" type="email" placeholder="your@email.com" autocomplete="email" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
-        </div>
-      </div>
-      <div style="margin-bottom:14px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Phone (optional)</label>
-        <input id="enq-phone" type="tel" placeholder="021 000 0000" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;border-radius:1px;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'">
-      </div>
-      <div style="margin-bottom:20px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Message</label>
-        <textarea id="enq-message" rows="4" placeholder="Tell us what you're after — stone, size, room, budget…" style="width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);background:var(--cream-soft);font-family:'Inter Tight',sans-serif;font-size:13px;color:var(--ink);outline:none;resize:vertical;border-radius:1px;line-height:1.6;" onfocus="this.style.borderColor='var(--sage)'" onblur="this.style.borderColor='var(--line)'"></textarea>
-      </div>
-      <div style="margin-bottom:20px;">
-        <label style="font-size:9px;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);font-weight:500;display:block;margin-bottom:6px;">Photo <span style="opacity:0.5;font-size:8px;">(Optional)</span></label>
-        <label id="enq-photo-label" for="enq-photo" style="display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;padding:10px 12px;border:1px dashed var(--line);background:var(--cream-soft);border-radius:1px;cursor:pointer;transition:border-color 0.2s;" onmouseover="this.style.borderColor='var(--sage)'" onmouseout="this.style.borderColor='var(--line)'">
-          <span style="font-size:18px;line-height:1;">📎</span>
-          <span id="enq-photo-text" style="font-size:12px;color:var(--stone);font-family:'Inter Tight',sans-serif;">Attach a photo of your room (optional)</span>
-        </label>
-        <input id="enq-photo" type="file" accept="image/*" style="display:none;" onchange="enqHandlePhoto(this)">
-      </div>
-      <p id="enq-error" style="font-size:12px;color:#c0392b;margin-bottom:12px;display:none;"></p>
-      <button id="enq-submit" onclick="submitEnquire()" style="width:100%;padding:14px;background:var(--sage);color:#fff;border:none;font-family:'Inter Tight',sans-serif;font-size:10px;letter-spacing:0.26em;text-transform:uppercase;font-weight:500;cursor:pointer;border-radius:1px;transition:background 0.2s;">Send Message →</button>
-      <p style="font-size:11px;color:var(--stone);text-align:center;margin-top:12px;">Or text James directly — <a href="tel:0211466990" style="color:var(--sage);text-decoration:none;">021 146 6990</a></p>
-    </div>
-    <div id="enq-sending" style="display:none;padding:56px 32px;text-align:center;">
-      <div style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;color:var(--ink);margin-bottom:8px;">Sending…</div>
-      <p style="font-size:13px;color:var(--stone);">Just a moment</p>
-    </div>
-    <div id="enq-success" style="display:none;padding:56px 32px;text-align:center;">
-      <div style="font-size:28px;margin-bottom:16px;">✓</div>
-      <div style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--ink);margin-bottom:10px;">Message sent!</div>
-      <p style="font-size:13px;color:var(--stone);line-height:1.7;">Thank you — we'll be in touch to discuss your piece.<br>Or text him now — <a href="tel:0211466990" style="color:var(--sage);">021 146 6990</a></p>
-    </div>
-  </div>
-</div>
-<script>
-let enqImageBase64 = null, enqImageMime = 'image/jpeg', enqPhotoPending = null, enqPhotoFailed = false;
-function enqPhotoShow(text, state) {
-  const t = document.getElementById('enq-photo-text'), l = document.getElementById('enq-photo-label');
-  t.textContent = text;
-  t.style.color = state === 'error' ? '#a94435' : 'var(--stone)';
-  l.style.borderColor = state === 'ok' ? 'var(--sage)' : state === 'error' ? '#a94435' : 'var(--line)';
-}
-function enqPhotoReset(text) {
-  enqImageBase64 = null; enqImageMime = 'image/jpeg'; enqPhotoPending = null; enqPhotoFailed = false;
-  const input = document.getElementById('enq-photo'); if (input) input.value = '';
-  enqPhotoShow(text || 'Attach a photo of your room (optional)', 'idle');
-}
-// Photos are resized and compressed in the browser (photo-upload.js) so they always fit the
-// email attachment limit. The filename only shows once the photo is actually ready to send.
-function enqHandlePhoto(input) {
-  const file = input.files[0];
-  enqImageBase64 = null; enqImageMime = 'image/jpeg'; enqPhotoFailed = false;
-  if (!file) { enqPhotoPending = null; return; }
-  enqPhotoShow('Preparing photo…', 'busy');
-  const pending = (window.PPPhoto ? PPPhoto.prepare(file) : Promise.reject(new Error('unavailable')))
-    .then(p => {
-      if (enqPhotoPending !== pending) return;
-      enqImageBase64 = p.base64; enqImageMime = p.mime;
-      enqPhotoShow('✓ ' + file.name, 'ok');
-    })
-    .catch(e => {
-      if (enqPhotoPending !== pending) return;
-      enqPhotoFailed = true; input.value = '';
-      enqPhotoShow(window.PPPhoto ? PPPhoto.message(e) : "We couldn't prepare that photo — please try another.", 'error');
-    })
-    .finally(() => { if (enqPhotoPending === pending) enqPhotoPending = null; });
-  enqPhotoPending = pending;
-}
-function openEnquireModal(subject, mode) {
-  const isRender = mode === 'render';
-  document.getElementById('enq-title').textContent = subject || 'Get in touch';
-  document.getElementById('enq-message').placeholder = isRender
-    ? 'Which piece or stone are you considering? Any dimensions you have in mind…'
-    : "Tell us what you're after — stone, size, room, budget…";
-  document.getElementById('enq-form-wrap').style.display = 'block';
-  document.getElementById('enq-sending').style.display = 'none';
-  document.getElementById('enq-success').style.display = 'none';
-  document.getElementById('enq-error').style.display = 'none';
-  enqPhotoReset();
-  document.getElementById('enq-photo').value = '';
-  document.getElementById('enq-photo-text').textContent = isRender ? 'Attach a photo of your space — taken from where you\'d like to see the piece' : 'Attach a photo of your room (optional)';
-  document.getElementById('enq-photo-label').style.borderColor = isRender ? 'var(--sage)' : 'var(--line)';
-  document.getElementById('enq-overlay').style.display = 'flex';
-  document.getElementById('enq-name').focus();
-}
-function closeEnquireModal() { document.getElementById('enq-overlay').style.display = 'none'; }
-async function submitEnquire() {
-  const name = document.getElementById('enq-name').value.trim();
-  const email = document.getElementById('enq-email').value.trim();
-  const phone = document.getElementById('enq-phone').value.trim();
-  const message = document.getElementById('enq-message').value.trim();
-  const errEl = document.getElementById('enq-error');
-  errEl.style.display = 'none';
-  if (!name) { errEl.textContent = 'Please enter your name.'; errEl.style.display = 'block'; return; }
-  if (!email || !email.includes('@')) { errEl.textContent = 'Please enter a valid email.'; errEl.style.display = 'block'; return; }
-  if (enqPhotoPending) await enqPhotoPending;
-  if (enqPhotoFailed) {
-    enqPhotoFailed = false;
-    errEl.textContent = "Your photo couldn't be attached — choose another, or press send again to continue without it.";
-    errEl.style.display = 'block';
-    return;
-  }
-  document.getElementById('enq-form-wrap').style.display = 'none';
-  document.getElementById('enq-sending').style.display = 'block';
-  try {
-    const subject = document.getElementById('enq-title').textContent;
-    const res = await fetch('/api/enquire', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ name, email, phone, notes: message, piece: subject, imageBase64: enqImageBase64, imageMime: enqImageMime }) });
-    const data = await res.json().catch(() => ({}));
-    document.getElementById('enq-sending').style.display = 'none';
-    if (res.ok && data.success !== false) {
-      document.getElementById('enq-success').style.display = 'block';
-      if (typeof fbq !== 'undefined') fbq('track', 'Contact');
-      if (typeof gtag !== 'undefined') gtag('event', 'generate_lead', { event_category: 'enquiry', event_label: subject });
-    } else {
-      document.getElementById('enq-form-wrap').style.display = 'block';
-      errEl.textContent = 'Something went wrong — please try again or text James on 021 146 6990.';
-      errEl.style.display = 'block';
-    }
-  } catch(e) {
-    document.getElementById('enq-sending').style.display = 'none';
-    document.getElementById('enq-form-wrap').style.display = 'block';
-    errEl.textContent = 'Network error — please try again or text James on 021 146 6990.';
-    errEl.style.display = 'block';
-  }
-}
-</script>
-
-
-<script>
-async function footerSubscribe(event, form, source) {
-  event.preventDefault();
-  const email = form.email.value.trim();
-  const btn = form.querySelector('.footer-newsletter-btn, .signup-band-btn');
-  const msg = form.parentElement.querySelector('.footer-newsletter-msg, .signup-band-msg');
-  if (!email || !email.includes('@')) {
-    msg.textContent = 'Please enter a valid email.';
-    msg.style.color = '#c0392b';
-    msg.style.display = 'block';
-    return false;
-  }
-  btn.disabled = true;
-  btn.textContent = 'Sending…';
-  try {
-    const res = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, source: source || 'Footer Signup' }) });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.success) {
-      try { localStorage.setItem('pp_welcome', JSON.stringify({ state: 'subscribed' })); } catch (_) {}
-      form.style.display = 'none';
-      msg.textContent = "You're on the list — check your inbox for your 10% code.";
-      msg.style.color = 'var(--sage-deep)';
-      msg.style.display = 'block';
-      if (typeof gtag !== 'undefined') gtag('event', 'sign_up', { method: 'footer', event_category: 'email_list' });
-    } else {
-      msg.textContent = 'Something went wrong — please try again.';
-      msg.style.color = '#c0392b';
-      msg.style.display = 'block';
-      btn.disabled = false; btn.textContent = 'Subscribe →';
-    }
-  } catch (e) {
-    msg.textContent = 'Network error — please try again.';
-    msg.style.color = '#c0392b';
-    msg.style.display = 'block';
-    btn.disabled = false; btn.textContent = 'Subscribe →';
-  }
-  return false;
-}
-</script>
-
-<!-- Welcome offer — homepage only. Reuses /api/subscribe (which emails the PRIME10 code). -->
-<div class="welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
-  <div class="welcome-card">
-    <button type="button" class="welcome-close" aria-label="Close" data-welcome-close>&times;</button>
-    <div class="welcome-img"><img src="plinth-indian-green-2.webp" alt="" decoding="async" fetchpriority="low"></div>
-    <div class="welcome-body">
-      <div id="welcome-step-form">
-        <span class="section-label">Prime Piece</span>
-        <h2 id="welcome-title">Your Prime Piece,<br>10% off.</h2>
-        <p class="welcome-copy">Sign up for 10% off and first access to new pieces.</p>
-        <form class="welcome-form" id="welcome-form" novalidate>
-          <input type="email" name="email" id="welcome-email" placeholder="Your email address" autocomplete="email" required aria-label="Email address">
-          <button type="submit" class="btn btn-primary" id="welcome-submit">Get My 10% Off <span class="btn-arrow">→</span></button>
-        </form>
-        <p class="welcome-error" id="welcome-error" hidden></p>
-        <p class="welcome-fine">Excludes custom commissions and trade orders.</p>
-        <button type="button" class="welcome-decline" data-welcome-close>No thank you</button>
-      </div>
-      <div id="welcome-step-done" hidden>
-        <span class="section-label">Welcome</span>
-        <h2>Thank you<br><em>for joining us</em>.</h2>
-        <p class="welcome-copy">Your 10% code — we've also sent it to your inbox.</p>
-        <div class="welcome-code">PRIME10</div>
-        <button type="button" class="btn btn-primary" data-welcome-close>Continue Browsing <span class="btn-arrow">→</span></button>
-      </div>
-    </div>
-  </div>
-</div>
-<script>
-(function () {
-  // Dismissed → hidden for 14 days (and for the rest of this browsing session).
-  // Subscribed (here or via any footer form) → never shown again on this device.
-  var KEY = 'pp_welcome', DISMISS_DAYS = 14, DELAY_MS = 20000;
-  var el = document.getElementById('welcome');
-  if (!el) return;
-  function read() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) { return {}; } }
-  function write(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (_) {} }
-  function sessionSeen() { try { return sessionStorage.getItem(KEY) === 'seen'; } catch (_) { return false; } }
-  var saved = read();
-  if (saved.state === 'subscribed' || (saved.until && saved.until > Date.now()) || sessionSeen()) return;
-
-  var lastFocus = null;
-  function busy() {
-    // Never interrupt someone mid-task: enquiry form or mobile menu open.
-    var enq = document.getElementById('enq-overlay');
-    var menu = document.getElementById('mobile-menu');
-    return (enq && enq.style.display === 'flex') || (menu && menu.classList.contains('open'));
-  }
-  function open() {
-    if (busy()) { setTimeout(open, 2000); return; }
-    try { sessionStorage.setItem(KEY, 'seen'); } catch (_) {}
-    lastFocus = document.activeElement;
-    el.hidden = false;
-    requestAnimationFrame(function () { el.classList.add('is-open'); });
-    document.addEventListener('keydown', onKey);
-  }
-  function close() {
-    if (read().state !== 'subscribed') write({ state: 'dismissed', until: Date.now() + DISMISS_DAYS * 864e5 });
-    el.classList.remove('is-open');
-    document.removeEventListener('keydown', onKey);
-    setTimeout(function () { el.hidden = true; }, 350);
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-  function onKey(e) { if (e.key === 'Escape') close(); }
-  el.addEventListener('click', function (e) { if (e.target === el || e.target.closest('[data-welcome-close]')) close(); });
-
-  document.getElementById('welcome-form').addEventListener('submit', async function (e) {
-    e.preventDefault();
-    var email = document.getElementById('welcome-email').value.trim();
-    var err = document.getElementById('welcome-error');
-    var btn = document.getElementById('welcome-submit');
-    err.hidden = true;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; return; }
-    btn.disabled = true; btn.textContent = 'Sending…';
-    try {
-      var refSource = null; try { refSource = localStorage.getItem('pp_ref_source'); } catch (_) {}
-      var res = await fetch('/api/subscribe', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email: email, source: 'Homepage Welcome', ref: refSource || undefined }) });
-      var data = await res.json().catch(function () { return {}; });
-      if (!res.ok || !data.success) throw new Error('subscribe failed');
-      try { localStorage.setItem('pp_customer_email', email); } catch (_) {}
-      write({ state: 'subscribed' });
-      document.getElementById('welcome-step-form').hidden = true;
-      document.getElementById('welcome-step-done').hidden = false;
-      if (typeof fbq !== 'undefined') fbq('track', 'Lead');
-      if (typeof gtag !== 'undefined') gtag('event', 'sign_up', { method: 'welcome', event_category: 'email_list' });
-    } catch (_) {
-      err.textContent = 'Something went wrong — please try again.'; err.hidden = false;
-      btn.disabled = false; btn.innerHTML = 'Get My 10% Off <span class="btn-arrow">→</span>';
-    }
-  });
-
-  // Let visitors see the furniture first: wait until they've scrolled past the hero
-  // (and been on the page at least DELAY_MS) before offering the discount.
-  var ready = false, shown = false;
-  function maybeOpen() {
-    if (shown || !ready || window.scrollY < window.innerHeight * 0.6) return;
-    shown = true;
-    window.removeEventListener('scroll', maybeOpen);
-    open();
-  }
-  setTimeout(function () { ready = true; maybeOpen(); }, DELAY_MS);
-  window.addEventListener('scroll', maybeOpen, { passive: true });
-})();
-</script>
+    <p><label for="enq-phone">Phone (optional)</label><input id="enq-phone" type="tel" autocomplete="tel"></p>
+    <p><label for="enq-message">What do you have in mind?</label><textarea id="enq-message" rows="4" placeholder="Stone, size, room, budget"></textarea></p>
+    <p><label for="enq-photo">Photo of your space (optional)</label><input id="enq-photo" type="file" accept="image/*"><span id="enq-photo-text" role="status"></span></p>
+    <p id="enq-error" role="alert"></p>
+    <button id="enq-submit" type="submit" class="btn">Send Enquiry</button>
+    <p class="enq-alt">Or text James on <a href="tel:0211466990">021 146 6990</a></p>
+  </form>
+  <div id="enq-success" hidden tabindex="-1"><h3>Message sent</h3><p>Thank you. We&rsquo;ll be in touch to discuss your piece.</p><button type="button" class="btn" data-enq-close>Close</button></div>
+</dialog>
 
 <script src="site-nav.js" defer></script>
 <script src="photo-upload.js" defer></script>
+<script src="home/home.js" defer></script>
 </body>
 </html>

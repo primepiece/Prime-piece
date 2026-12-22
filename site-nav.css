@@ -134,7 +134,7 @@ div.site-mobile-menu > a.mm-phone { font-family: 'Inter Tight', -apple-system, s
   nav.site-nav .logo { font-size: 18px; }
 }
 
-/* Christmas gift voucher banner (added by site-nav.js until 24 December; dismissible).
+/* Announcement bar (added by site-nav.js; the homepage has it in its markup).
    Fixed headers move down by its height; the in-flow header simply follows it. */
 .pp-promo {
   position: fixed; top: 0; left: 0; right: 0; z-index: 101; height: 36px;

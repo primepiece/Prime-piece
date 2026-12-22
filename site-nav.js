@@ -45,29 +45,15 @@ window.PPXmas = (function () {
   var nav = document.querySelector('nav.site-nav');
   if (!nav) return;
 
-  // Christmas banner: every page with this header until 24 December 2026, unless the visitor closes
-  // it (remembered per phase, so the post-cutoff message still shows once to someone who closed the
-  // earlier one). Not shown on the gift vouchers page itself.
-  (function promo() {
-    var phase = window.PPXmas.phase;
-    var KEY = 'pp_promo_xmas26_' + phase + '_closed';
-    if (phase === 'after' || /gift-vouchers/.test(location.pathname)) return;
-    try { if (localStorage.getItem(KEY)) return; } catch (_) {}
+  // Announcement bar on every page with this header. The homepage has it in its own markup.
+  (function announce() {
+    if (document.querySelector('.pp-promo')) return;
     var bar = document.createElement('div');
     bar.className = 'pp-promo';
-    var msg = phase === 'ship'
-      ? '<a href="gifts.html">Order by Tue 15 Dec for Christmas delivery<span>Gift Edit \u2192</span></a>'
-      : '<a href="gifts.html#collect">Collect free, or send a voucher instantly<span>Gifts \u2192</span></a>';
-    bar.innerHTML = msg + '<button type="button" aria-label="Close">\u00d7</button>';
-    var inflow = nav.classList.contains('site-nav--inflow');
-    if (inflow) { bar.classList.add('inflow'); document.body.classList.add('promo-inflow'); }
+    bar.innerHTML = '<a href="custom.html">2027 COMMISSIONS \u2014 NOW TAKING ENQUIRIES</a>';
+    if (nav.classList.contains('site-nav--inflow')) { bar.classList.add('inflow'); document.body.classList.add('promo-inflow'); }
     document.body.insertBefore(bar, document.body.firstChild);
     document.body.classList.add('has-promo');
-    bar.querySelector('button').addEventListener('click', function () {
-      bar.remove();
-      document.body.classList.remove('has-promo', 'promo-inflow');
-      try { localStorage.setItem(KEY, '1'); } catch (_) {}
-    });
   })();
 
   // Overlay header: transparent over the hero, solid once scrolled.
