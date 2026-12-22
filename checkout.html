@@ -959,6 +959,26 @@
 
     const returnUrl = window.location.origin + '/success.html?total=' + encodeURIComponent(discountedTotal) + '&items=' + encodeURIComponent(cart.length) + (physicalTotal === 0 ? '&vouchers=1' : '') + (giftCardOn ? '&card=' + giftCardMode : '');
 
+    const payAgain = msg => {
+      showError(msg);
+      document.getElementById('pay-btn').disabled = false;
+      document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(discountedTotal) + ' NZD →';
+    };
+    // Check the card form (and open Apple Pay or Google Pay) first, then hold the pieces so
+    // nobody else can pay for them, then take the payment.
+    const { error: formError } = await elements.submit();
+    if (formError) { payAgain(formError.message); return; }
+    const hold = await fetch('/api/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ hold: clientSecret }),
+    }).then(r => r.json()).catch(() => ({}));
+    if (!hold.held) {
+      if (hold.restart) { elements = null; await initStripe(); if (!elements) return; }
+      payAgain(hold.error || 'We couldn\'t confirm your pieces are still available, so you haven\'t been charged. Please try again.');
+      return;
+    }
+
     const { error, paymentIntent } = await stripe.confirmPayment({
       elements,
       confirmParams: {
@@ -984,9 +1004,7 @@
       // The server cancels an open payment when someone else buys the piece first: ask it again
       // so the customer sees which piece has sold rather than a Stripe error.
       if (error.payment_intent && error.payment_intent.status === 'canceled') { elements = null; await initStripe(); return; }
-      showError(error.message);
-      document.getElementById('pay-btn').disabled = false;
-      document.getElementById('pay-btn-text').textContent = 'Pay ' + fmt(discountedTotal) + ' NZD →';
+      payAgain(error.message);
     } else if (paymentIntent && paymentIntent.status === 'succeeded') {
       // Stripe adds payment_intent itself on the redirect path; add it here too so success.html
       // can count each order once.

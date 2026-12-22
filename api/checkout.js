@@ -1,5 +1,6 @@
-import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold, unmarkSold } from '../lib/release.js';
-import { SOLD_PIECES, isPiece, afterSale, soldListings, checkCart, stockLines, markPiecesSold, unmarkPiecesSold, cancelOpenPayments } from '../lib/stock.js';
+import { RELEASE_LIVE, isRelease, RELEASE_ITEMS, soldItems, markSold, unmarkSold, stripe } from '../lib/release.js';
+import { SOLD_PIECES, isPiece, afterSale, soldListings, checkCart, stockLines, markPiecesSold, unmarkPiecesSold, cancelOpenPayments, heldUnits } from '../lib/stock.js';
+import { holdPieces, releaseHold } from '../lib/hold.js';
 import { buildProductFeed } from '../lib/product-feed.js';
 import { VOUCHER_VALUES, isVoucher, findVoucher, spendVoucher, issueVoucher, voucherEmailHtml, sendEmail, GIFT_CARD_LIVE, GIFT_CARD_PRICE } from '../lib/vouchers.js';
 
@@ -213,7 +214,7 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: 'Pass items=table-jade-jewel,release-red (catalogue ids, not vouchers)', invalid });
     }
     try {
-      const boards = await markSold(itemIds, 'manual-admin');
+      const { boards } = await markSold(itemIds, 'manual-admin');
       const { units } = await markPiecesSold(itemIds, 'manual-admin');
       await cancelOpenPayments(itemIds);
       return res.status(200).json({ ok: true, markedSold: [...boards, ...units] });
@@ -257,6 +258,9 @@ export default async function handler(req, res) {
     }
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
+
+  // Pressing Pay: hold the pieces for this payment before any money moves (lib/hold.js).
+  if (req.body?.hold) return holdForPayment(req.body.hold, res);
 
   const { items, customer, promoCode } = req.body;
 
@@ -526,6 +530,32 @@ export default async function handler(req, res) {
   }
 }
 
+// What to tell a customer whose pieces can't be held.
+function holdMessage({ sold, busy }) {
+  const name = u => (CATALOG[u] ? CATALOG[u].name : 'piece').replace('Christmas Release — ', '');
+  const names = [...new Set((sold || busy).map(name))].join(' and ');
+  return sold
+    ? `Sorry, the ${names} we had ready has just sold. You haven't been charged. Remove it from your cart to continue.`
+    : `Someone else is paying for the ${names} right now, so you haven't been charged. Try again in a few minutes: if they don't go ahead, it's yours.`;
+}
+
+// `clientSecret` is only known to the page that set the payment up.
+async function holdForPayment(clientSecret, res) {
+  const id = String(clientSecret).split('_secret_')[0];
+  if (!/^pi_[A-Za-z0-9]{10,64}$/.test(id)) return res.status(400).json({ error: 'Payment not found' });
+  try {
+    const { data: pi } = await stripe(`payment_intents/${id}`);
+    if (pi.error || pi.client_secret !== clientSecret) return res.status(400).json({ error: 'Payment not found' });
+    if (pi.status === 'canceled') return res.status(409).json({ error: 'This payment timed out and you haven\'t been charged. We\'re setting it up again.', restart: true });
+    const held = await holdPieces(id, pi.metadata || {});
+    if (held.ok) return res.status(200).json({ held: true });
+    return res.status(409).json({ error: holdMessage(held), restart: !!held.sold });
+  } catch (err) {
+    console.error('Hold error:', err);
+    return res.status(503).json({ error: 'We couldn\'t confirm your pieces are still available, so you haven\'t been charged. Please try again in a moment.' });
+  }
+}
+
 // The id of a PaymentIntent that is safe to update in place: it exists, nothing has been paid,
 // and it was made by this checkout (it carries our customer_email metadata). Otherwise null.
 async function updatablePaymentIntent(id, secretKey) {
@@ -547,16 +577,27 @@ async function updatablePaymentIntent(id, secretKey) {
 // voucher, and emails James and the customer — the same jobs the webhook does for a paid order.
 async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliveryMode, itemsLabel, code, discount, releaseIds, pieceIds }) {
   const ref = `voucher-${voucher.code}`;
+  const order = { piece_ids: pieceIds.join(','), release_items: releaseIds.join(',') };
+  const letGo = () => releaseHold(ref, [...heldUnits(order).keys()]);
+  try {
+    const held = await holdPieces(ref, order);
+    if (!held.ok) return res.status(409).json({ error: holdMessage(held).replace('you haven\'t been charged', 'your voucher hasn\'t been used').replace('You haven\'t been charged', 'Your voucher hasn\'t been used') });
+  } catch (err) {
+    console.error('Hold error:', err);
+    return res.status(503).json({ error: 'We couldn\'t confirm your pieces are still available, so your voucher hasn\'t been used. Please try again in a moment.' });
+  }
   let spent;
   try {
     spent = await spendVoucher(voucher.id, ref);
   } catch (err) {
+    await letGo();
     console.error('Voucher spend error:', err);
     return res.status(500).json({ error: 'We couldn\'t confirm your voucher just now — please try again.' });
   }
-  if (!spent) return res.status(400).json({ error: 'This voucher has already been used.' });
+  let unrecorded = false;
+  if (!spent) { await letGo(); return res.status(400).json({ error: 'This voucher has already been used.' }); }
   if (releaseIds.length) {
-    try { await markSold(releaseIds, ref); } catch (err) { console.error('Release mark sold error:', err); }
+    try { await markSold(releaseIds, ref); } catch (err) { unrecorded = true; console.error('Release mark sold error:', err); }
   }
   let stockNote = '';
   if (pieceIds.length) {
@@ -565,9 +606,12 @@ async function placeVoucherOrder({ res, voucher, voucherApplied, customer, deliv
       await cancelOpenPayments(pieceIds);
     } catch (err) {
       console.error('Mark sold error:', err);
+      if (!stockNote) unrecorded = true;
       stockNote = stockNote || '⚠️ These pieces could NOT be marked sold, so they can still be bought online. Mark them sold by hand.';
     }
   }
+
+  if (!unrecorded) await letGo();
 
   const firstName = (customer.name || '').split(' ')[0];
   const remaining = voucher.balance - voucherApplied;

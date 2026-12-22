@@ -1,6 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { markSold } from '../lib/release.js';
-import { markPiecesSold, stockLines, cancelOpenPayments } from '../lib/stock.js';
+import { markPiecesSold, stockLines, cancelOpenPayments, heldUnits } from '../lib/stock.js';
+import { releaseHold } from '../lib/hold.js';
 import { issueVoucher, spendVoucher, voucherEmailHtml, sendEmail, formatExpiry, escapeHtml, GIFT_CARD_POST_BY } from '../lib/vouchers.js';
 
 // Stripe webhook handler — receives payment_intent.succeeded events.
@@ -42,6 +43,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid signature' });
   }
 
+  // Payment called off: let the next customer have the piece straight away.
+  if (event.type === 'payment_intent.canceled') {
+    const pi = event.data.object;
+    await releaseHold(pi.id, [...heldUnits(pi.metadata || {}).keys()]);
+    return res.status(200).json({ received: true });
+  }
+
   if (event.type !== 'payment_intent.succeeded') {
     return res.status(200).json({ received: true });
   }
@@ -69,6 +77,8 @@ export default async function handler(req, res) {
   if (pieceIds.length) {
     try {
       stockRows.push(...stockLines(await markPiecesSold(pieceIds, pi.id)));
+      // Only once it's recorded as sold. If recording failed, the hold stays and keeps others out.
+      await releaseHold(pi.id, [...heldUnits({ piece_ids: meta.piece_ids }).keys()]);
     } catch (err) {
       console.error('Mark sold error:', err);
       stockRows.push(`⚠️ ${pieceIds.join(', ')} could NOT be marked sold, so it can still be bought online. Mark it sold by hand.`);
@@ -231,7 +241,9 @@ export default async function handler(req, res) {
   const releaseItems = (meta.release_items || '').split(',').filter(Boolean);
   if (releaseItems.length) {
     try {
-      const boards = await markSold(releaseItems, pi.id);
+      const { boards, conflicts } = await markSold(releaseItems, pi.id);
+      await releaseHold(pi.id, [...heldUnits({ release_items: meta.release_items }).keys()]);
+      if (conflicts.length) voucherRows.push(`⚠️ SOLD TWICE: ${conflicts.join(', ')} had already gone to another order. Call this customer to arrange a refund.`);
       voucherRows.push(`Christmas Release sold: ${boards.join(', ')} — now showing Sold on the site`);
     } catch (err) {
       console.error('Release mark sold error:', err);

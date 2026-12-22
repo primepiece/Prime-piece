@@ -1,23 +1,54 @@
 // Checks stock: one-offs, several on hand, repeatable, made to order, failed and abandoned
 // payments, and people buying at the same moment, against a simulated Stripe (no network, no keys).
 //   node scripts/test-availability.mjs
+// The hold tests run against a real, temporary Redis, so they need redis-server installed.
 import assert from 'node:assert/strict';
 import { createHmac } from 'node:crypto';
 import { Readable } from 'node:stream';
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { spawn } from 'node:child_process';
+import { connect } from 'node:net';
+import { once } from 'node:events';
 
 process.env.STRIPE_SECRET_KEY = 'test'; process.env.STRIPE_WEBHOOK_SECRET = 'whtest';
 process.env.RESEND_API_KEY = 'test'; process.env.ADMIN_ACTION_KEY = 'admin'; delete process.env.KLAVIYO_API_KEY;
 
 const products = {}, intents = {}, emails = [];
-let stripeDown = false, n = 0;
+let stripeDown = false, redisDown = false, n = 0;
+
+// A throwaway Redis, reached the way the site reaches its own (JSON commands over HTTP).
+const PORT = 6390;
+const server = spawn('redis-server', ['--port', String(PORT), '--save', '', '--appendonly', 'no'], { stdio: ['ignore', 'pipe', 'ignore'] });
+await Promise.race([once(server, 'error').then(() => { throw new Error('redis-server is needed for these tests'); }), (async () => { for await (const c of server.stdout) if (/Ready to accept/.test(c)) return; })()]);
+process.on('exit', () => server.kill());
+const sock = connect(PORT); let buf = Buffer.alloc(0); const waiting = [];
+function parse(at) {
+  const e = buf.indexOf('\r\n', at); if (e < 0) return null;
+  const line = buf.toString('utf8', at + 1, e), next = e + 2;
+  switch (String.fromCharCode(buf[at])) {
+    case '+': return [line, next];
+    case '-': return [{ error: line }, next];
+    case ':': return [Number(line), next];
+    case '$': { const l = Number(line); if (l < 0) return [null, next]; return buf.length < next + l + 2 ? null : [buf.toString('utf8', next, next + l), next + l + 2]; }
+    default: { let p = next; const out = []; for (let i = 0; i < Number(line); i++) { const r = parse(p); if (!r) return null; out.push(r[0]); p = r[1]; } return [out, p]; }
+  }
+}
+sock.on('data', d => { buf = Buffer.concat([buf, d]); let r; while (buf.length && (r = parse(0))) { buf = buf.subarray(r[1]); waiting.shift()(r[0]); } });
+const redis = (...a) => new Promise(done => { waiting.push(done); sock.write(`*${a.length}\r\n${a.map(x => `$${Buffer.byteLength(x)}\r\n${x}\r\n`).join('')}`); });
+process.env.KV_REST_API_URL = 'https://redis.test'; process.env.KV_REST_API_TOKEN = 'test';
 globalThis.fetch = async (url, { method = 'GET', body } = {}) => {
   const u = new URL(url);
   const reply = (data, status = 200) => ({ ok: status < 400, status, json: async () => data, text: async () => JSON.stringify(data) });
   if (u.host === 'api.resend.com') { emails.push(JSON.parse(body)); return reply({ id: 'e' }); }
+  if (u.host === 'redis.test') {
+    if (redisDown) throw new Error('unreachable');
+    const r = await redis(...JSON.parse(body));
+    return r && r.error ? reply({ error: r.error }, 400) : reply({ result: r });
+  }
   assert.equal(u.host, 'api.stripe.com');
+  await new Promise(r => setTimeout(r, Math.random() * 3)); // replies come back in any order
   if (stripeDown) return reply({ error: { message: 'down' } }, 500);
   const p = new URLSearchParams(body || ''), [, , kind, id, action] = u.pathname.split('/');
   const meta = o => { for (const [k, v] of p) { const m = /^metadata\[(.+)\]$/.exec(k); if (m) o.metadata[m[1]] = v; } };
@@ -35,7 +66,8 @@ globalThis.fetch = async (url, { method = 'GET', body } = {}) => {
   if (kind === 'payment_intents') {
     if (!id && method === 'GET') return reply({ data: Object.values(intents), has_more: false });
     if (!id) { const pi = { id: `pi_test${String(++n).padStart(10, '0')}`, status: 'requires_payment_method', amount: +p.get('amount'), metadata: {} }; pi.client_secret = `${pi.id}_secret_x`; meta(pi); intents[pi.id] = pi; return reply(pi); }
-    if (action === 'cancel') { intents[id].status = 'canceled'; return reply(intents[id]); }
+    if (!intents[id]) return reply({ error: { message: 'none' } }, 404);
+    if (action === 'cancel') { if (!/^requires_/.test(intents[id].status)) return reply({ error: { message: 'cannot cancel' } }, 400); intents[id].status = 'canceled'; return reply(intents[id]); }
     if (method === 'POST') { meta(intents[id]); intents[id].amount = +p.get('amount'); }
     return reply(intents[id]);
   }
@@ -165,4 +197,93 @@ await test('no page offers Add to Cart on a sold piece', async () => {
   const gallery = await readFile(path.join(root, 'gallery.html'), 'utf8');
   for (const [, id] of gallery.matchAll(/data-cart-id="([^"]+)"/g)) assert.ok(CATALOG[id] && !NOT_SOLD_ONLINE.has(id), `gallery ${id}`);
 });
+
+// ── Holds: pressing Pay ──
+const hold = async r => { const res = mkRes(); await checkout({ method: 'POST', query: {}, headers: {}, body: { hold: r.body.clientSecret } }, res); return res; };
+const charge = id => { const ok = /^requires_/.test(intents[id].status); if (ok) intents[id].status = 'succeeded'; return ok; }; // Stripe refuses a cancelled payment
+const webhookFor = async id => { const from = emails.length; await stripeEvent('payment_intent.succeeded', id); return emails.slice(from).map(e => e.html).join('\n'); };
+const expire = async (unit, id) => { const v = await redis('HGET', `pp:hold:${unit}`, id); assert.ok(v, 'has a hold'); await redis('HSET', `pp:hold:${unit}`, id, `${v.split(':')[0]}:1`); };
+const relist = async (...ids) => { for (const id of ids) for (const k of Object.keys(products)) if (k.startsWith(`pp_sold_${id.replace(/-/g, '_')}`)) delete products[k]; };
+
+for (let round = 1; round <= 25; round++) {
+  const unit = 'table-sage-plateau';
+  await relist(unit); await redis('FLUSHALL');
+  const people = await Promise.all(Array.from({ length: 8 }, () => buy([unit])));
+  const from = emails.length;
+  const got = await Promise.all(people.map(async p => { const h = await hold(p); if (h.code !== 200) return h; assert.ok(charge(idOf(p))); await stripeEvent('payment_intent.succeeded', idOf(p)); return h; }));
+  assert.equal(got.filter(h => h.code === 200).length, 1, `round ${round}`);
+  assert.ok(got.filter(h => h.code !== 200).every(h => h.code === 409 && /haven't been charged/.test(h.body.error)));
+  assert.doesNotMatch(emails.slice(from).map(e => e.html).join(), /SOLD TWICE/);
+}
+console.log('ok   eight people press Pay together, 25 times over: exactly one is charged each time');
+
+await test('the same customer can retry a declined card, and others wait', async () => {
+  await relist('table-sage-plateau'); await redis('FLUSHALL');
+  const a = await buy(['table-sage-plateau']), b = await buy(['table-sage-plateau']);
+  assert.equal((await hold(a)).code, 200); const w = await hold(b); assert.equal(w.code, 409); assert.match(w.body.error, /Someone else is paying for the/);
+  assert.equal((await hold(a)).code, 200);
+});
+await test('an abandoned payment frees the piece, and can no longer be paid', async () => {
+  await relist('table-sage-plateau'); await redis('FLUSHALL');
+  const a = await buy(['table-sage-plateau']), b = await buy(['table-sage-plateau']);
+  await hold(a); await expire('table-sage-plateau', idOf(a));
+  assert.equal((await hold(b)).code, 200); assert.equal(charge(idOf(a)), false);
+  const back = await hold(a); assert.equal(back.code, 409); assert.ok(back.body.restart);
+});
+await test('a payment that went through is never taken over, even if we were not told yet', async () => {
+  await relist('table-sage-plateau'); await redis('FLUSHALL');
+  const a = await buy(['table-sage-plateau']), b = await buy(['table-sage-plateau']);
+  await hold(a); charge(idOf(a)); await expire('table-sage-plateau', idOf(a));
+  assert.equal((await hold(b)).code, 409);
+  assert.doesNotMatch(await webhookFor(idOf(a)), /SOLD TWICE/);
+  assert.match((await hold(b)).body.error, /sold|timed out/);
+  assert.equal(await redis('HLEN', 'pp:hold:table-sage-plateau'), 0);
+});
+await test('a slow payment and a late takeover: only one goes through', async () => {
+  for (let i = 0; i < 20; i++) {
+    await relist('table-sage-plateau'); await redis('FLUSHALL');
+    const a = await buy(['table-sage-plateau']), b = await buy(['table-sage-plateau']);
+    await hold(a); await expire('table-sage-plateau', idOf(a));
+    const [pa, pb] = await Promise.all([(async () => { const h = await hold(a); return h.code === 200 && charge(idOf(a)); })(), (async () => { const h = await hold(b); return h.code === 200 && charge(idOf(b)); })()]);
+    assert.ok(!(pa && pb), 'both charged');
+  }
+});
+await test('a cart is held whole or not at all', async () => {
+  await relist('table-sage-plateau', 'table-jade-jewel'); await redis('FLUSHALL');
+  const a = await buy(['table-sage-plateau']), b = await buy(['table-jade-jewel', 'table-sage-plateau']), c = await buy(['table-jade-jewel']);
+  await hold(a); assert.equal((await hold(b)).code, 409); assert.equal((await hold(c)).code, 200);
+});
+await test('bundles and pairs share holds', async () => {
+  await relist('plinth-rosso-africano-table-2', 'plinth-rosso-africano-plinth'); await redis('FLUSHALL');
+  const a = await buy(['rosso-bundle']), b = await buy(['plinth-rosso-africano-plinth']);
+  assert.equal((await hold(a)).code, 200); assert.equal((await hold(b)).code, 409);
+});
+await test('several on hand: as many customers as pieces; repeatable designs never wait', async () => {
+  STOCK['board-crystal-mist'] = { qty: 3 }; STOCK['plinth-dekton-sirius-side'] = { repeat: true };
+  await relist('board-crystal-mist'); await redis('FLUSHALL');
+  const many = async id => (await Promise.all((await Promise.all(Array.from({ length: 6 }, () => buy([id])))).map(hold))).filter(h => h.code === 200).length;
+  assert.equal(await many('board-crystal-mist'), 3); assert.equal(await many('plinth-dekton-sirius-side'), 6);
+});
+await test('Christmas Release boards and the set share holds', async () => {
+  await relist('release-red', 'release-green', 'release-white'); await redis('FLUSHALL');
+  const a = await buy(['release-set']), b = await buy(['release-green']);
+  assert.equal((await hold(a)).code, 200); assert.equal((await hold(b)).code, 409);
+  charge(idOf(a)); await webhookFor(idOf(a)); assert.match((await hold(b)).body.error, /sold/);
+  charge(idOf(b)); assert.match(await webhookFor(idOf(b)), /SOLD TWICE: release-green/);
+});
+await test('a stranger can\'t hold with a guessed payment id', async () => {
+  const a = await buy(['table-jade-jewel']); a.body.clientSecret = `${idOf(a)}_secret_guess`; assert.equal((await hold(a)).code, 400);
+});
+await test('if Redis is down, checkout still works and still refuses sold pieces', async () => {
+  await relist('table-sage-plateau'); redisDown = true;
+  const err = console.error; console.error = () => {};
+  const a = await buy(['table-sage-plateau']), b = await buy(['table-sage-plateau']);
+  assert.equal((await hold(a)).code, 200); charge(idOf(a)); await webhookFor(idOf(a));
+  assert.equal((await hold(b)).code, 409); console.error = err; redisDown = false;
+});
+await test('if Stripe is down, nobody is sent on to pay', async () => {
+  await relist('table-sage-plateau'); const a = await buy(['table-sage-plateau']); const err = console.error; console.error = () => {};
+  stripeDown = true; assert.notEqual((await hold(a)).code, 200); stripeDown = false; console.error = err;
+});
 console.log('All availability checks passed.');
+process.exit(0);
