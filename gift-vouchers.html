@@ -45,7 +45,7 @@
 <style>
   :root {
     --cream: #F5F1EA; --cream-soft: #EBE5DA; --ink: #2C2A26; --ink-soft: #554F45;
-    --sage: #7BA5A8; --sage-deep: #5D8588; --stone: #8A8275; --line: rgba(44,42,38,0.12);
+    --sage: #141311; --sage-deep: #3A3630; --stone: #8A8275; --line: rgba(44,42,38,0.12);
     --display: 'Cormorant Garamond', Georgia, serif; --body: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -95,10 +95,10 @@
 
   .release { background: var(--ink); color: var(--cream); margin-top: 56px; }
   .release-inner { max-width: 1200px; margin: 0 auto; padding: 64px 56px; }
-  .release .eyebrow { color: var(--sage-soft, #A8C3C5); }
-  .release .eyebrow::before { background: var(--sage-soft, #A8C3C5); }
+  .release .eyebrow { color: var(--sage-soft, #CFC8BB); }
+  .release .eyebrow::before { background: var(--sage-soft, #CFC8BB); }
   .release h2 { color: var(--cream); font-size: clamp(32px, 4.4vw, 52px); }
-  .release h2 em { color: #A8C3C5; }
+  .release h2 em { color: #CFC8BB; }
   .release-sub { color: rgba(245,241,234,0.72); font-size: 15px; max-width: 620px; margin: 18px 0 40px; }
   .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
   .swatch { display: flex; flex-direction: column; gap: 4px; }
@@ -111,7 +111,7 @@
   .release-form label { display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(245,241,234,0.7); margin-bottom: 10px; }
   .release-form-row { display: flex; gap: 10px; max-width: 520px; }
   .release-form input { flex: 1; min-width: 0; font: 400 14px var(--body); padding: 12px 14px; border: 1px solid rgba(245,241,234,0.25); background: rgba(245,241,234,0.06); color: var(--cream); border-radius: 1px; }
-  .release-form input:focus { outline: none; border-color: #A8C3C5; }
+  .release-form input:focus { outline: none; border-color: #CFC8BB; }
   .release-msg { font-size: 13px; margin-top: 12px; }
   .release-grid { border-color: rgba(245,241,234,0.14); }
   .release-grid[hidden], .release-teaser[hidden] { display: none; }
@@ -120,7 +120,7 @@
   .release-grid .board-name { color: var(--cream); }
   .release-grid .board-stone, .release-grid .board-type { color: rgba(245,241,234,0.55); }
   .release-grid .board-dims { color: rgba(245,241,234,0.72); }
-  .release-grid .board-price { color: #A8C3C5; }
+  .release-grid .board-price { color: #CFC8BB; }
   .release-grid .board-card.is-sold .board-img { filter: grayscale(0.6) brightness(0.7); }
   .release-grid .board-card.is-sold .board-badge { background: #555; }
   .release-grid .enquire-btn[disabled] { opacity: 0.45; cursor: default; }

@@ -22,8 +22,8 @@
     --cream: #F5F1EA;
     --cream-soft: #EBE5DA;
     --cream-deep: #E0D9CA;
-    --sage: #7BA5A8;
-    --sage-deep: #5D8588;
+    --sage: #141311;
+    --sage-deep: #3A3630;
     --ink: #2C2A26;
     --ink-soft: #554F45;
     --stone: #8A8275;
@@ -115,7 +115,7 @@
     display: flex; gap: 12px; align-items: flex-start;
   }
   .delivery-opt:hover { border-color: var(--sage); }
-  .delivery-opt.selected { border-color: var(--sage); background: rgba(123,165,168,0.04); }
+  .delivery-opt.selected { border-color: var(--sage); background: rgba(20,19,17,0.04); }
   .delivery-opt input[type="radio"] { display: none; }
   .delivery-opt-icon {
     width: 36px; height: 36px; border-radius: 50%;
@@ -128,7 +128,7 @@
     color: var(--ink); margin-bottom: 2px;
   }
   .delivery-opt-desc { font-size: 11px; color: var(--stone); line-height: 1.5; }
-  .xmas-delivery-note { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); background: rgba(123,165,168,0.08); border-left: 2px solid var(--sage); padding: 10px 14px; margin: -4px 0 16px; }
+  .xmas-delivery-note { font-size: 12.5px; line-height: 1.6; color: var(--ink-soft); background: rgba(20,19,17,0.08); border-left: 2px solid var(--sage); padding: 10px 14px; margin: -4px 0 16px; }
   .xmas-delivery-note strong { font-weight: 500; color: var(--ink); }
   .xmas-delivery-note--late { background: rgba(201,169,110,0.12); border-left-color: #C9A96E; }
   .xmas-delivery-note[hidden] { display: none; }
@@ -144,7 +144,7 @@
     transition: border-color 0.2s, background 0.2s;
   }
   .gc-toggle:hover { border-color: var(--sage); }
-  .gc-toggle.selected { border-color: var(--sage); background: rgba(123,165,168,0.04); }
+  .gc-toggle.selected { border-color: var(--sage); background: rgba(20,19,17,0.04); }
   .gc-toggle { text-transform: none; letter-spacing: normal; }
   .gc-toggle input { -webkit-appearance: checkbox; appearance: auto; width: 18px; height: 18px; padding: 0; margin: 3px 0 0; accent-color: var(--sage); flex-shrink: 0; }
   .gc-toggle-title { display: block; font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 300; color: var(--ink); margin-bottom: 4px; }
@@ -264,6 +264,7 @@
     .field-row { grid-template-columns: 1fr; }
     .delivery-options { grid-template-columns: 1fr; }
   }
+  .logo-sub, .footer-brand-sub { display: none; }
 </style>
 <!-- Vercel Web Analytics -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};</script>
@@ -855,7 +856,7 @@
       elements = stripe.elements({ clientSecret, appearance: {
         theme: 'flat',
         variables: {
-          colorPrimary: '#7BA5A8',
+          colorPrimary: '#141311',
           colorBackground: '#ffffff',
           colorText: '#2C2A26',
           colorDanger: '#7a3020',
