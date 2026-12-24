@@ -26,6 +26,12 @@
 | 2026-12-23 | LinkedIn | 6. Trade proof | Two jobs this year shaped what I'm planning for 2027. | draft (needs [JAMES] 2027 confirmations) |
 | 2026-12-23 | X | 1. Stone stories | Still one name left on the list? (emailed voucher) | draft (needs [JAMES] voucher amounts + cut-off) |
 | 2026-12-24 | LinkedIn | 4. Designer utility | If there's still one name on your list this morning, here's the easy option. (emailed voucher) | draft (needs [JAMES] voucher amounts + cut-off) |
+| 2026-12-28 | X | 3. In the space | Outdoor living, reimagined. (bespoke outdoor table) | draft (needs [JAMES] photo + client OK) |
+| 2026-12-29 | LinkedIn | 1. Stone stories | Summer is hard on marble. (care for boards over the holidays) | draft |
+| 2026-12-29 | X | 5. Founder POV | A few pieces didn't make it to Christmas on the shelf. | draft (needs [JAMES] new-piece timing) |
+| 2026-12-30 | LinkedIn | 2. Maker's process | Most commissions start with a phone photo. | draft |
+| 2026-12-30 | X | 6. Trade proof | Render first, stone second. | draft |
+| 2026-12-31 | LinkedIn | 4. Designer utility | If stone is on a 2027 project, here's what to send me. | draft (needs [JAMES] reopen date) |
 
 ## Week of 23 Nov 2026
 
@@ -386,3 +392,91 @@ Before posting: [JAMES: voucher amounts] [JAMES: confirm whether emailed voucher
 > Merry Christmas, and thank you for this year.
 >
 > #ClientGifts #MadeInAuckland #NaturalStone
+
+## Week of 28 Dec 2026
+
+Audiences this week: interior designers and architects planning early-2027 projects, plus retail customers using their boards over summer. The workshop is closed, so nothing here asks for a fast reply. Posts are light and evergreen, and they can be scheduled in advance. Nothing is scheduled for Fri 1 Jan. Pillar order: 3 → 1 → 5 → 2 → 6 → 4. Each pillar is used once, none twice in a row, and the batch doesn't start on 4 because last week ended on it.
+
+Sources: the outdoor-table line ("Outdoor living, reimagined. A bespoke outdoor table, crafted to complement its surroundings.") is James's own copy, from his 21 Dec email to himself titled "Simone outdoor table". The client's name stays out. The care advice is general stone knowledge: marble is calcium-based, so acids like lemon and wine can etch it, and quartzite and granite are harder and more resistant. No care product is named; that's left as a [JAMES] placeholder. Lead times come from `icp.md` (furniture 2–3 weeks, basins 6–8 weeks). The render-from-a-phone-photo and couriered samples come from `trade.html` / `icp.md`. "Sold out over Christmas" is based on the Jade Mist and Dune platter being marked sold on the site (main, 21 Dec). The timing for new pieces is a [JAMES] placeholder; James told an enquirer to expect "a much bigger selection in the new year".
+
+### Mon 28 Dec · X · Pillar 3 In the space
+Image: [JAMES: your photo of the outdoor table from the 21 Dec "Simone outdoor table" email, only if the client is happy for it to be shown unnamed] · Post: 12:00pm
+Before posting: [JAMES: the stone name] Keep it ≤270 characters.
+
+> Outdoor living, reimagined.
+>
+> A bespoke outdoor table in [JAMES: stone], made to suit where it lives.
+>
+> If summer has you looking at your deck or courtyard, send a photo of the space and I'll show you what stone could look like there.
+
+### Tue 29 Dec · LinkedIn · Pillar 1 Stone stories
+Image: `board-white-haven-web.jpg` (a marble board), or [JAMES: a photo of a board in use with food] · Post: 8:00am
+
+> Summer is hard on marble.
+>
+> Marble is mostly calcium carbonate, which is the same reason it's soft enough to carve so beautifully. It also means acids react with it. A squeeze of lemon, a splash of wine or a tomato left sitting can leave a dull mark called an etch.
+>
+> A few habits that keep a marble board looking good over the holidays:
+>
+> Wipe spills as you go, rather than at the end of the night.
+> Serve citrus and dressings in a bowl on the board, not straight on the stone.
+> Wash it with warm water and mild soap. Skip the dishwasher.
+> [JAMES: your recommended sealer or care product, and how often, or delete this line.]
+>
+> If a board is going to live on an outdoor table all summer, granite and quartzite are harder and shrug off more. That's worth knowing when you're choosing a gift or speccing a bar top.
+>
+> What's the worst thing a marble surface of yours has survived?
+>
+> #NaturalStone #Marble #MadeInNZ
+
+### Tue 29 Dec · X · Pillar 5 Founder POV
+Image: none (text-only) · Post: 12:00pm
+Before posting: [JAMES: when new pieces will land, e.g. "late January"] Keep it ≤270 characters.
+
+> A few pieces didn't make it to Christmas on the shelf. Jade Mist and the Dune platter both found homes.
+>
+> New stone lands in [JAMES: timing]. If you missed out on something, reply and I'll let you know first.
+
+### Wed 30 Dec · LinkedIn · Pillar 2 Maker's process
+Image: `before.jpg` + `after.jpg` (render vs the finished room) · Post: 8:00am
+
+> Most commissions start with a phone photo.
+>
+> It's usually a room that isn't finished yet: bare floorboards, a tape measure on the ground, a lamp where the table will go.
+>
+> From that photo I do a render of the piece in the space, so the designer and the client can see the scale, the stone and the edge detail before anything is cut. If it's not right, we change it on screen, not in the workshop.
+>
+> Once the stone is chosen, samples can be couriered to the studio so the client can hold the stone in their own light. Then it goes on the bench. Furniture usually takes around 2–3 weeks and basins around 6–8 weeks.
+>
+> The render step is what lets someone commit to a piece of stone they've never seen in person.
+>
+> If you've got a 2027 project with a space that needs a centrepiece, send me the photo.
+>
+> #InteriorDesign #Architecture #NaturalStone
+
+### Wed 30 Dec · X · Pillar 6 Trade proof
+Image: `before.jpg` + `after.jpg` · Post: 12:00pm
+
+> Render first, stone second.
+>
+> Designers send a phone photo of the space. I send back a render of the piece in it. The client signs off on what they can see.
+>
+> Trade programme: primepiece.co.nz/trade.html
+
+### Thu 31 Dec · LinkedIn · Pillar 4 Designer utility
+Image: `showroom.jpg` (Wairau Valley showroom) · Post: 8:00am
+Before posting: [JAMES: reopen date]
+
+> If stone is on a 2027 project, here's what to send me, so it's first on the bench when the workshop reopens on [JAMES: reopen date]:
+>
+> 1. A phone photo of the space, even if it's still a building site.
+> 2. Rough dimensions, or the drawing if you have one.
+> 3. The piece: table, plinth, basin, vanity top or something custom.
+> 4. Two or three words for the feel, like "warm, neutral, honed".
+> 5. When it needs to be installed.
+>
+> Lead times run around 2–3 weeks for furniture and 6–8 weeks for basins, so a February install means the brief should land in January.
+>
+> Happy New Year, and thank you for this year.
+>
+> #InteriorDesign #Architecture #NaturalStone
